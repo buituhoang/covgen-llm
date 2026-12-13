@@ -1,0 +1,14 @@
+{
+  "provider": "byteplus",
+  "protocol": "chat_completions",
+  "base_url": "https://ark.ap-southeast.bytepluses.com/api/v3",
+  "model": "dola-seed-2-1-turbo-260628",
+  "api_key_env": "ARK_API_KEY",
+  "max_output_tokens": 16384,
+  "max_calls": 1,
+  "timeout_s": 180,
+  "max_prompt_bytes": 150000,
+  "json_mode": false,
+  "request_options": {},
+  "pricing": null
+}

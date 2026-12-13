@@ -1,0 +1,19 @@
+You are generating unit tests for the six Python functions in the attached source and specification.
+Return JSON only, no Markdown fences. Do not execute code or assume observed behavior is correct.
+Generate at most {case_limit} distinct cases covering statements, branches, boundaries and exceptional cases.
+Do not import or call any reference implementation. Derive expected outputs from the specification.
+Use valid JSON types and the exact keyword arguments from the signatures.
+The experiment validates input types before invoking the subject. Business-domain-invalid values with correct types are useful exception cases.
+Each case has function, inputs, expected, objective (short testing goal), branch (short targeted condition).
+expected must be exactly one of {{"value": integer}} or {{"exception": "ValueError"}}.
+The cases array must be returned inside {{"cases": [...]}}.
+Replication identifier: {seed}. This identifier does not configure your model's random seed.
+
+SIGNATURES AND TYPE CONTRACT
+{signatures}
+
+SPECIFICATION
+{specification}
+
+SOURCE CODE
+{source}

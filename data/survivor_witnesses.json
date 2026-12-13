@@ -1,0 +1,10 @@
+[
+  {"mutant_ids":["ae84a2bd75ff"],"case":{"function":"apply_discount","inputs":{"subtotal":100,"coupon":"NONE","customer_tier":"regular"},"expected":{"value":100},"objective":"Nonzero NONE discount must be unchanged"}},
+  {"mutant_ids":["edeabd49812f"],"case":{"function":"apply_discount","inputs":{"subtotal":2000000,"coupon":"SAVE10","customer_tier":"regular"},"expected":{"value":1900000},"objective":"Regular tier exposes coupon cap difference"}},
+  {"mutant_ids":["8e1eb148409a"],"case":{"function":"apply_discount","inputs":{"subtotal":500000,"coupon":"FLAT50","customer_tier":"regular"},"expected":{"value":450000},"objective":"Regular tier avoids masking by tier rounding"}},
+  {"mutant_ids":["1b04237552f6"],"case":{"function":"calculate_tax","inputs":{"amount":20,"category":"reduced"},"expected":{"value":1},"objective":"Reduced tax at rounding boundary"}},
+  {"mutant_ids":["8d7d4673aa83","d24e7483a00e"],"case":{"function":"calculate_refund","inputs":{"paid_amount":0,"returned_amount":0,"days_since_delivery":1,"damaged":true},"expected":{"value":0},"objective":"Zero payment is valid"}},
+  {"mutant_ids":["1eff09bc14fd","429c327d2336"],"case":{"function":"calculate_refund","inputs":{"paid_amount":1000,"returned_amount":0,"days_since_delivery":1,"damaged":true},"expected":{"value":0},"objective":"Zero return amount is valid"}},
+  {"mutant_ids":["a0aa71b40226"],"case":{"function":"calculate_refund","inputs":{"paid_amount":1000,"returned_amount":1000,"days_since_delivery":1,"damaged":true},"expected":{"value":1000},"objective":"Full amount return is valid"}},
+  {"mutant_ids":["5fa7305fe47f","1bec548e4acb"],"case":{"function":"calculate_refund","inputs":{"paid_amount":1000,"returned_amount":1,"days_since_delivery":0,"damaged":true},"expected":{"value":1},"objective":"Return on delivery day is valid"}}
+]

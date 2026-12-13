@@ -1,0 +1,15 @@
+
+COVERAGE FEEDBACK FOR ROUND {round_index}
+The previous accepted test suite has statement coverage {statement_coverage:.2f}% and branch coverage {branch_coverage:.2f}%.
+Missing executable lines: {missing_lines}
+Missing branch arcs and their source context:
+{branch_context}
+
+Existing accepted cases (avoid exact duplicates):
+{existing_cases}
+
+Previous validation decisions (do not repeat incorrect expected outputs):
+{decisions}
+
+Generate additional cases targeting the missing branches. Branch arcs are control-flow observations,
+not a guarantee that each missing path is feasible. Keep expectations consistent with the specification.
