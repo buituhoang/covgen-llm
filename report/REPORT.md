@@ -117,11 +117,20 @@ P3/P4 trong pilot cùng phát hiện 82/93 mutant, score bảo thủ 88,17%; 11 
 
 ### 5.4. Comparison with Baseline Methods
 
-Kết quả chính thức chưa có. Pilot API có P3/P4 seed 0; P1/P2 được chạy lại cùng revision để lập bảng từ dữ liệu tương thích. Script `summarize` xuất CSV, thống kê và biểu đồ SVG. Không gọi bảng ít mẫu này là kết quả chính thức hoặc bằng chứng LLM luôn tốt hơn baseline.
+Kết quả chính thức chưa có. Bảng pilot cùng revision và dữ liệu dẫn chứng nằm ở [phân tích RQ](../docs/PILOT_RQ_ANALYSIS.md). P1 có 38 test, mutation 87,10%; P2 có trung bình 97,67 test, SC 89,91%, BC 85,71%, mutation 66,67%; P3/P4 mỗi bộ 30 test, SC/BC/FC 100%, mutation 88,17%. P1 và P2 đều đạt FC 100%. P2 có ba seed, các phương pháp còn lại mỗi phương pháp một bộ; P3/P4 chia sẻ đầu ra nên không độc lập. Không gọi bảng ít mẫu này là kết quả chính thức hoặc bằng chứng LLM luôn tốt hơn baseline.
 
 ### 5.5. Discussion of Research Questions
 
-RQ1–RQ6: **chưa trả lời bằng dữ liệu chính thức**. Cần dẫn bảng/biểu đồ hoặc artifact hỗ trợ từng nhận định. Nếu feedback không cải thiện phải báo cáo và giải thích.
+RQ1–RQ6 **chưa được trả lời bằng dữ liệu chính thức**. Các quan sát pilot cho thấy:
+
+- RQ1: Direct đạt 100% SC/BC/FC ở một seed, chưa đo được biến thiên giữa các lượt LLM.
+- RQ2: Delta P4–P3 bằng 0; P4 dừng sau khởi tạo vì đã chạm trần coverage.
+- RQ3: Direct có score cao hơn trung bình Random 21,51 điểm phần trăm trong mẫu này; không đủ kết luận tổng quát.
+- RQ4: Không có lượt feedback hay mutant phát hiện thêm; chưa có bằng chứng về tác dụng riêng của feedback.
+- RQ5: Random có nhiều test hơn nhưng score thấp hơn; không suy ra quan hệ nhân quả từ số test.
+- RQ6: Một yêu cầu HTTP mất 47,3617 giây, ước tính 0,034836 USD. P4 dùng chung đầu ra; chi phí hóa đơn chưa biết và timing pilot chưa đủ kiểm soát để so sánh hiệu năng.
+
+Script tổng hợp xuất `validation.csv`, `rounds.csv`, `mutants.csv` và chênh lệch mutant theo cặp để truy vết các quan sát. Dữ liệu pilot tái phân tích nằm tại `artifacts/api-gpt61-check/analysis-rq/`; phép đo gốc và hash mã tổng hợp được lưu riêng, không thay đổi revision thực nghiệm.
 
 ### 5.6. Threats to Validity
 

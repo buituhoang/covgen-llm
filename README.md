@@ -116,6 +116,10 @@ Ví dụ cấu trúc một case (không phải dữ liệu để thay cho kết 
 
 Run chưa có kết quả không xuất hiện trong bảng. Nếu mới có P1/P2 thì bảng chỉ có P1/P2; không suy diễn kết quả P3/P4.
 
+`summarize` xuất thêm `validation.csv` (số lượng/tỷ lệ quyết định), `rounds.csv` (coverage và nhánh phủ thêm theo vòng), `mutants.csv` (trạng thái và test phát hiện mutant). `summary.json` ghi chênh lệch P3/P4 cùng seed và ID mutant phát hiện thêm/bị mất; không đo mutation thì giữ null. Các phương pháp khác tập mutant hoặc quy tắc equivalent/score bị từ chối. `runs.csv` có số ứng viên, số vòng, thời gian xác thực, token và chi phí; không cộng chi phí hai chiến lược thành hóa đơn khi dùng chung phản hồi.
+
+Phân tích pilot theo RQ1–RQ6 nằm ở [PILOT_RQ_ANALYSIS.md](docs/PILOT_RQ_ANALYSIS.md). Có thể phân tích lại artifact cũ vào một thư mục mới mà không gọi API; source hash của lần đo gốc được giữ nguyên, hash mã tổng hợp được ghi riêng. Sau khi mã nguồn thay đổi, chạy thí nghiệm mới cần `--out` mới; không sửa manifest cũ để bỏ qua kiểm tra revision.
+
 Tùy chỉnh một run:
 
 ```bash

@@ -206,10 +206,12 @@ Kết quả trung thực vẫn có giá trị nếu P4 không thắng: phân tí
 
 ## 11. Bước triển khai tiếp theo
 
-Viết `docs/SUBJECT_SPEC.md` và ma trận tình huống chuẩn trước; sau đó tạo khung Python và một vòng đo coverage/mutation tối thiểu. Chỉ tích hợp LLM khi có căn cứ độc lập để chấm test mà mô hình sinh ra.
+Đặc tả, subject/oracle, khung Python và vòng đo coverage/mutation đã được triển khai. Bước tiếp theo là nhóm rà soát đặc tả/oracle/P1, chọn cấu hình pilot xử lý trần coverage và ngân sách API; sau đó khóa cấu hình trước thực nghiệm lặp chính thức. Không chuyển dữ liệu pilot thành formal bằng cách đổi nhãn.
 
 ## 12. Cập nhật triển khai
 
 Đã xây dựng nguyên mẫu, chạy pilot Manual/Random và một lượt GPT-6.1 Sol thật, có coverage/mutation. Xem [tiến độ](PROGRESS.md), [pilot baseline](PILOT_RESULTS.md), [pilot API](LLM_PILOT_RESULTS.md) và [README](../README.md). Các checkbox nghiệm thu ở trên vẫn là yêu cầu của toàn bài; chưa đánh dấu hoàn tất khi còn thiếu thực nghiệm lặp chính thức, phân tích RQ và review của nhóm.
 
 Đã bổ sung API adapter cho OpenAI Responses và Chat Completions, có request cap/cache/usage. Một lượt GPT-6.1 Sol đã hoàn tất: 30 test, 100% SC/BC/FC, score bảo thủ 88,17%, ước tính 0,034836 USD. P4 dùng cache và dừng ngay sau khởi tạo; không gọi thêm API. Lựa chọn BytePlus đã sửa thành Seed 2.1 Turbo với ID `dola-seed-2-1-turbo-260628`. Xem [hướng dẫn API](API_GUIDE.md). Baseline cũ giữ nguyên; P1/P2 được chạy lại cùng revision trước khi lập bảng với API mới.
+
+Đợt cập nhật tiếp theo đã mở rộng tổng hợp cho RQ1–RQ6: tỷ lệ xác thực ứng viên, đường coverage qua vòng, trạng thái/test phát hiện từng mutant, ID mutant phát hiện thêm hoặc bị mất giữa P3/P4, số ứng viên/vòng và thời gian xác thực. Công cụ từ chối tập mutant hoặc quy tắc tính score không đồng nhất trước khi xuất bảng. Đã tổng hợp lại dữ liệu thật trong `artifacts/api-gpt61-check/analysis-rq/` và `artifacts/pilot/analysis-rq/`, không sửa revision đo gốc; xem [phân tích pilot theo RQ](PILOT_RQ_ANALYSIS.md). 85 kiểm thử đã qua. Phần cập nhật này không gọi API mới; thực nghiệm chính thức và review của nhóm vẫn chưa hoàn tất.

@@ -16,6 +16,8 @@
 - Pilot Manual + 3 Random có mutation; xem `PILOT_RESULTS.md`.
 - Tổng quan ban đầu 5 công trình có liên kết nguồn; khung báo cáo sáu chương và kịch bản demo.
 - Có 30 test LLM thật cho seed 0: SC/BC/FC=100%, score bảo thủ 88,17%. P4 dừng ngay sau khởi tạo; các seed khác và BytePlus chưa chạy API.
+- Bổ sung export `validation.csv`, `rounds.csv`, `mutants.csv`, chênh lệch mutant theo cặp và số liệu thời gian/chi phí; chặn so sánh khác catalog/equivalence policy trước khi ghi bảng. Tổng hợp lại artifact cũ vào `analysis-rq/`, giữ revision đo gốc và ghi riêng hash mã phân tích.
+- Có [phân tích pilot RQ1–RQ6](PILOT_RQ_ANALYSIS.md), cập nhật chương kết quả; 85 kiểm thử qua sau phần mở rộng phân tích. Không gọi thêm API và không đổi pilot thành formal.
 
 ## Cần thực hiện tiếp
 
@@ -23,7 +25,7 @@
 2. Xem kết quả một lượt GPT-6.1 Sol trước: 0,034836 USD ước tính, 100% coverage ngay từ Direct. Lựa chọn BytePlus đã được sửa thành Seed 2.1 Turbo.
 3. Chốt cấu hình pilot để xử lý trần coverage rồi xác định ngân sách lượt tiếp theo; chưa gọi thêm khi mới được cho phép một lượt.
 4. Chốt cấu hình, review mutant và freeze trước khi chạy chính thức. Không chỉ đổi nhãn pilot thành formal.
-5. Thực nghiệm lặp, trả lời RQ1–RQ6, hoàn thiện thư mục tài liệu nền tảng/BibTeX và kết luận báo cáo.
+5. Thực nghiệm lặp và kiểm chứng các quan sát pilot RQ1–RQ6; hoàn thiện tài liệu nền tảng/BibTeX và kết luận báo cáo chính thức.
 6. Tái lập bởi thành viên khác, chụp kết quả thực tế, diễn tập demo và đóng gói artifact nộp.
 
 ## Điều chỉnh so với kế hoạch

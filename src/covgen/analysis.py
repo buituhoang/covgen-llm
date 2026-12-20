@@ -6,12 +6,59 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
-from covgen.io import read_json, write_json
+from covgen.io import digest, read_json, write_json
 
 
 METRICS = ["test_count", "statement_coverage", "branch_coverage", "function_coverage",
            "mutation_score_conservative", "generation_time_s", "final_execution_time_s",
-           "total_execution_time_s", "cost_usd", "estimated_cost_usd", "input_tokens", "output_tokens"]
+           "total_execution_time_s", "cost_usd", "estimated_cost_usd", "input_tokens", "output_tokens",
+           "candidate_count", "rounds", "validation_time_s"]
+
+
+def _write_csv(path, fields, rows):
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _mutation_artifacts(root, results):
+    """Check the measured catalog and equivalence policy, independent of today's source."""
+    artifacts, policies = {}, set()
+    for result in results:
+        if result.get("mutation_score_conservative") is None:
+            continue
+        key = (result["method"], result["seed"])
+        artifact = read_json(root / key[0] / f"seed-{key[1]}" / "mutation/mutation.json")
+        catalog = [{k: row.get(k) for k in ("id", "line", "operator", "original", "replacement")}
+                   for row in artifact["mutants"]]
+        equivalents = sorted(row["id"] for row in artifact["mutants"] if row["status"] == "equivalent")
+        invalid = sorted(row["id"] for row in artifact["mutants"] if row["status"] == "invalid")
+        policies.add(json.dumps([artifact["source_sha256"], sorted(catalog, key=lambda r: r["id"]),
+                                 equivalents, invalid, artifact["score_policy"]], sort_keys=True))
+        artifacts[key] = artifact
+    if len(policies) > 1:
+        raise ValueError("cannot compare different mutant catalogs or equivalence/score policies")
+    return artifacts
+
+
+def _round_rows(root, results):
+    rows = []
+    for result in results:
+        run_dir = root / result["method"] / f"seed-{result['seed']}"
+        previous_missing = None
+        for item in read_json(run_dir / "history.json"):
+            metrics = item["metrics"]
+            missing = {tuple(arc) for arc in metrics["missing_branches"]}
+            covered = sorted(previous_missing - missing) if previous_missing is not None else None
+            rows.append({"method": result["method"], "seed": result["seed"], "round": item["round"],
+                         "new_cases": item["new_cases"], "total_cases": item["total_cases"],
+                         **{k: metrics.get(k) for k in
+                            ("statement_coverage", "branch_coverage", "function_coverage", "execution_time_s")},
+                         "newly_covered_branches": json.dumps(covered) if covered is not None else None,
+                         "missing_branches": json.dumps(sorted(missing))})
+            previous_missing = missing
+    return rows
 
 
 def summarize(root, destination, phase):
@@ -25,12 +72,6 @@ def summarize(root, destination, phase):
         raise ValueError("cannot aggregate different source/environment revisions")
     if any("pipeline_test" in r["origins"] for r in results):
         raise ValueError("pipeline-test fixtures cannot enter research comparison tables")
-    destination.mkdir(parents=True, exist_ok=True)
-    with (destination / "runs.csv").open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=["method", "seed", "phase"] + METRICS)
-        writer.writeheader()
-        for result in results:
-            writer.writerow({key: result.get(key) for key in writer.fieldnames})
     grouped = defaultdict(list)
     for result in results:
         grouped[result["method"]].append(result)
@@ -45,6 +86,8 @@ def summarize(root, destination, phase):
                                    for m in result["model_metadata"][:1]], sort_keys=True))
         if len(configs) != 1 or len(models) != 1:
             raise ValueError(f"cannot aggregate {method} runs with different budgets or model settings")
+    mutations = _mutation_artifacts(root, results)
+    round_rows = _round_rows(root, results)
     summary = {}
     for method, runs in grouped.items():
         summary[method] = {"run_count": len(runs)}
@@ -65,12 +108,48 @@ def summarize(root, destination, phase):
             guided_dir = root / "guided" / f"seed-{guided['seed']}" / "round-0"
             if read_json(base_dir / "response.json") != read_json(guided_dir / "response.json"):
                 raise ValueError("paired direct/guided runs have different initial responses")
-            pairs.append({"seed": guided["seed"], **{
+            base_mutation = mutations.get(("direct", guided["seed"]))
+            guided_mutation = mutations.get(("guided", guided["seed"]))
+            added, lost = None, None
+            if base_mutation is not None and guided_mutation is not None:
+                base_kills = {m["id"] for m in base_mutation["mutants"] if m["status"] == "killed"}
+                guided_kills = {m["id"] for m in guided_mutation["mutants"] if m["status"] == "killed"}
+                added, lost = sorted(guided_kills - base_kills), sorted(base_kills - guided_kills)
+            pairs.append({"seed": guided["seed"], "additional_killed_mutants": added,
+                          "lost_killed_mutants": lost, **{
                 metric + "_delta": guided[metric] - base[metric]
                 if guided.get(metric) is not None and base.get(metric) is not None else None
                 for metric in ("branch_coverage", "statement_coverage", "mutation_score_conservative")}})
+    # Validate all inputs before creating any comparison output.
+    destination.mkdir(parents=True, exist_ok=True)
+    fields = ["method", "seed", "phase"] + METRICS
+    _write_csv(destination / "runs.csv", fields,
+               [{key: result.get(key) for key in fields} for result in results])
+    _write_csv(destination / "rounds.csv",
+               ["method", "seed", "round", "new_cases", "total_cases", "statement_coverage",
+                "branch_coverage", "function_coverage", "execution_time_s",
+                "newly_covered_branches", "missing_branches"], round_rows)
+    validation_rows = []
+    for result in results:
+        total = result.get("candidate_count")
+        for status, count in result.get("validation_counts", {}).items():
+            validation_rows.append({"method": result["method"], "seed": result["seed"],
+                                    "status": status, "count": count,
+                                    "candidate_count": total,
+                                    "rate_percent": 100 * count / total if total else None})
+    _write_csv(destination / "validation.csv",
+               ["method", "seed", "status", "count", "candidate_count", "rate_percent"], validation_rows)
+    mutation_rows = []
+    for (method, seed), artifact in mutations.items():
+        for mutant in artifact["mutants"]:
+            mutation_rows.append({"method": method, "seed": seed,
+                                  **{k: mutant.get(k) for k in ("id", "line", "operator", "status")},
+                                  "killing_tests": json.dumps(mutant.get("killing_tests", []))})
+    _write_csv(destination / "mutants.csv",
+               ["method", "seed", "id", "line", "operator", "status", "killing_tests"], mutation_rows)
     write_json(destination / "summary.json", {"phase": phase, "methods": summary,
-                                              "paired_deltas": pairs, "revision": results[0]["revision"]})
+                                              "paired_deltas": pairs, "revision": results[0]["revision"],
+                                              "analysis_sha256": digest(__file__)})
     lines = [f"# Comparison ({phase})", "", "Actual measured runs only; missing values mean unknown/not measured.",
              "Manual is currently an assistant-authored draft, not an independently authored human baseline.", "",
              "| Method | n | Tests (mean) | SC % | BC % | FC % | Mutation conservative % |",
@@ -81,7 +160,14 @@ def summarize(root, destination, phase):
             return f"{value:.2f}" if value is not None else "—"
         lines.append(f"| {method} | {row['run_count']} | " + " | ".join(fmt(m) for m in METRICS[:5]) + " |")
     lines += ["", "Mutation score includes unreviewed possible equivalents in its denominator; "
-              "it is a conservative estimate pending equivalence review.", ""]
+              "it is a conservative estimate pending equivalence review.", "",
+              "Evidence: runs.csv (counts, timing, tokens and cost), validation.csv (candidate decisions), "
+              "rounds.csv (coverage trajectory and newly covered arcs), mutants.csv (states and killing tests).",
+              "Paired deltas and added/lost mutant kills are in summary.json; null means unmeasured.",
+              "Round coverage identifies arcs gained by the cumulative suite, not causal attribution to one test. "
+              "Mutation is measured only on final suites, not on every feedback round.",
+              "P3/P4 reuse their initial response: per-strategy token/cost totals must not be summed as actual billing. "
+              "Estimated cost is separate from unknown actual cost.", ""]
     (destination / "comparison.md").write_text("\n".join(lines), encoding="utf-8")
     _write_svg(results, destination / "coverage.svg")
     return summary
