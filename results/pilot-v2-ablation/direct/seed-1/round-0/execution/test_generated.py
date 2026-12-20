@@ -1,0 +1,25 @@
+import importlib.util
+import pytest
+spec = importlib.util.spec_from_file_location('experiment_subject', '/home/hoangbui/Odoo/covgen-llm/artifacts/pilot-v2-ablation/direct/seed-1/round-0/execution/subject.py')
+subject = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(subject)
+
+def test_case_0000():
+    with pytest.raises(ValueError):
+        getattr(subject, 'calculate_subtotal')(**{'items': [{'price': 0, 'quantity': 100}, {'price': 1, 'quantity': 101}]})
+
+def test_case_0001():
+    assert getattr(subject, 'apply_discount')(**{'subtotal': 1234567, 'coupon': 'SAVE10', 'customer_tier': 'gold'}) == 1077839
+
+def test_case_0002():
+    with pytest.raises(ValueError):
+        getattr(subject, 'calculate_shipping')(**{'subtotal': 500000, 'region': 'local', 'weight': 31})
+
+def test_case_0003():
+    assert getattr(subject, 'calculate_tax')(**{'amount': 119, 'category': 'reduced'}) == 5
+
+def test_case_0004():
+    assert getattr(subject, 'calculate_total')(**{'order': {'items': [{'price': 250000, 'quantity': 2}], 'coupon': 'FLAT50', 'customer_tier': 'silver', 'region': 'local', 'weight': 3, 'category': 'standard'}}) == 505150
+
+def test_case_0005():
+    assert getattr(subject, 'calculate_refund')(**{'paid_amount': 109, 'returned_amount': 109, 'days_since_delivery': 30, 'damaged': False}) == 99

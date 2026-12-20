@@ -1,0 +1,96 @@
+[
+  {
+    "function": "calculate_subtotal",
+    "inputs": {
+      "items": [
+        {
+          "price": 1000000000000,
+          "quantity": 100
+        },
+        {
+          "price": 0,
+          "quantity": 1
+        },
+        {
+          "price": 7,
+          "quantity": 3
+        }
+      ]
+    },
+    "expected": {
+      "value": 100000000000021
+    },
+    "objective": "Verify accumulation with large prices, quantity boundaries, and zero-priced items.",
+    "branch": "All items valid; quantities at 1 and 100"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 199999,
+      "coupon": "SAVE10",
+      "customer_tier": "silver"
+    },
+    "expected": {
+      "value": 194000
+    },
+    "objective": "Verify an ineligible coupon still permits a rounded-down tier discount.",
+    "branch": "SAVE10 just below threshold; silver tier"
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": 500000,
+      "region": "remote",
+      "weight": 30
+    },
+    "expected": {
+      "value": 180000
+    },
+    "objective": "Verify remote shipping remains chargeable and includes the maximum valid weight surcharge.",
+    "branch": "Remote at free-shipping subtotal threshold; weight 30"
+  },
+  {
+    "function": "calculate_tax",
+    "inputs": {
+      "amount": 999999999999,
+      "category": "standard"
+    },
+    "expected": {
+      "value": 99999999999
+    },
+    "objective": "Verify exact integer rounding for a large taxable amount.",
+    "branch": "Standard category with fractional tax"
+  },
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [],
+        "coupon": "NONE",
+        "customer_tier": "regular",
+        "region": "local",
+        "weight": 1,
+        "category": "unknown"
+      }
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Ensure an empty order still validates its category before returning zero.",
+    "branch": "Empty items with invalid category"
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 1000,
+      "returned_amount": 1000,
+      "days_since_delivery": 31,
+      "damaged": true
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify damage does not override the refund deadline.",
+    "branch": "Day 31; damaged return"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "function": "calculate_subtotal",
+    "inputs": {
+      "items": [
+        {
+          "price": 10,
+          "quantity": 1
+        },
+        {
+          "price": -1,
+          "quantity": 2
+        }
+      ]
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject a negative price even after accumulating a valid item.",
+    "branch": "price < 0"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 499999,
+      "coupon": "FLAT50",
+      "customer_tier": "gold"
+    },
+    "expected": {
+      "value": 475000
+    },
+    "objective": "Verify an ineligible flat coupon still allows the rounded-down gold discount.",
+    "branch": "FLAT50 just below threshold; gold tier"
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": 500000,
+      "region": "local",
+      "weight": 30
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify free local shipping at the exact threshold overrides weight surcharges.",
+    "branch": "Local free shipping; maximum valid weight"
+  },
+  {
+    "function": "calculate_tax",
+    "inputs": {
+      "amount": -1,
+      "category": "exempt"
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Ensure tax exemption does not permit a negative taxable amount.",
+    "branch": "amount < 0 with exempt category"
+  },
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [],
+        "coupon": "NONE",
+        "customer_tier": "regular",
+        "region": "remote",
+        "weight": 30,
+        "category": "standard"
+      }
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify a valid empty order incurs neither base shipping nor weight surcharges.",
+    "branch": "Empty items with all remaining fields valid"
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 200,
+      "returned_amount": 123,
+      "days_since_delivery": 0,
+      "damaged": true
+    },
+    "expected": {
+      "value": 123
+    },
+    "objective": "Verify a damaged partial return receives its full allocated amount without a fee.",
+    "branch": "Eligible damaged return on day zero"
+  }
+]

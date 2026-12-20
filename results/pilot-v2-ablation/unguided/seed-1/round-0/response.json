@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "origin": "llm",
+    "model": "gpt-6.1-sol",
+    "resolved_model": "gpt-6.1-sol",
+    "provider_response_id": "resp_009a43c0465ba480016b273fe7b3e487d08eaa7a305281b093",
+    "prompt_sha256": "9a2ffe4b794fecb33563f09bf1e225e0331c0fe9a56219b145f9d350fb4ff19d",
+    "api_generation_sha256": "55bd62eb5d93109e73f285087151141b78b9ebbee888092345e37fc071fed67f",
+    "model_config": {
+      "provider": "openai",
+      "protocol": "responses",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-6.1-sol",
+      "max_output_tokens": 8192,
+      "json_mode": true,
+      "request_options": {
+        "reasoning": {
+          "effort": "medium"
+        }
+      }
+    },
+    "generation_time_s": 13.950626863000252,
+    "input_tokens": 1827,
+    "output_tokens": 798,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 1824,
+    "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 1824
+    },
+    "cost_usd": null,
+    "estimated_cost_usd": 0.012546,
+    "pricing": {
+      "input_per_million_usd": 2,
+      "output_per_million_usd": 10,
+      "cached_input_per_million_usd": 0.1,
+      "cache_write_30m_per_million_usd": 2.5,
+      "cache_write_12h_per_million_usd": 5
+    },
+    "raw_response_path": "/home/hoangbui/Odoo/covgen-llm/responses/pilot-v2/seed-1/round-0.api-raw.json"
+  },
+  "cases": [
+    {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 0,
+            "quantity": 100
+          },
+          {
+            "price": 1,
+            "quantity": 101
+          }
+        ]
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Accept zero price and maximum valid quantity, then reject an excessive quantity.",
+      "branch": "quantity > 100"
+    },
+    {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 1234567,
+        "coupon": "SAVE10",
+        "customer_tier": "gold"
+      },
+      "expected": {
+        "value": 1077839
+      },
+      "objective": "Verify the coupon cap followed by a separately rounded tier discount.",
+      "branch": "SAVE10 capped at 100000; gold discount"
+    },
+    {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 500000,
+        "region": "local",
+        "weight": 31
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Ensure free-shipping eligibility does not bypass weight validation.",
+      "branch": "weight > 30 despite local free-shipping threshold"
+    },
+    {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 119,
+        "category": "reduced"
+      },
+      "expected": {
+        "value": 5
+      },
+      "objective": "Verify reduced-rate tax rounds down rather than to the nearest integer.",
+      "branch": "reduced category with fractional tax"
+    },
+    {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 250000,
+              "quantity": 2
+            }
+          ],
+          "coupon": "FLAT50",
+          "customer_tier": "silver",
+          "region": "local",
+          "weight": 3,
+          "category": "standard"
+        }
+      },
+      "expected": {
+        "value": 505150
+      },
+      "objective": "Verify discount ordering and use of discounted merchandise value for shipping and tax.",
+      "branch": "FLAT50 at threshold; silver tier; discounted subtotal below free shipping"
+    },
+    {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 109,
+        "returned_amount": 109,
+        "days_since_delivery": 30,
+        "damaged": false
+      },
+      "expected": {
+        "value": 99
+      },
+      "objective": "Verify day 30 remains eligible and the deducted fee is rounded down.",
+      "branch": "day 30; undamaged return; returned amount equals payment"
+    }
+  ]
+}

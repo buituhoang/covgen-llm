@@ -1,0 +1,1290 @@
+{
+  "source_sha256": "4287378bcb7816eb6458a05f6b89decd0acd0386511f5db017a95f727e662b7f",
+  "mutant_count": 93,
+  "counts": {
+    "killed": 60,
+    "survived": 32,
+    "not_covered": 1,
+    "equivalent": 0,
+    "invalid": 0,
+    "timeout": 0,
+    "execution_error": 0
+  },
+  "mutation_score_conservative": 64.51612903225806,
+  "score_policy": "killed / (all syntactically valid - reviewed equivalent); unreviewed equivalence may underestimate score; timeout/error are not kills",
+  "mutants": [
+    {
+      "id": "362597cac1a9",
+      "line": 5,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0008",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0011",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0013",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0017",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0035",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0036",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0037",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0043",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0051",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0055",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0057",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0068",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0073",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0081",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0084",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0087",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/362597cac1a9/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "c25fffb2c034",
+      "line": 7,
+      "operator": "Lt",
+      "original": "<",
+      "replacement": "<=",
+      "status": "survived"
+    },
+    {
+      "id": "45de975bcf01",
+      "line": 7,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "survived"
+    },
+    {
+      "id": "556c5f4e5983",
+      "line": 9,
+      "operator": "Lt",
+      "original": "<",
+      "replacement": "<=",
+      "status": "survived"
+    },
+    {
+      "id": "3b71acc189fa",
+      "line": 9,
+      "operator": "IntegerBoundary",
+      "original": "1",
+      "replacement": "2",
+      "status": "survived"
+    },
+    {
+      "id": "f9d2ae733158",
+      "line": 9,
+      "operator": "Or",
+      "original": "or",
+      "replacement": "and",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/f9d2ae733158/test_generated.py::test_case_0094"
+      ]
+    },
+    {
+      "id": "668ab7e56431",
+      "line": 9,
+      "operator": "Gt",
+      "original": ">",
+      "replacement": ">=",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/668ab7e56431/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "56d41ee12f93",
+      "line": 9,
+      "operator": "IntegerBoundary",
+      "original": "100",
+      "replacement": "101",
+      "status": "survived"
+    },
+    {
+      "id": "621193cf9794",
+      "line": 11,
+      "operator": "StatementDeletion",
+      "original": "total += item[\"price\"] * item[\"quantity\"]",
+      "replacement": "pass",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0008",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0011",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0013",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0017",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0035",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0036",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0037",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0043",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0055",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0057",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0068",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0073",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0081",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0084",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0087",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/621193cf9794/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "041ce5c0b205",
+      "line": 11,
+      "operator": "Mult",
+      "original": "*",
+      "replacement": "+",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0008",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0011",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0013",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0017",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0035",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0036",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0037",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0043",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0055",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0057",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0068",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0073",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0081",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0084",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0087",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/041ce5c0b205/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "f779de445759",
+      "line": 16,
+      "operator": "Lt",
+      "original": "<",
+      "replacement": "<=",
+      "status": "survived"
+    },
+    {
+      "id": "d2e09906a5ea",
+      "line": 16,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "survived"
+    },
+    {
+      "id": "fe3aa8a1e7a3",
+      "line": 20,
+      "operator": "Eq",
+      "original": "==",
+      "replacement": "!=",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0006",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0019",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0023",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0025",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0027",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0028",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0030",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0031",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0032",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0034",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0041",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0047",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0050",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0065",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0075",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0084",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0085",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fe3aa8a1e7a3/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "ae84a2bd75ff",
+      "line": 21,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/ae84a2bd75ff/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/ae84a2bd75ff/test_generated.py::test_case_0075",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/ae84a2bd75ff/test_generated.py::test_case_0084"
+      ]
+    },
+    {
+      "id": "53168db2d599",
+      "line": 22,
+      "operator": "Eq",
+      "original": "==",
+      "replacement": "!=",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0006",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0019",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0023",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0025",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0027",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0028",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0030",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0031",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0032",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0034",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0041",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0047",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0050",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0065",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0070",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0085",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0088",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/53168db2d599/test_generated.py::test_case_0095"
+      ]
+    },
+    {
+      "id": "9fa521dd09e2",
+      "line": 23,
+      "operator": "GtE",
+      "original": ">=",
+      "replacement": ">",
+      "status": "survived"
+    },
+    {
+      "id": "babb61b9d1c5",
+      "line": 23,
+      "operator": "IntegerBoundary",
+      "original": "200000",
+      "replacement": "200001",
+      "status": "survived"
+    },
+    {
+      "id": "6d7687087fab",
+      "line": 24,
+      "operator": "FloorDiv",
+      "original": "//",
+      "replacement": "*",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/6d7687087fab/test_generated.py::test_case_0019",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/6d7687087fab/test_generated.py::test_case_0050"
+      ]
+    },
+    {
+      "id": "fb4004e6087a",
+      "line": 24,
+      "operator": "IntegerBoundary",
+      "original": "10",
+      "replacement": "11",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fb4004e6087a/test_generated.py::test_case_0019",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fb4004e6087a/test_generated.py::test_case_0050"
+      ]
+    },
+    {
+      "id": "edeabd49812f",
+      "line": 24,
+      "operator": "IntegerBoundary",
+      "original": "100000",
+      "replacement": "100001",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/edeabd49812f/test_generated.py::test_case_0027",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/edeabd49812f/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/edeabd49812f/test_generated.py::test_case_0085",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/edeabd49812f/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "0ef6b3f38298",
+      "line": 26,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/0ef6b3f38298/test_generated.py::test_case_0095"
+      ]
+    },
+    {
+      "id": "fab29d8e0261",
+      "line": 27,
+      "operator": "Eq",
+      "original": "==",
+      "replacement": "!=",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fab29d8e0261/test_generated.py::test_case_0006",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fab29d8e0261/test_generated.py::test_case_0023",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fab29d8e0261/test_generated.py::test_case_0025",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fab29d8e0261/test_generated.py::test_case_0028",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fab29d8e0261/test_generated.py::test_case_0030",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fab29d8e0261/test_generated.py::test_case_0031",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fab29d8e0261/test_generated.py::test_case_0032",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fab29d8e0261/test_generated.py::test_case_0034",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fab29d8e0261/test_generated.py::test_case_0041",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fab29d8e0261/test_generated.py::test_case_0047",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fab29d8e0261/test_generated.py::test_case_0065",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/fab29d8e0261/test_generated.py::test_case_0070"
+      ]
+    },
+    {
+      "id": "4ce2ae910dd4",
+      "line": 28,
+      "operator": "GtE",
+      "original": ">=",
+      "replacement": ">",
+      "status": "survived"
+    },
+    {
+      "id": "be9e775e6e51",
+      "line": 28,
+      "operator": "IntegerBoundary",
+      "original": "500000",
+      "replacement": "500001",
+      "status": "survived"
+    },
+    {
+      "id": "8e1eb148409a",
+      "line": 29,
+      "operator": "IntegerBoundary",
+      "original": "50000",
+      "replacement": "50001",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8e1eb148409a/test_generated.py::test_case_0006",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8e1eb148409a/test_generated.py::test_case_0023",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8e1eb148409a/test_generated.py::test_case_0025",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8e1eb148409a/test_generated.py::test_case_0034",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8e1eb148409a/test_generated.py::test_case_0065"
+      ]
+    },
+    {
+      "id": "1724596fd511",
+      "line": 31,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/1724596fd511/test_generated.py::test_case_0070"
+      ]
+    },
+    {
+      "id": "8379db5009dc",
+      "line": 34,
+      "operator": "Sub",
+      "original": "-",
+      "replacement": "+",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8379db5009dc/test_generated.py::test_case_0006",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8379db5009dc/test_generated.py::test_case_0019",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8379db5009dc/test_generated.py::test_case_0023",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8379db5009dc/test_generated.py::test_case_0025",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8379db5009dc/test_generated.py::test_case_0027",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8379db5009dc/test_generated.py::test_case_0034",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8379db5009dc/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8379db5009dc/test_generated.py::test_case_0050",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8379db5009dc/test_generated.py::test_case_0065",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8379db5009dc/test_generated.py::test_case_0085",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8379db5009dc/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "29c40c30eeb7",
+      "line": 35,
+      "operator": "Eq",
+      "original": "==",
+      "replacement": "!=",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0006",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0019",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0023",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0025",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0027",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0034",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0050",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0065",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0070",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0075",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0084",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0085",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0088",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c40c30eeb7/test_generated.py::test_case_0095"
+      ]
+    },
+    {
+      "id": "df530a7a86e8",
+      "line": 36,
+      "operator": "StatementDeletion",
+      "original": "remaining -= remaining * 5 // 100",
+      "replacement": "pass",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/df530a7a86e8/test_generated.py::test_case_0027",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/df530a7a86e8/test_generated.py::test_case_0065",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/df530a7a86e8/test_generated.py::test_case_0084"
+      ]
+    },
+    {
+      "id": "c218956f7b9c",
+      "line": 36,
+      "operator": "Mult",
+      "original": "*",
+      "replacement": "+",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/c218956f7b9c/test_generated.py::test_case_0027",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/c218956f7b9c/test_generated.py::test_case_0065",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/c218956f7b9c/test_generated.py::test_case_0084"
+      ]
+    },
+    {
+      "id": "f9c745c1276f",
+      "line": 36,
+      "operator": "IntegerBoundary",
+      "original": "5",
+      "replacement": "6",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/f9c745c1276f/test_generated.py::test_case_0027",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/f9c745c1276f/test_generated.py::test_case_0065",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/f9c745c1276f/test_generated.py::test_case_0084"
+      ]
+    },
+    {
+      "id": "bf03ed9f167f",
+      "line": 36,
+      "operator": "FloorDiv",
+      "original": "//",
+      "replacement": "*",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/bf03ed9f167f/test_generated.py::test_case_0027",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/bf03ed9f167f/test_generated.py::test_case_0065",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/bf03ed9f167f/test_generated.py::test_case_0084"
+      ]
+    },
+    {
+      "id": "ed367f131ed8",
+      "line": 36,
+      "operator": "IntegerBoundary",
+      "original": "100",
+      "replacement": "101",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/ed367f131ed8/test_generated.py::test_case_0027",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/ed367f131ed8/test_generated.py::test_case_0065",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/ed367f131ed8/test_generated.py::test_case_0084"
+      ]
+    },
+    {
+      "id": "8ff858ecf598",
+      "line": 37,
+      "operator": "Eq",
+      "original": "==",
+      "replacement": "!=",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8ff858ecf598/test_generated.py::test_case_0006",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8ff858ecf598/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8ff858ecf598/test_generated.py::test_case_0019",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8ff858ecf598/test_generated.py::test_case_0023",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8ff858ecf598/test_generated.py::test_case_0025",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8ff858ecf598/test_generated.py::test_case_0034",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8ff858ecf598/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8ff858ecf598/test_generated.py::test_case_0050",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8ff858ecf598/test_generated.py::test_case_0070",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8ff858ecf598/test_generated.py::test_case_0075",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8ff858ecf598/test_generated.py::test_case_0085",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8ff858ecf598/test_generated.py::test_case_0088",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8ff858ecf598/test_generated.py::test_case_0095"
+      ]
+    },
+    {
+      "id": "03d1e98f1b1f",
+      "line": 38,
+      "operator": "StatementDeletion",
+      "original": "remaining -= remaining * 3 // 100",
+      "replacement": "pass",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/03d1e98f1b1f/test_generated.py::test_case_0019",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/03d1e98f1b1f/test_generated.py::test_case_0023",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/03d1e98f1b1f/test_generated.py::test_case_0034",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/03d1e98f1b1f/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/03d1e98f1b1f/test_generated.py::test_case_0070",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/03d1e98f1b1f/test_generated.py::test_case_0075",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/03d1e98f1b1f/test_generated.py::test_case_0085",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/03d1e98f1b1f/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "660d41e0a6f2",
+      "line": 38,
+      "operator": "Mult",
+      "original": "*",
+      "replacement": "+",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/660d41e0a6f2/test_generated.py::test_case_0019",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/660d41e0a6f2/test_generated.py::test_case_0023",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/660d41e0a6f2/test_generated.py::test_case_0034",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/660d41e0a6f2/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/660d41e0a6f2/test_generated.py::test_case_0070",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/660d41e0a6f2/test_generated.py::test_case_0075",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/660d41e0a6f2/test_generated.py::test_case_0085",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/660d41e0a6f2/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "602c6c188b8c",
+      "line": 38,
+      "operator": "IntegerBoundary",
+      "original": "3",
+      "replacement": "4",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/602c6c188b8c/test_generated.py::test_case_0019",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/602c6c188b8c/test_generated.py::test_case_0023",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/602c6c188b8c/test_generated.py::test_case_0034",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/602c6c188b8c/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/602c6c188b8c/test_generated.py::test_case_0070",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/602c6c188b8c/test_generated.py::test_case_0075",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/602c6c188b8c/test_generated.py::test_case_0085",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/602c6c188b8c/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "b51bf8ace864",
+      "line": 38,
+      "operator": "FloorDiv",
+      "original": "//",
+      "replacement": "*",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51bf8ace864/test_generated.py::test_case_0019",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51bf8ace864/test_generated.py::test_case_0023",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51bf8ace864/test_generated.py::test_case_0034",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51bf8ace864/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51bf8ace864/test_generated.py::test_case_0070",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51bf8ace864/test_generated.py::test_case_0075",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51bf8ace864/test_generated.py::test_case_0085",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51bf8ace864/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "da17ce04e5c5",
+      "line": 38,
+      "operator": "IntegerBoundary",
+      "original": "100",
+      "replacement": "101",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/da17ce04e5c5/test_generated.py::test_case_0019",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/da17ce04e5c5/test_generated.py::test_case_0023",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/da17ce04e5c5/test_generated.py::test_case_0034",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/da17ce04e5c5/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/da17ce04e5c5/test_generated.py::test_case_0070",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/da17ce04e5c5/test_generated.py::test_case_0075",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/da17ce04e5c5/test_generated.py::test_case_0085",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/da17ce04e5c5/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "696c15ff3bcf",
+      "line": 39,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "survived"
+    },
+    {
+      "id": "5b9e7ded6297",
+      "line": 43,
+      "operator": "Lt",
+      "original": "<",
+      "replacement": "<=",
+      "status": "survived"
+    },
+    {
+      "id": "773e2039d6d5",
+      "line": 43,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "survived"
+    },
+    {
+      "id": "f81242add6d8",
+      "line": 47,
+      "operator": "Lt",
+      "original": "<",
+      "replacement": "<=",
+      "status": "survived"
+    },
+    {
+      "id": "a8f447aae72f",
+      "line": 47,
+      "operator": "IntegerBoundary",
+      "original": "1",
+      "replacement": "2",
+      "status": "survived"
+    },
+    {
+      "id": "29c32dd4acd0",
+      "line": 47,
+      "operator": "Or",
+      "original": "or",
+      "replacement": "and",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c32dd4acd0/test_generated.py::test_case_0016",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c32dd4acd0/test_generated.py::test_case_0020",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/29c32dd4acd0/test_generated.py::test_case_0066"
+      ]
+    },
+    {
+      "id": "3bb97903a0b6",
+      "line": 47,
+      "operator": "Gt",
+      "original": ">",
+      "replacement": ">=",
+      "status": "survived"
+    },
+    {
+      "id": "0a4fe0271946",
+      "line": 47,
+      "operator": "IntegerBoundary",
+      "original": "30",
+      "replacement": "31",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/0a4fe0271946/test_generated.py::test_case_0016"
+      ]
+    },
+    {
+      "id": "372584d24224",
+      "line": 49,
+      "operator": "Eq",
+      "original": "==",
+      "replacement": "!=",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/372584d24224/test_generated.py::test_case_0015",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/372584d24224/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/372584d24224/test_generated.py::test_case_0026",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/372584d24224/test_generated.py::test_case_0044",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/372584d24224/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/372584d24224/test_generated.py::test_case_0058",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/372584d24224/test_generated.py::test_case_0061",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/372584d24224/test_generated.py::test_case_0067",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/372584d24224/test_generated.py::test_case_0084",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/372584d24224/test_generated.py::test_case_0088",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/372584d24224/test_generated.py::test_case_0092"
+      ]
+    },
+    {
+      "id": "2f1abe5aa7b3",
+      "line": 49,
+      "operator": "And",
+      "original": "and",
+      "replacement": "or",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2f1abe5aa7b3/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2f1abe5aa7b3/test_generated.py::test_case_0033",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2f1abe5aa7b3/test_generated.py::test_case_0058",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2f1abe5aa7b3/test_generated.py::test_case_0067"
+      ]
+    },
+    {
+      "id": "7623134a97a7",
+      "line": 49,
+      "operator": "GtE",
+      "original": ">=",
+      "replacement": ">",
+      "status": "survived"
+    },
+    {
+      "id": "934825b3825d",
+      "line": 49,
+      "operator": "IntegerBoundary",
+      "original": "500000",
+      "replacement": "500001",
+      "status": "survived"
+    },
+    {
+      "id": "5f8e40af83f5",
+      "line": 50,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/5f8e40af83f5/test_generated.py::test_case_0015",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/5f8e40af83f5/test_generated.py::test_case_0026",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/5f8e40af83f5/test_generated.py::test_case_0044",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/5f8e40af83f5/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/5f8e40af83f5/test_generated.py::test_case_0061",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/5f8e40af83f5/test_generated.py::test_case_0084",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/5f8e40af83f5/test_generated.py::test_case_0088",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/5f8e40af83f5/test_generated.py::test_case_0092"
+      ]
+    },
+    {
+      "id": "f23fe4a8dc95",
+      "line": 51,
+      "operator": "Eq",
+      "original": "==",
+      "replacement": "!=",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/f23fe4a8dc95/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/f23fe4a8dc95/test_generated.py::test_case_0033",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/f23fe4a8dc95/test_generated.py::test_case_0058",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/f23fe4a8dc95/test_generated.py::test_case_0067",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/f23fe4a8dc95/test_generated.py::test_case_0079",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/f23fe4a8dc95/test_generated.py::test_case_0080",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/f23fe4a8dc95/test_generated.py::test_case_0099"
+      ]
+    },
+    {
+      "id": "322b6d365f70",
+      "line": 52,
+      "operator": "IntegerBoundary",
+      "original": "20000",
+      "replacement": "20001",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/322b6d365f70/test_generated.py::test_case_0033"
+      ]
+    },
+    {
+      "id": "1d844f34d122",
+      "line": 54,
+      "operator": "IntegerBoundary",
+      "original": "40000",
+      "replacement": "40001",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/1d844f34d122/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/1d844f34d122/test_generated.py::test_case_0058",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/1d844f34d122/test_generated.py::test_case_0067",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/1d844f34d122/test_generated.py::test_case_0079",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/1d844f34d122/test_generated.py::test_case_0080",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/1d844f34d122/test_generated.py::test_case_0099"
+      ]
+    },
+    {
+      "id": "44757da3c9ca",
+      "line": 55,
+      "operator": "Gt",
+      "original": ">",
+      "replacement": ">=",
+      "status": "survived"
+    },
+    {
+      "id": "7fc82d2c7d45",
+      "line": 55,
+      "operator": "IntegerBoundary",
+      "original": "2",
+      "replacement": "3",
+      "status": "survived"
+    },
+    {
+      "id": "118522a92d61",
+      "line": 56,
+      "operator": "StatementDeletion",
+      "original": "base += (weight - 2) * 5000",
+      "replacement": "pass",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/118522a92d61/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/118522a92d61/test_generated.py::test_case_0033",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/118522a92d61/test_generated.py::test_case_0058",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/118522a92d61/test_generated.py::test_case_0067",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/118522a92d61/test_generated.py::test_case_0079",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/118522a92d61/test_generated.py::test_case_0080",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/118522a92d61/test_generated.py::test_case_0099"
+      ]
+    },
+    {
+      "id": "b3ddab5e23f2",
+      "line": 56,
+      "operator": "Sub",
+      "original": "-",
+      "replacement": "+",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b3ddab5e23f2/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b3ddab5e23f2/test_generated.py::test_case_0033",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b3ddab5e23f2/test_generated.py::test_case_0058",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b3ddab5e23f2/test_generated.py::test_case_0067",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b3ddab5e23f2/test_generated.py::test_case_0079",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b3ddab5e23f2/test_generated.py::test_case_0080",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b3ddab5e23f2/test_generated.py::test_case_0099"
+      ]
+    },
+    {
+      "id": "6f536a1c302b",
+      "line": 56,
+      "operator": "IntegerBoundary",
+      "original": "2",
+      "replacement": "3",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/6f536a1c302b/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/6f536a1c302b/test_generated.py::test_case_0033",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/6f536a1c302b/test_generated.py::test_case_0058",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/6f536a1c302b/test_generated.py::test_case_0067",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/6f536a1c302b/test_generated.py::test_case_0079",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/6f536a1c302b/test_generated.py::test_case_0080",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/6f536a1c302b/test_generated.py::test_case_0099"
+      ]
+    },
+    {
+      "id": "c618996cc74a",
+      "line": 56,
+      "operator": "Mult",
+      "original": "*",
+      "replacement": "+",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/c618996cc74a/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/c618996cc74a/test_generated.py::test_case_0033",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/c618996cc74a/test_generated.py::test_case_0058",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/c618996cc74a/test_generated.py::test_case_0067",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/c618996cc74a/test_generated.py::test_case_0079",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/c618996cc74a/test_generated.py::test_case_0080",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/c618996cc74a/test_generated.py::test_case_0099"
+      ]
+    },
+    {
+      "id": "b51b00fd2da6",
+      "line": 56,
+      "operator": "IntegerBoundary",
+      "original": "5000",
+      "replacement": "5001",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51b00fd2da6/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51b00fd2da6/test_generated.py::test_case_0033",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51b00fd2da6/test_generated.py::test_case_0058",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51b00fd2da6/test_generated.py::test_case_0067",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51b00fd2da6/test_generated.py::test_case_0079",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51b00fd2da6/test_generated.py::test_case_0080",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b51b00fd2da6/test_generated.py::test_case_0099"
+      ]
+    },
+    {
+      "id": "dc0f025d8a98",
+      "line": 61,
+      "operator": "Lt",
+      "original": "<",
+      "replacement": "<=",
+      "status": "survived"
+    },
+    {
+      "id": "29140d9729e7",
+      "line": 61,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "survived"
+    },
+    {
+      "id": "18bd1189ac09",
+      "line": 63,
+      "operator": "Eq",
+      "original": "==",
+      "replacement": "!=",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0002",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0010",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0021",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0022",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0024",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0048",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0052",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0060",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0062",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0063",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0071",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0076",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0083",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0084",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0086",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0088",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0089",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/18bd1189ac09/test_generated.py::test_case_0096"
+      ]
+    },
+    {
+      "id": "2cbdc6ee76d0",
+      "line": 64,
+      "operator": "Mult",
+      "original": "*",
+      "replacement": "+",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2cbdc6ee76d0/test_generated.py::test_case_0010",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2cbdc6ee76d0/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2cbdc6ee76d0/test_generated.py::test_case_0084",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2cbdc6ee76d0/test_generated.py::test_case_0096"
+      ]
+    },
+    {
+      "id": "2e0260d41c8f",
+      "line": 64,
+      "operator": "IntegerBoundary",
+      "original": "10",
+      "replacement": "11",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2e0260d41c8f/test_generated.py::test_case_0010",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2e0260d41c8f/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2e0260d41c8f/test_generated.py::test_case_0084",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2e0260d41c8f/test_generated.py::test_case_0096"
+      ]
+    },
+    {
+      "id": "df33f4446682",
+      "line": 64,
+      "operator": "FloorDiv",
+      "original": "//",
+      "replacement": "*",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/df33f4446682/test_generated.py::test_case_0010",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/df33f4446682/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/df33f4446682/test_generated.py::test_case_0084",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/df33f4446682/test_generated.py::test_case_0096"
+      ]
+    },
+    {
+      "id": "4135fbf8c19e",
+      "line": 64,
+      "operator": "IntegerBoundary",
+      "original": "100",
+      "replacement": "101",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/4135fbf8c19e/test_generated.py::test_case_0010",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/4135fbf8c19e/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/4135fbf8c19e/test_generated.py::test_case_0084",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/4135fbf8c19e/test_generated.py::test_case_0096"
+      ]
+    },
+    {
+      "id": "e93102b327fd",
+      "line": 65,
+      "operator": "Eq",
+      "original": "==",
+      "replacement": "!=",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0002",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0021",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0022",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0024",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0048",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0052",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0060",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0062",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0063",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0071",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0076",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0083",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0086",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0088",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/e93102b327fd/test_generated.py::test_case_0089"
+      ]
+    },
+    {
+      "id": "8eb5c287d0db",
+      "line": 66,
+      "operator": "Mult",
+      "original": "*",
+      "replacement": "+",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8eb5c287d0db/test_generated.py::test_case_0062",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8eb5c287d0db/test_generated.py::test_case_0076",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/8eb5c287d0db/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "feb791f90547",
+      "line": 66,
+      "operator": "IntegerBoundary",
+      "original": "5",
+      "replacement": "6",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/feb791f90547/test_generated.py::test_case_0062",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/feb791f90547/test_generated.py::test_case_0076",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/feb791f90547/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "2f284f09a6dd",
+      "line": 66,
+      "operator": "FloorDiv",
+      "original": "//",
+      "replacement": "*",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2f284f09a6dd/test_generated.py::test_case_0062",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2f284f09a6dd/test_generated.py::test_case_0076",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/2f284f09a6dd/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "1b04237552f6",
+      "line": 66,
+      "operator": "IntegerBoundary",
+      "original": "100",
+      "replacement": "101",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/1b04237552f6/test_generated.py::test_case_0062",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/1b04237552f6/test_generated.py::test_case_0076",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/1b04237552f6/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "d05bd242e132",
+      "line": 67,
+      "operator": "Eq",
+      "original": "==",
+      "replacement": "!=",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d05bd242e132/test_generated.py::test_case_0002",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d05bd242e132/test_generated.py::test_case_0021",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d05bd242e132/test_generated.py::test_case_0022",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d05bd242e132/test_generated.py::test_case_0024",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d05bd242e132/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d05bd242e132/test_generated.py::test_case_0048",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d05bd242e132/test_generated.py::test_case_0052",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d05bd242e132/test_generated.py::test_case_0060",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d05bd242e132/test_generated.py::test_case_0063",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d05bd242e132/test_generated.py::test_case_0071",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d05bd242e132/test_generated.py::test_case_0083",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d05bd242e132/test_generated.py::test_case_0086",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d05bd242e132/test_generated.py::test_case_0089"
+      ]
+    },
+    {
+      "id": "feb27c3159ff",
+      "line": 68,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/feb27c3159ff/test_generated.py::test_case_0024",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/feb27c3159ff/test_generated.py::test_case_0045",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/feb27c3159ff/test_generated.py::test_case_0052",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/feb27c3159ff/test_generated.py::test_case_0071",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/feb27c3159ff/test_generated.py::test_case_0089"
+      ]
+    },
+    {
+      "id": "152b48678bd3",
+      "line": 78,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "not_covered"
+    },
+    {
+      "id": "d1e7faab5ed4",
+      "line": 79,
+      "operator": "Add",
+      "original": "+",
+      "replacement": "-",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d1e7faab5ed4/test_generated.py::test_case_0018"
+      ]
+    },
+    {
+      "id": "af864ab01009",
+      "line": 79,
+      "operator": "Add",
+      "original": "+",
+      "replacement": "-",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/af864ab01009/test_generated.py::test_case_0018",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/af864ab01009/test_generated.py::test_case_0084",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/af864ab01009/test_generated.py::test_case_0088"
+      ]
+    },
+    {
+      "id": "8d7d4673aa83",
+      "line": 83,
+      "operator": "Lt",
+      "original": "<",
+      "replacement": "<=",
+      "status": "survived"
+    },
+    {
+      "id": "d24e7483a00e",
+      "line": 83,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "survived"
+    },
+    {
+      "id": "1eff09bc14fd",
+      "line": 85,
+      "operator": "Lt",
+      "original": "<",
+      "replacement": "<=",
+      "status": "survived"
+    },
+    {
+      "id": "429c327d2336",
+      "line": 85,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "survived"
+    },
+    {
+      "id": "7403b94cd9ec",
+      "line": 85,
+      "operator": "Or",
+      "original": "or",
+      "replacement": "and",
+      "status": "survived"
+    },
+    {
+      "id": "a0aa71b40226",
+      "line": 85,
+      "operator": "Gt",
+      "original": ">",
+      "replacement": ">=",
+      "status": "survived"
+    },
+    {
+      "id": "5fa7305fe47f",
+      "line": 87,
+      "operator": "Lt",
+      "original": "<",
+      "replacement": "<=",
+      "status": "survived"
+    },
+    {
+      "id": "1bec548e4acb",
+      "line": 87,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "survived"
+    },
+    {
+      "id": "17d2a6cbe301",
+      "line": 89,
+      "operator": "Gt",
+      "original": ">",
+      "replacement": ">=",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/17d2a6cbe301/test_generated.py::test_case_0072"
+      ]
+    },
+    {
+      "id": "92e1bf41b548",
+      "line": 89,
+      "operator": "IntegerBoundary",
+      "original": "30",
+      "replacement": "31",
+      "status": "survived"
+    },
+    {
+      "id": "d3aa8b5ed7c4",
+      "line": 90,
+      "operator": "IntegerBoundary",
+      "original": "0",
+      "replacement": "1",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d3aa8b5ed7c4/test_generated.py::test_case_0014",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d3aa8b5ed7c4/test_generated.py::test_case_0049",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d3aa8b5ed7c4/test_generated.py::test_case_0059",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d3aa8b5ed7c4/test_generated.py::test_case_0082"
+      ]
+    },
+    {
+      "id": "d95fe116f800",
+      "line": 93,
+      "operator": "Sub",
+      "original": "-",
+      "replacement": "+",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d95fe116f800/test_generated.py::test_case_0040",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d95fe116f800/test_generated.py::test_case_0054",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d95fe116f800/test_generated.py::test_case_0072",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d95fe116f800/test_generated.py::test_case_0090",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d95fe116f800/test_generated.py::test_case_0091",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d95fe116f800/test_generated.py::test_case_0093",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/d95fe116f800/test_generated.py::test_case_0097"
+      ]
+    },
+    {
+      "id": "dafdbefa4a79",
+      "line": 93,
+      "operator": "FloorDiv",
+      "original": "//",
+      "replacement": "*",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/dafdbefa4a79/test_generated.py::test_case_0040",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/dafdbefa4a79/test_generated.py::test_case_0054",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/dafdbefa4a79/test_generated.py::test_case_0072",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/dafdbefa4a79/test_generated.py::test_case_0090",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/dafdbefa4a79/test_generated.py::test_case_0091",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/dafdbefa4a79/test_generated.py::test_case_0093",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/dafdbefa4a79/test_generated.py::test_case_0097"
+      ]
+    },
+    {
+      "id": "b987b5e2bedc",
+      "line": 93,
+      "operator": "IntegerBoundary",
+      "original": "10",
+      "replacement": "11",
+      "status": "killed",
+      "killing_tests": [
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b987b5e2bedc/test_generated.py::test_case_0040",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b987b5e2bedc/test_generated.py::test_case_0054",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b987b5e2bedc/test_generated.py::test_case_0072",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b987b5e2bedc/test_generated.py::test_case_0090",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b987b5e2bedc/test_generated.py::test_case_0091",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b987b5e2bedc/test_generated.py::test_case_0093",
+        "artifacts/api-gpt61-check/random/seed-1/mutation/b987b5e2bedc/test_generated.py::test_case_0097"
+      ]
+    }
+  ]
+}

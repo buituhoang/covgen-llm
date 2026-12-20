@@ -1,0 +1,420 @@
+{
+  "phase": "pilot",
+  "methods": {
+    "direct": {
+      "run_count": 1,
+      "test_count": {
+        "known_count": 1,
+        "mean": 30,
+        "median": 30,
+        "stdev": null
+      },
+      "statement_coverage": {
+        "known_count": 1,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": null
+      },
+      "branch_coverage": {
+        "known_count": 1,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": null
+      },
+      "function_coverage": {
+        "known_count": 1,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": null
+      },
+      "mutation_score_conservative": {
+        "known_count": 1,
+        "mean": 88.17204301075269,
+        "median": 88.17204301075269,
+        "stdev": null
+      },
+      "generation_time_s": {
+        "known_count": 1,
+        "mean": 47.36170978500013,
+        "median": 47.36170978500013,
+        "stdev": null
+      },
+      "final_execution_time_s": {
+        "known_count": 1,
+        "mean": 0.2370855430008305,
+        "median": 0.2370855430008305,
+        "stdev": null
+      },
+      "total_execution_time_s": {
+        "known_count": 1,
+        "mean": 0.2370855430008305,
+        "median": 0.2370855430008305,
+        "stdev": null
+      },
+      "cost_usd": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "estimated_cost_usd": {
+        "known_count": 1,
+        "mean": 0.034836,
+        "median": 0.034836,
+        "stdev": null
+      },
+      "input_tokens": {
+        "known_count": 1,
+        "mean": 2323,
+        "median": 2323,
+        "stdev": null
+      },
+      "output_tokens": {
+        "known_count": 1,
+        "mean": 2903,
+        "median": 2903,
+        "stdev": null
+      },
+      "candidate_count": {
+        "known_count": 1,
+        "mean": 30,
+        "median": 30,
+        "stdev": null
+      },
+      "rounds": {
+        "known_count": 1,
+        "mean": 1,
+        "median": 1,
+        "stdev": null
+      },
+      "validation_time_s": {
+        "known_count": 1,
+        "mean": 0.0004975780002496322,
+        "median": 0.0004975780002496322,
+        "stdev": null
+      }
+    },
+    "guided": {
+      "run_count": 1,
+      "test_count": {
+        "known_count": 1,
+        "mean": 30,
+        "median": 30,
+        "stdev": null
+      },
+      "statement_coverage": {
+        "known_count": 1,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": null
+      },
+      "branch_coverage": {
+        "known_count": 1,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": null
+      },
+      "function_coverage": {
+        "known_count": 1,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": null
+      },
+      "mutation_score_conservative": {
+        "known_count": 1,
+        "mean": 88.17204301075269,
+        "median": 88.17204301075269,
+        "stdev": null
+      },
+      "generation_time_s": {
+        "known_count": 1,
+        "mean": 47.36170978500013,
+        "median": 47.36170978500013,
+        "stdev": null
+      },
+      "final_execution_time_s": {
+        "known_count": 1,
+        "mean": 0.2811656640005822,
+        "median": 0.2811656640005822,
+        "stdev": null
+      },
+      "total_execution_time_s": {
+        "known_count": 1,
+        "mean": 0.2811656640005822,
+        "median": 0.2811656640005822,
+        "stdev": null
+      },
+      "cost_usd": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "estimated_cost_usd": {
+        "known_count": 1,
+        "mean": 0.034836,
+        "median": 0.034836,
+        "stdev": null
+      },
+      "input_tokens": {
+        "known_count": 1,
+        "mean": 2323,
+        "median": 2323,
+        "stdev": null
+      },
+      "output_tokens": {
+        "known_count": 1,
+        "mean": 2903,
+        "median": 2903,
+        "stdev": null
+      },
+      "candidate_count": {
+        "known_count": 1,
+        "mean": 30,
+        "median": 30,
+        "stdev": null
+      },
+      "rounds": {
+        "known_count": 1,
+        "mean": 1,
+        "median": 1,
+        "stdev": null
+      },
+      "validation_time_s": {
+        "known_count": 1,
+        "mean": 0.0005276229994706227,
+        "median": 0.0005276229994706227,
+        "stdev": null
+      }
+    },
+    "manual": {
+      "run_count": 1,
+      "test_count": {
+        "known_count": 1,
+        "mean": 38,
+        "median": 38,
+        "stdev": null
+      },
+      "statement_coverage": {
+        "known_count": 1,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": null
+      },
+      "branch_coverage": {
+        "known_count": 1,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": null
+      },
+      "function_coverage": {
+        "known_count": 1,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": null
+      },
+      "mutation_score_conservative": {
+        "known_count": 1,
+        "mean": 87.09677419354838,
+        "median": 87.09677419354838,
+        "stdev": null
+      },
+      "generation_time_s": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "final_execution_time_s": {
+        "known_count": 1,
+        "mean": 0.311692103000496,
+        "median": 0.311692103000496,
+        "stdev": null
+      },
+      "total_execution_time_s": {
+        "known_count": 1,
+        "mean": 0.311692103000496,
+        "median": 0.311692103000496,
+        "stdev": null
+      },
+      "cost_usd": {
+        "known_count": 1,
+        "mean": 0,
+        "median": 0,
+        "stdev": null
+      },
+      "estimated_cost_usd": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "input_tokens": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "output_tokens": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "candidate_count": {
+        "known_count": 1,
+        "mean": 38,
+        "median": 38,
+        "stdev": null
+      },
+      "rounds": {
+        "known_count": 1,
+        "mean": 1,
+        "median": 1,
+        "stdev": null
+      },
+      "validation_time_s": {
+        "known_count": 1,
+        "mean": 0.0006665999999313499,
+        "median": 0.0006665999999313499,
+        "stdev": null
+      }
+    },
+    "random": {
+      "run_count": 3,
+      "test_count": {
+        "known_count": 3,
+        "mean": 97.66666666666667,
+        "median": 97,
+        "stdev": 2.0816659994661326
+      },
+      "statement_coverage": {
+        "known_count": 3,
+        "mean": 89.91228070175438,
+        "median": 89.47368421052632,
+        "stdev": 0.7596714068284519
+      },
+      "branch_coverage": {
+        "known_count": 3,
+        "mean": 85.71428571428571,
+        "median": 85.71428571428571,
+        "stdev": 0.0
+      },
+      "function_coverage": {
+        "known_count": 3,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": 0.0
+      },
+      "mutation_score_conservative": {
+        "known_count": 3,
+        "mean": 66.66666666666667,
+        "median": 64.51612903225806,
+        "stdev": 4.686988111334061
+      },
+      "generation_time_s": {
+        "known_count": 3,
+        "mean": 0.0014729946666799758,
+        "median": 0.0014893279994794284,
+        "stdev": 0.0003686974380342328
+      },
+      "final_execution_time_s": {
+        "known_count": 3,
+        "mean": 0.7161042253334623,
+        "median": 0.6492711199998666,
+        "stdev": 0.1793089767657541
+      },
+      "total_execution_time_s": {
+        "known_count": 3,
+        "mean": 0.7161042253334623,
+        "median": 0.6492711199998666,
+        "stdev": 0.1793089767657541
+      },
+      "cost_usd": {
+        "known_count": 3,
+        "mean": 0,
+        "median": 0,
+        "stdev": 0.0
+      },
+      "estimated_cost_usd": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "input_tokens": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "output_tokens": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "candidate_count": {
+        "known_count": 3,
+        "mean": 100,
+        "median": 100,
+        "stdev": 0.0
+      },
+      "rounds": {
+        "known_count": 3,
+        "mean": 1,
+        "median": 1,
+        "stdev": 0.0
+      },
+      "validation_time_s": {
+        "known_count": 3,
+        "mean": 0.001747788999940288,
+        "median": 0.0017789900002753711,
+        "stdev": 0.00011588669617125519
+      }
+    }
+  },
+  "paired_deltas": [
+    {
+      "seed": 0,
+      "additional_killed_mutants": [],
+      "lost_killed_mutants": [],
+      "branch_coverage_delta": 0.0,
+      "statement_coverage_delta": 0.0,
+      "mutation_score_conservative_delta": 0.0
+    }
+  ],
+  "revision": {
+    "files": {
+      "src/covgen/__init__.py": "6ea6fdb1bee372757adc9831f19af49faa107a45af4d06bf4d51ece8f34a1338",
+      "src/covgen/analysis.py": "9de022971fe7de929a330c431d12071449b02e6eadeed7f0c67454cac222f586",
+      "src/covgen/api.py": "41c0106e2854d5b722ea5b512b029da526e89ee2e3d4367de04253585891a993",
+      "src/covgen/cases.py": "47f8d0238a7098f921ba549b91e722094c3091319d132d455bbb058a592917e8",
+      "src/covgen/cli.py": "da3f9f10d2c6bce56dd50aaee0730e6e4646bdfd0b971374e3f9257cd0dd24e0",
+      "src/covgen/experiment.py": "6587933a50ecebe97087f92c39490fec361391dd9bf24e3501b82d6a40bd50ea",
+      "src/covgen/generators.py": "b1a7ef5d8995c2b3385b7805e2fb5e0a58a53fdacaa6158ee1b306689704a22d",
+      "src/covgen/io.py": "cee84d8fc04a596b5abb304df324e45bc6a1178a31708534f58fb74c4337cde2",
+      "src/covgen/llm.py": "08cc1d04565a7f516efd44de9b11d480ca6d9be90ff380c868d9615151275da1",
+      "src/covgen/mutation.py": "3fdeb3a2a9e3ef6472a7bb40976406e0747e7487f502e349092222e09f15ef6d",
+      "src/covgen/oracle.py": "ae57c6a6b30809a783e9c53c1f1f890d9d55e803f3af4724e0ab270c34bdb60e",
+      "src/covgen/runner.py": "63cefb8450b9786055abca84c0288c5d4902ede7133c016eb373f41f4cc7a00b",
+      "src/covgen/subject.py": "4287378bcb7816eb6458a05f6b89decd0acd0386511f5db017a95f727e662b7f",
+      "src/covgen/worker.py": "791b541dda7618d29589edea54bd171fb3e917ecc65bb420e1097963162c2190",
+      "prompts/direct.txt": "e1da55588659425b3b555f764df5f0288061cf536426c40253d6906dd56db7e8",
+      "prompts/feedback.txt": "46eb2da7cb46a5dc387aff18a3871a1a1166500728f2bbebf3cf13ade0867ae6",
+      "data/manual.json": "c2123d5bf0475ec4c741df25cb4532e871504a7786fdbfc0d9ffc6d4a85053e4",
+      "data/manual_provenance.json": "95fa4454207c27506b40926b404f3cb1d44b10a4a80063d25496627583d9ef7a",
+      "docs/SUBJECT_SPEC.md": "72ae3963f271c370ce3268cf97a4319ca274c8e9b00a4ca31658c073def20373",
+      "pyproject.toml": "8af04e3ed1c05448d92250962a3636b688c156eb4af6dc7b49a7eadda08804d5"
+    },
+    "environment": {
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+      "pytest": "9.2.0",
+      "coverage": "7.16.2"
+    }
+  },
+  "control_paired_deltas": [],
+  "analysis_sha256": "cfa2bb9ba14c4a8ef8eca1c7a661f7b082d17fe52f287fd8992eea567309813b",
+  "statistics_sha256": "822a2c50861748a43b6f788535c9c71c2fa65b0098f1a4ee3a0f592a08b5e3bd"
+}

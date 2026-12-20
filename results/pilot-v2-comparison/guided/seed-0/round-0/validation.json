@@ -1,0 +1,121 @@
+[
+  {
+    "index": 0,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 0,
+            "quantity": 1
+          },
+          {
+            "price": 123,
+            "quantity": 100
+          }
+        ]
+      },
+      "expected": {
+        "value": 12300
+      },
+      "objective": "Verify accumulation with zero price and quantity boundaries.",
+      "branch": "Valid quantities at 1 and 100."
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 1,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 1100011,
+        "coupon": "SAVE10",
+        "customer_tier": "silver"
+      },
+      "expected": {
+        "value": 970011
+      },
+      "objective": "Verify coupon cap followed by rounded tier discount.",
+      "branch": "SAVE10 exceeds cap; silver discount applies afterward."
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 2,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 500000,
+        "region": "local",
+        "weight": 31
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Ensure invalid weight is rejected despite free-shipping eligibility.",
+      "branch": "Weight exceeds 30 at local free-shipping threshold."
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 3,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 199,
+        "category": "reduced"
+      },
+      "expected": {
+        "value": 9
+      },
+      "objective": "Verify reduced tax rounds down.",
+      "branch": "Reduced category with fractional tax."
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 4,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 550000,
+              "quantity": 1
+            }
+          ],
+          "coupon": "FLAT50",
+          "customer_tier": "gold",
+          "region": "local",
+          "weight": 3,
+          "category": "standard"
+        }
+      },
+      "expected": {
+        "value": 547500
+      },
+      "objective": "Verify sequential discounts and tax and shipping on discounted subtotal.",
+      "branch": "Discounts cross below free-shipping threshold; weight surcharge applies."
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 5,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 109,
+        "returned_amount": 109,
+        "days_since_delivery": 30,
+        "damaged": false
+      },
+      "expected": {
+        "value": 99
+      },
+      "objective": "Verify day-30 eligibility and rounded restocking deduction.",
+      "branch": "Undamaged return at inclusive deadline."
+    },
+    "status": "accepted"
+  }
+]

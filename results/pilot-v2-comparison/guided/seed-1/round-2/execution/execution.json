@@ -1,0 +1,229 @@
+{
+  "exit_code": 0,
+  "execution_time_s": 0.2286722799999552,
+  "tests": [
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0000",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0004048639998472936
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0001",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031530100022791885
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0002",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00028405000011844095
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0003",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002737810000326135
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0004",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002725080003074254
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0005",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.000323546999879909
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0006",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031480000006922637
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0007",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002625090000947239
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0008",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002595229998405557
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0009",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00042213799997625756
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0010",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00029201600000305916
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0011",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002540820000831445
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0012",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00025425299963899306
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0013",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00039123799979279283
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0014",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.000304600000163191
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0015",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002883589995690272
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0016",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003168240000377409
+    },
+    {
+      "test": "artifacts/pilot-v2-mutation/guided/seed-1/round-2/execution/test_generated.py::test_case_0017",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003270339998380223
+    }
+  ],
+  "called_functions": [
+    "apply_discount",
+    "calculate_refund",
+    "calculate_shipping",
+    "calculate_subtotal",
+    "calculate_tax",
+    "calculate_total"
+  ],
+  "function_coverage": 100.0,
+  "statement_coverage": 93.42105263157895,
+  "branch_coverage": 91.07142857142857,
+  "num_statements": 76,
+  "num_branches": 56,
+  "executed_lines": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    15,
+    16,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    29,
+    31,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42,
+    43,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    54,
+    55,
+    56,
+    57,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    82,
+    83,
+    85,
+    86,
+    87,
+    89,
+    90,
+    91,
+    92,
+    93
+  ],
+  "missing_lines": [
+    17,
+    19,
+    44,
+    84,
+    88
+  ],
+  "missing_branches": [
+    [
+      16,
+      17
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      83,
+      84
+    ],
+    [
+      87,
+      88
+    ]
+  ]
+}

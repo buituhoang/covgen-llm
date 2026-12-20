@@ -206,7 +206,7 @@ Kết quả trung thực vẫn có giá trị nếu P4 không thắng: phân tí
 
 ## 11. Bước triển khai tiếp theo
 
-Đặc tả, subject/oracle, khung Python và vòng đo coverage/mutation đã được triển khai. Bước tiếp theo là nhóm rà soát đặc tả/oracle/P1, chọn cấu hình pilot xử lý trần coverage và ngân sách API; sau đó khóa cấu hình trước thực nghiệm lặp chính thức. Không chuyển dữ liệu pilot thành formal bằng cách đổi nhãn.
+Đặc tả, subject/oracle, khung Python và vòng đo coverage/mutation đã được triển khai. Pilot v2 giới hạn 6 case đã tránh trần coverage, có đối chứng không feedback trên hai seed và đã đo mutation cùng 10 seed Random. Bước tiếp theo là nhóm review đặc tả/oracle/P1/mutant, chốt cấu hình rồi freeze trước thực nghiệm chính thức. Người dùng đã cấp tối đa 5 USD nhưng xác nhận chưa review độc lập và chỉ tiếp tục pilot. Không chuyển dữ liệu pilot thành formal bằng cách đổi nhãn.
 
 ## 12. Cập nhật triển khai
 
@@ -215,3 +215,9 @@ Kết quả trung thực vẫn có giá trị nếu P4 không thắng: phân tí
 Đã bổ sung API adapter cho OpenAI Responses và Chat Completions, có request cap/cache/usage. Một lượt GPT-6.1 Sol đã hoàn tất: 30 test, 100% SC/BC/FC, score bảo thủ 88,17%, ước tính 0,034836 USD. P4 dùng cache và dừng ngay sau khởi tạo; không gọi thêm API. Lựa chọn BytePlus đã sửa thành Seed 2.1 Turbo với ID `dola-seed-2-1-turbo-260628`. Xem [hướng dẫn API](API_GUIDE.md). Baseline cũ giữ nguyên; P1/P2 được chạy lại cùng revision trước khi lập bảng với API mới.
 
 Đợt cập nhật tiếp theo đã mở rộng tổng hợp cho RQ1–RQ6: tỷ lệ xác thực ứng viên, đường coverage qua vòng, trạng thái/test phát hiện từng mutant, ID mutant phát hiện thêm hoặc bị mất giữa P3/P4, số ứng viên/vòng và thời gian xác thực. Công cụ từ chối tập mutant hoặc quy tắc tính score không đồng nhất trước khi xuất bảng. Đã tổng hợp lại dữ liệu thật trong `artifacts/api-gpt61-check/analysis-rq/` và `artifacts/pilot/analysis-rq/`, không sửa revision đo gốc; xem [phân tích pilot theo RQ](PILOT_RQ_ANALYSIS.md). 85 kiểm thử đã qua. Phần cập nhật này không gọi API mới; thực nghiệm chính thức và review của nhóm vẫn chưa hoàn tất.
+
+Sau nhận xét mới, đã bổ sung đối chứng `unguided` cùng số vòng/case với Guided, `spec_mode=contract`, pilot 6 case/lượt, bootstrap CI và signed-rank exact sign permutations có xử lý ties/zeros; Direct–Random dùng phép so sánh độc lập. Engine mutation mở rộng lên 131 mutant (42 deletion); BooleanLiteral được hỗ trợ/kiểm thử nhưng không có literal phù hợp trên subject hiện tại, phải báo N/A. Không trộn score với catalog 93 của pilot cũ.
+
+Đã chạy pilot mới hai seed với 10 request API duy nhất (có tái dùng bộ đầu). BC Direct 57,14%/58,93%; Guided 92,86%/91,07%; đối chứng không feedback 83,93%/83,93%. Estimate tổng 0,1494925 USD, health check riêng 0,000072 USD; hóa đơn chưa đối chiếu. Có dữ liệu feedback thực tế nhưng cỡ mẫu nhỏ, chưa kết luận formal. Xem [thiết kế v2](STUDY_V2.md), [kết quả v2](PILOT_V2_RESULTS.md), [review cần thực hiện](INDEPENDENT_REVIEW.md). Đã xuất bằng chứng vào `results/` để reviewer tính lại mà không cần API, bổ sung ba nguồn mutation/oracle; 96 kiểm thử qua. Formal chưa chạy theo xác nhận người dùng chưa có review độc lập.
+
+Đã hoàn tất mutation từ cache và 10 seed Random trên cùng revision/catalog 131; không gọi thêm API. Mean mutation bảo thủ: P1 draft 90,08%, P2 69,01%, P3 52,67%, P4 79,01%, đối chứng Unguided 80,15%. P4 tăng BC so với đối chứng nhưng không tăng mutation score trong hai seed (seed 0 bằng nhau, seed 1 thấp hơn). Bảng cuối và bằng chứng ở `results/pilot-v2-comparison/`; p-value và CI được ghi với cảnh báo mẫu nhỏ. Formal và review độc lập vẫn chưa hoàn tất.

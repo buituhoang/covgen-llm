@@ -1,0 +1,709 @@
+{
+  "exit_code": 0,
+  "execution_time_s": 0.9192314470001293,
+  "tests": [
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0000",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.000353033000465075
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0001",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003523340001265751
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0002",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00029953600005683256
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0003",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00029401899973890977
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0004",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0005119139996168087
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0005",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003811070000665495
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0006",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0004023380006401567
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0007",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00039123400074458914
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0008",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00033494400031486293
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0009",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0005031849996157689
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0010",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0004646340003091609
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0011",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0005119140005263034
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0012",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.000658713999655447
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0013",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.000668073000269942
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0014",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00038020000010874355
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0015",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0005288849997668876
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0016",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031559899980493356
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0017",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003070090006076498
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0018",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00030728799993084976
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0019",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003423469997869688
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0020",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00039326000023720553
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0021",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0005566109994106228
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0022",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0006555019999723299
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0023",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0006575270008397638
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0024",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0007791150001139613
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0025",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0006647210002483916
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0026",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00048209399938059505
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0027",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0008600579994890722
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0028",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0008718610006326344
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0029",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0005455760001495946
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0030",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0006270779995247722
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0031",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0005040230007580249
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0032",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0006867889997010934
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0033",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00040806499964674003
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0034",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0007969239995873068
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0035",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0004057610003656009
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0036",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0005520009999600006
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0037",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0004075759998158901
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0038",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003642070005298592
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0039",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00041714399958436843
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0040",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003652539999166038
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0041",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00037754599998152116
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0042",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0004063890000907122
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0043",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0004193089998807409
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0044",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00046246900001278846
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0045",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0005150570004843757
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0046",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00033333799910906237
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0047",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00034094999955414096
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0048",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00033263900058955187
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0049",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003125260000160779
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0050",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003845290002573165
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0051",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003247479999117786
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0052",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00033850599993456854
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0053",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003294279995316174
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0054",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00033256999995501246
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0055",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0005800760000056471
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0056",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0006420930003514513
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0057",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0006937039997865213
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0058",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003704920000018319
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0059",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0005041630001869635
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0060",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00043013399954361375
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0061",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0005163839996384922
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0062",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003396239999347017
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0063",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.000456881999525649
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0064",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00032872800056793494
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0065",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031462199967791094
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0066",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0006367149999277899
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0067",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003774759998123045
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0068",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003773360003833659
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0069",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0004165150003245799
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0070",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00033529299980727956
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0071",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00034108999989257427
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0072",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00035910800033889245
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0073",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00033389700001862366
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0074",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031392300024890574
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0075",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00027984200005448656
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0076",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031601800037606154
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0077",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00047944000016286736
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0078",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00024925300022005104
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0079",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031196800046018325
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0080",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002752330001385417
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0081",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002989779995914432
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0082",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031944000056682853
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0083",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002881519994843984
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0084",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003285190005044569
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0085",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002623820000735577
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0086",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003130149998469278
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0087",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003289379992565955
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0088",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002993970001625712
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0089",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00025428200024180114
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0090",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002389170003880281
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0091",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00023696100015513366
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0092",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00023305100057768868
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0093",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002447830001983675
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0094",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00027474400030769175
+    },
+    {
+      "test": "artifacts/api-gpt61-check/random/seed-0/round-0/execution/test_generated.py::test_case_0095",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002695059993129689
+    }
+  ],
+  "called_functions": [
+    "apply_discount",
+    "calculate_refund",
+    "calculate_shipping",
+    "calculate_subtotal",
+    "calculate_tax",
+    "calculate_total"
+  ],
+  "function_coverage": 100.0,
+  "statement_coverage": 89.47368421052632,
+  "branch_coverage": 85.71428571428571,
+  "num_statements": 76,
+  "num_branches": 56,
+  "executed_lines": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26,
+    27,
+    28,
+    29,
+    31,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42,
+    43,
+    45,
+    46,
+    47,
+    49,
+    50,
+    51,
+    52,
+    54,
+    55,
+    56,
+    57,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    79,
+    82,
+    83,
+    85,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93
+  ],
+  "missing_lines": [
+    8,
+    17,
+    44,
+    48,
+    62,
+    78,
+    84,
+    86
+  ],
+  "missing_branches": [
+    [
+      7,
+      8
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      47,
+      48
+    ],
+    [
+      61,
+      62
+    ],
+    [
+      77,
+      78
+    ],
+    [
+      83,
+      84
+    ],
+    [
+      85,
+      86
+    ]
+  ]
+}

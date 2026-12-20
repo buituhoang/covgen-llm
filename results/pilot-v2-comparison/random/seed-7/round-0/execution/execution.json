@@ -1,0 +1,719 @@
+{
+  "exit_code": 0,
+  "execution_time_s": 0.7431144409997614,
+  "tests": [
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0000",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00035869499970431207
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0001",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00039165899988802266
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0002",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0006311330002972682
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0003",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00041563499962649075
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0004",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00036793199979001656
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0005",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002917050001087773
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0006",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00039660900029048207
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0007",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003699569997479557
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0008",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0004291710001780302
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0009",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031077199992068927
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0010",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00034644100014702417
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0011",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003581639998628816
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0012",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003292079995844688
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0013",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002868560000024445
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0014",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00032620100000713137
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0015",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002862340002138808
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0016",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00026303999993615435
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0017",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002616060000946163
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0018",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031531000013274024
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0019",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00027918100022361614
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0020",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0004291509999347909
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0021",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003585149997888948
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0022",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00039820099982534884
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0023",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003761880002457474
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0024",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.000391698999919754
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0025",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002914240003519808
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0026",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00029190500026743393
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0027",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00029439000036290963
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0028",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003416819999984
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0029",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003567909998309915
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0030",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002766560000964091
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0031",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00036493700008577434
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0032",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002645429999574844
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0033",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00026686699993661023
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0034",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003153910001856275
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0035",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031088200012163725
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0036",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031243600005836925
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0037",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00029875900008846656
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0038",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002803229999699397
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0039",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00038683899992975057
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0040",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00028150500020274194
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0041",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002710849998948106
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0042",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002721969999583962
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0043",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00026590500010570395
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0044",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00027092500022263266
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0045",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00026380100007372675
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0046",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002617969998937042
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0047",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0004666629997700511
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0048",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00029636400040544686
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0049",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003297690000181319
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0050",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003930709999622195
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0051",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003056420000575599
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0052",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003277450000496174
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0053",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00034457699985068757
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0054",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00028527199992822716
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0055",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002854829999705544
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0056",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00028155500012871926
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0057",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00033538900015628315
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0058",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002687310002329468
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0059",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002757850002126361
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0060",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.000273539999852801
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0061",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002648330000738497
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0062",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002784399998745357
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0063",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002860040003724862
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0064",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002995800000462623
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0065",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003506890002427099
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0066",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003017349999936414
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0067",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002771770000435936
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0068",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.000337463000050775
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0069",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003420630000618985
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0070",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002723370002968295
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0071",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003310009997221641
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0072",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00028065399965271354
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0073",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003490660001261858
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0074",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031155299984675366
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0075",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003187469997101289
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0076",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003566000000319036
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0077",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003479140000308689
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0078",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0004206450003039208
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0079",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003505690001475159
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0080",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003172050001012394
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0081",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00037841300036234315
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0082",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00030530100002579275
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0083",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002957130000140751
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0084",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00029600300013044034
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0085",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00030799700016359566
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0086",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031920799983709003
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0087",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003292780002084328
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0088",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00039120700012063025
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0089",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003295879996585427
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0090",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003487560002213286
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0091",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00036548800017044414
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0092",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00031399799991049804
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0093",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003075260001423885
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0094",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00029384000026766444
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0095",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00035974699994767434
+    },
+    {
+      "test": "artifacts/baseline-v2/random/seed-7/round-0/execution/test_generated.py::test_case_0096",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0003351589998601412
+    }
+  ],
+  "called_functions": [
+    "apply_discount",
+    "calculate_refund",
+    "calculate_shipping",
+    "calculate_subtotal",
+    "calculate_tax",
+    "calculate_total"
+  ],
+  "function_coverage": 100.0,
+  "statement_coverage": 89.47368421052632,
+  "branch_coverage": 83.92857142857143,
+  "num_statements": 76,
+  "num_branches": 56,
+  "executed_lines": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    27,
+    28,
+    29,
+    31,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42,
+    43,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    54,
+    55,
+    56,
+    57,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    82,
+    83,
+    85,
+    87,
+    89,
+    90,
+    91,
+    92,
+    93
+  ],
+  "missing_lines": [
+    8,
+    17,
+    26,
+    44,
+    62,
+    84,
+    86,
+    88
+  ],
+  "missing_branches": [
+    [
+      7,
+      8
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      23,
+      26
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      55,
+      57
+    ],
+    [
+      61,
+      62
+    ],
+    [
+      83,
+      84
+    ],
+    [
+      85,
+      86
+    ],
+    [
+      87,
+      88
+    ]
+  ]
+}

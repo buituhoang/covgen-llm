@@ -1,0 +1,13 @@
+{
+  "phase": "pilot",
+  "runs": 2,
+  "case_limit": 6,
+  "spec_mode": "contract",
+  "max_rounds": 2,
+  "fixed_rounds": true,
+  "include_control": false,
+  "random_count": 100,
+  "mutation": true,
+  "max_calls": 6,
+  "notes": "Candidate ceiling pilot declared before new calls. Two seeds in order, 6 initial cases plus at most two batches of 6. API execution awaits budget authorization. No seed selection or post-hoc removal of tests. Review both seeds before deciding whether to freeze."
+}

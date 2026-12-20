@@ -1,0 +1,616 @@
+{
+  "phase": "pilot",
+  "methods": {
+    "direct": {
+      "run_count": 2,
+      "test_count": {
+        "known_count": 2,
+        "mean": 6,
+        "median": 6.0,
+        "stdev": 0.0
+      },
+      "statement_coverage": {
+        "known_count": 2,
+        "mean": 71.71052631578948,
+        "median": 71.71052631578948,
+        "stdev": 0.9304036594559799
+      },
+      "branch_coverage": {
+        "known_count": 2,
+        "mean": 58.03571428571429,
+        "median": 58.03571428571429,
+        "stdev": 1.2626906806902627
+      },
+      "function_coverage": {
+        "known_count": 2,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": 0.0
+      },
+      "mutation_score_conservative": {
+        "known_count": 2,
+        "mean": 52.67175572519084,
+        "median": 52.67175572519084,
+        "stdev": 0.0
+      },
+      "generation_time_s": {
+        "known_count": 2,
+        "mean": 12.821408330000168,
+        "median": 12.821408330000168,
+        "stdev": 1.5969561642517704
+      },
+      "final_execution_time_s": {
+        "known_count": 2,
+        "mean": 0.22915646650017152,
+        "median": 0.22915646650017152,
+        "stdev": 0.060417092066958875
+      },
+      "total_execution_time_s": {
+        "known_count": 2,
+        "mean": 0.22915646650017152,
+        "median": 0.22915646650017152,
+        "stdev": 0.060417092066958875
+      },
+      "cost_usd": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "estimated_cost_usd": {
+        "known_count": 2,
+        "mean": 0.011380999999999999,
+        "median": 0.011380999999999999,
+        "stdev": 0.001647558800164656
+      },
+      "input_tokens": {
+        "known_count": 2,
+        "mean": 1827,
+        "median": 1827.0,
+        "stdev": 0.0
+      },
+      "output_tokens": {
+        "known_count": 2,
+        "mean": 681.5,
+        "median": 681.5,
+        "stdev": 164.75588001646557
+      },
+      "candidate_count": {
+        "known_count": 2,
+        "mean": 6,
+        "median": 6.0,
+        "stdev": 0.0
+      },
+      "rounds": {
+        "known_count": 2,
+        "mean": 1,
+        "median": 1.0,
+        "stdev": 0.0
+      },
+      "validation_time_s": {
+        "known_count": 2,
+        "mean": 0.00018662000002223067,
+        "median": 0.00018662000002223067,
+        "stdev": 2.1358867285504743e-05
+      }
+    },
+    "guided": {
+      "run_count": 2,
+      "test_count": {
+        "known_count": 2,
+        "mean": 18,
+        "median": 18.0,
+        "stdev": 0.0
+      },
+      "statement_coverage": {
+        "known_count": 2,
+        "mean": 94.07894736842105,
+        "median": 94.07894736842105,
+        "stdev": 0.9304036594559899
+      },
+      "branch_coverage": {
+        "known_count": 2,
+        "mean": 91.96428571428572,
+        "median": 91.96428571428572,
+        "stdev": 1.2626906806902678
+      },
+      "function_coverage": {
+        "known_count": 2,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": 0.0
+      },
+      "mutation_score_conservative": {
+        "known_count": 2,
+        "mean": 79.00763358778626,
+        "median": 79.00763358778626,
+        "stdev": 1.619328506534084
+      },
+      "generation_time_s": {
+        "known_count": 2,
+        "mean": 38.36895268299986,
+        "median": 38.36895268299986,
+        "stdev": 1.3167817262872652
+      },
+      "final_execution_time_s": {
+        "known_count": 2,
+        "mean": 0.23360998199996175,
+        "median": 0.23360998199996175,
+        "stdev": 0.006982965135366003
+      },
+      "total_execution_time_s": {
+        "known_count": 2,
+        "mean": 0.6471237369999017,
+        "median": 0.6471237369999017,
+        "stdev": 0.015038998752174185
+      },
+      "cost_usd": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "estimated_cost_usd": {
+        "known_count": 2,
+        "mean": 0.04879925,
+        "median": 0.04879925,
+        "stdev": 0.0011684939559107705
+      },
+      "input_tokens": {
+        "known_count": 2,
+        "mean": 10827.5,
+        "median": 10827.5,
+        "stdev": 140.71424945612296
+      },
+      "output_tokens": {
+        "known_count": 2,
+        "mean": 2173.5,
+        "median": 2173.5,
+        "stdev": 152.02795795510772
+      },
+      "candidate_count": {
+        "known_count": 2,
+        "mean": 18,
+        "median": 18.0,
+        "stdev": 0.0
+      },
+      "rounds": {
+        "known_count": 2,
+        "mean": 3,
+        "median": 3.0,
+        "stdev": 0.0
+      },
+      "validation_time_s": {
+        "known_count": 2,
+        "mean": 0.0007366299998921022,
+        "median": 0.0007366299998921022,
+        "stdev": 0.00012604885528548856
+      }
+    },
+    "manual": {
+      "run_count": 1,
+      "test_count": {
+        "known_count": 1,
+        "mean": 38,
+        "median": 38,
+        "stdev": null
+      },
+      "statement_coverage": {
+        "known_count": 1,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": null
+      },
+      "branch_coverage": {
+        "known_count": 1,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": null
+      },
+      "function_coverage": {
+        "known_count": 1,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": null
+      },
+      "mutation_score_conservative": {
+        "known_count": 1,
+        "mean": 90.07633587786259,
+        "median": 90.07633587786259,
+        "stdev": null
+      },
+      "generation_time_s": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "final_execution_time_s": {
+        "known_count": 1,
+        "mean": 0.2391246819997832,
+        "median": 0.2391246819997832,
+        "stdev": null
+      },
+      "total_execution_time_s": {
+        "known_count": 1,
+        "mean": 0.2391246819997832,
+        "median": 0.2391246819997832,
+        "stdev": null
+      },
+      "cost_usd": {
+        "known_count": 1,
+        "mean": 0,
+        "median": 0,
+        "stdev": null
+      },
+      "estimated_cost_usd": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "input_tokens": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "output_tokens": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "candidate_count": {
+        "known_count": 1,
+        "mean": 38,
+        "median": 38,
+        "stdev": null
+      },
+      "rounds": {
+        "known_count": 1,
+        "mean": 1,
+        "median": 1,
+        "stdev": null
+      },
+      "validation_time_s": {
+        "known_count": 1,
+        "mean": 0.0010269939998579503,
+        "median": 0.0010269939998579503,
+        "stdev": null
+      }
+    },
+    "random": {
+      "run_count": 10,
+      "test_count": {
+        "known_count": 10,
+        "mean": 97.6,
+        "median": 98.0,
+        "stdev": 2.065591117977289
+      },
+      "statement_coverage": {
+        "known_count": 10,
+        "mean": 88.42105263157895,
+        "median": 88.15789473684211,
+        "stdev": 1.49380582157249
+      },
+      "branch_coverage": {
+        "known_count": 10,
+        "mean": 83.39285714285714,
+        "median": 83.92857142857143,
+        "stdev": 2.2351170661331645
+      },
+      "function_coverage": {
+        "known_count": 10,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": 0.0
+      },
+      "mutation_score_conservative": {
+        "known_count": 10,
+        "mean": 69.00763358778626,
+        "median": 68.70229007633588,
+        "stdev": 4.6391451094466465
+      },
+      "generation_time_s": {
+        "known_count": 10,
+        "mean": 0.0013402775000031398,
+        "median": 0.0012185330001557304,
+        "stdev": 0.0002976519179501815
+      },
+      "final_execution_time_s": {
+        "known_count": 10,
+        "mean": 0.5966483597999286,
+        "median": 0.5845513135000147,
+        "stdev": 0.07313489961059129
+      },
+      "total_execution_time_s": {
+        "known_count": 10,
+        "mean": 0.5966483597999286,
+        "median": 0.5845513135000147,
+        "stdev": 0.07313489961059129
+      },
+      "cost_usd": {
+        "known_count": 10,
+        "mean": 0,
+        "median": 0.0,
+        "stdev": 0.0
+      },
+      "estimated_cost_usd": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "input_tokens": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "output_tokens": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "candidate_count": {
+        "known_count": 10,
+        "mean": 100,
+        "median": 100.0,
+        "stdev": 0.0
+      },
+      "rounds": {
+        "known_count": 10,
+        "mean": 1,
+        "median": 1.0,
+        "stdev": 0.0
+      },
+      "validation_time_s": {
+        "known_count": 10,
+        "mean": 0.001859419599895773,
+        "median": 0.0016403884999363072,
+        "stdev": 0.0005908197294725581
+      }
+    },
+    "unguided": {
+      "run_count": 2,
+      "test_count": {
+        "known_count": 2,
+        "mean": 18,
+        "median": 18.0,
+        "stdev": 0.0
+      },
+      "statement_coverage": {
+        "known_count": 2,
+        "mean": 88.15789473684211,
+        "median": 88.15789473684211,
+        "stdev": 0.0
+      },
+      "branch_coverage": {
+        "known_count": 2,
+        "mean": 83.92857142857143,
+        "median": 83.92857142857143,
+        "stdev": 0.0
+      },
+      "function_coverage": {
+        "known_count": 2,
+        "mean": 100.0,
+        "median": 100.0,
+        "stdev": 0.0
+      },
+      "mutation_score_conservative": {
+        "known_count": 2,
+        "mean": 80.1526717557252,
+        "median": 80.1526717557252,
+        "stdev": 0.0
+      },
+      "generation_time_s": {
+        "known_count": 2,
+        "mean": 36.87883432700005,
+        "median": 36.87883432700005,
+        "stdev": 4.265818033789251
+      },
+      "final_execution_time_s": {
+        "known_count": 2,
+        "mean": 0.22446410649990867,
+        "median": 0.22446410649990867,
+        "stdev": 0.010008523023942235
+      },
+      "total_execution_time_s": {
+        "known_count": 2,
+        "mean": 0.6033602724996854,
+        "median": 0.6033602724996854,
+        "stdev": 0.008799629229350268
+      },
+      "cost_usd": {
+        "known_count": 0,
+        "mean": null,
+        "median": null,
+        "stdev": null
+      },
+      "estimated_cost_usd": {
+        "known_count": 2,
+        "mean": 0.037328,
+        "median": 0.037328,
+        "stdev": 0.004122432534317573
+      },
+      "input_tokens": {
+        "known_count": 2,
+        "mean": 6967,
+        "median": 6967.0,
+        "stdev": 50.91168824543142
+      },
+      "output_tokens": {
+        "known_count": 2,
+        "mean": 1991.5,
+        "median": 1991.5,
+        "stdev": 399.51533137039934
+      },
+      "candidate_count": {
+        "known_count": 2,
+        "mean": 18,
+        "median": 18.0,
+        "stdev": 0.0
+      },
+      "rounds": {
+        "known_count": 2,
+        "mean": 3,
+        "median": 3.0,
+        "stdev": 0.0
+      },
+      "validation_time_s": {
+        "known_count": 2,
+        "mean": 0.0007040154998776416,
+        "median": 0.0007040154998776416,
+        "stdev": 0.00013344165599569658
+      }
+    }
+  },
+  "paired_deltas": [
+    {
+      "seed": 0,
+      "additional_killed_mutants": [
+        "152b48678bd3",
+        "1871170f9a55",
+        "19a522214ff6",
+        "1ae127e99bfa",
+        "1b539306cdad",
+        "2164fcfc053b",
+        "2540e6437de2",
+        "28918f7f6ecd",
+        "29140d9729e7",
+        "2c32e8c6f6a9",
+        "372584d24224",
+        "3bb97903a0b6",
+        "56d41ee12f93",
+        "5b9e7ded6297",
+        "5f8e40af83f5",
+        "6d01e37262f4",
+        "7623134a97a7",
+        "773e2039d6d5",
+        "92e1bf41b548",
+        "934825b3825d",
+        "9b1b29a76de2",
+        "a97d9c0dfe56",
+        "ae84a2bd75ff",
+        "b503df901045",
+        "c95ed7821f8a",
+        "c967d7471303",
+        "ca1587e99c07",
+        "ca7f4b0b63be",
+        "d05bd242e132",
+        "d2e09906a5ea",
+        "d3aa8b5ed7c4",
+        "dc0f025d8a98",
+        "f4e591ecb0de",
+        "f779de445759",
+        "f9d2ae733158",
+        "feb27c3159ff"
+      ],
+      "lost_killed_mutants": [],
+      "branch_coverage_delta": 35.714285714285715,
+      "statement_coverage_delta": 23.684210526315795,
+      "mutation_score_conservative_delta": 27.480916030534353
+    },
+    {
+      "seed": 1,
+      "additional_killed_mutants": [
+        "0ef6b3f38298",
+        "152b48678bd3",
+        "1724596fd511",
+        "1871170f9a55",
+        "19a522214ff6",
+        "1ae127e99bfa",
+        "2164fcfc053b",
+        "2540e6437de2",
+        "28918f7f6ecd",
+        "29140d9729e7",
+        "2c32e8c6f6a9",
+        "372584d24224",
+        "3bb97903a0b6",
+        "44c7a5a66336",
+        "5b9e7ded6297",
+        "5f8e40af83f5",
+        "7403b94cd9ec",
+        "7623134a97a7",
+        "773e2039d6d5",
+        "92e1bf41b548",
+        "934825b3825d",
+        "9b1b29a76de2",
+        "a97d9c0dfe56",
+        "c95ed7821f8a",
+        "c967d7471303",
+        "ca1587e99c07",
+        "ca7f4b0b63be",
+        "d05bd242e132",
+        "d2e09906a5ea",
+        "d3aa8b5ed7c4",
+        "dc0f025d8a98",
+        "f4e591ecb0de",
+        "f779de445759"
+      ],
+      "lost_killed_mutants": [],
+      "branch_coverage_delta": 32.14285714285714,
+      "statement_coverage_delta": 21.05263157894737,
+      "mutation_score_conservative_delta": 25.190839694656482
+    }
+  ],
+  "revision": {
+    "files": {
+      "src/covgen/__init__.py": "244c6ce48144d26781c9aae51f52a520405b29693c18bba91ce7e94f707e9aa0",
+      "src/covgen/analysis.py": "cfa2bb9ba14c4a8ef8eca1c7a661f7b082d17fe52f287fd8992eea567309813b",
+      "src/covgen/api.py": "41c0106e2854d5b722ea5b512b029da526e89ee2e3d4367de04253585891a993",
+      "src/covgen/cases.py": "47f8d0238a7098f921ba549b91e722094c3091319d132d455bbb058a592917e8",
+      "src/covgen/cli.py": "7ed9456d597ee6e57edb61a8e4caca76f9d542534a0d868959184d81f58bfe52",
+      "src/covgen/experiment.py": "2fcc1eda2b9beec2ca1f6f11278d3751d25a482da01132245819722beb4f3d53",
+      "src/covgen/generators.py": "b1a7ef5d8995c2b3385b7805e2fb5e0a58a53fdacaa6158ee1b306689704a22d",
+      "src/covgen/io.py": "cee84d8fc04a596b5abb304df324e45bc6a1178a31708534f58fb74c4337cde2",
+      "src/covgen/llm.py": "bb6c67c7e34a11cf0c5d8ba3ed2e30616ecebea17ea0c1aba7409c17435326a1",
+      "src/covgen/mutation.py": "414646d7665e0728b7b626da18253f1f2d6498c2acd06a31c51acecb85fbf5f9",
+      "src/covgen/oracle.py": "ae57c6a6b30809a783e9c53c1f1f890d9d55e803f3af4724e0ab270c34bdb60e",
+      "src/covgen/runner.py": "63cefb8450b9786055abca84c0288c5d4902ede7133c016eb373f41f4cc7a00b",
+      "src/covgen/statistics.py": "822a2c50861748a43b6f788535c9c71c2fa65b0098f1a4ee3a0f592a08b5e3bd",
+      "src/covgen/subject.py": "4287378bcb7816eb6458a05f6b89decd0acd0386511f5db017a95f727e662b7f",
+      "src/covgen/worker.py": "791b541dda7618d29589edea54bd171fb3e917ecc65bb420e1097963162c2190",
+      "prompts/direct.txt": "e1da55588659425b3b555f764df5f0288061cf536426c40253d6906dd56db7e8",
+      "prompts/feedback.txt": "46eb2da7cb46a5dc387aff18a3871a1a1166500728f2bbebf3cf13ade0867ae6",
+      "prompts/unguided.txt": "7d30c5236c8132b267d6da58a51fc8442fdc968db7a278abfff554ad2d0965b0",
+      "scripts/check_witnesses.py": "361fb0eebdd980770567865a38ba0824c0a342f34d7474b1838b32c87a8cc622",
+      "scripts/export_evidence.py": "0f16b51447d8f93ec90dea250e2533041e2cb016c4cfd4d6d9656675107fbce5",
+      "scripts/run_baselines.py": "31ff753f92d2f389c7a572323205e8bafc3888ecfdcfc7d72b43ac7ae59c3154",
+      "scripts/run_llm.py": "d71e3b47654854141ea664ce0c48e9cf353723b4c34bb46d7f102ead4e5b6d3f",
+      "scripts/run_study.py": "2e940014c574edf4aadc6b846ab4f5e62d4f9fa35b5717fa395d7a4221e9f48f",
+      "data/manual.json": "c2123d5bf0475ec4c741df25cb4532e871504a7786fdbfc0d9ffc6d4a85053e4",
+      "data/manual_provenance.json": "95fa4454207c27506b40926b404f3cb1d44b10a4a80063d25496627583d9ef7a",
+      "docs/SUBJECT_SPEC.md": "72ae3963f271c370ce3268cf97a4319ca274c8e9b00a4ca31658c073def20373",
+      "pyproject.toml": "de010baf2a9a930c49fb6cfa6d1445bce9b7a6bebca2d086f71f4726525e6f48",
+      "requirements.lock": "7f61c78e9c03589a6678524b2e1a8187552043d3962159d9052554eaa8eb9258",
+      "experiments/mutation_review.json": "8ea6d68b6925c98cc98d818c6305b04033011b3d6ed12575c9a522606ffb1182",
+      "experiments/pilot-v2.json": "9b6a3674085e6a3d4c7ac06e3e994bc78652d6e748ba15372bc6e1c183f55d5b",
+      "experiments/formal-v2.draft.json": "8a8db778e24a3255fb94906b717ad3825706a9bbd5bae591ad6cc65494734319"
+    },
+    "environment": {
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+      "pytest": "9.2.0",
+      "coverage": "7.16.2"
+    }
+  },
+  "control_paired_deltas": [
+    {
+      "seed": 0,
+      "branch_coverage_delta": 8.92857142857143,
+      "statement_coverage_delta": 6.578947368421055,
+      "mutation_score_conservative_delta": 0.0
+    },
+    {
+      "seed": 1,
+      "branch_coverage_delta": 7.142857142857139,
+      "statement_coverage_delta": 5.263157894736835,
+      "mutation_score_conservative_delta": -2.2900763358778704
+    }
+  ],
+  "analysis_sha256": "cfa2bb9ba14c4a8ef8eca1c7a661f7b082d17fe52f287fd8992eea567309813b",
+  "statistics_sha256": "822a2c50861748a43b6f788535c9c71c2fa65b0098f1a4ee3a0f592a08b5e3bd"
+}

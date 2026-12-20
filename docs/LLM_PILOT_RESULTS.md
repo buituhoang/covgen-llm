@@ -1,5 +1,7 @@
 # Pilot API đầu tiên: GPT-6.1 Sol
 
+Tài liệu này giữ số liệu và quyền gọi API của giai đoạn pilot đầu. Sau đó người dùng đã cấp ngân sách mới và có [pilot v2 hai seed kèm đối chứng](PILOT_V2_RESULTS.md); không gộp hai cấu hình/catalog thành một mẫu thực nghiệm.
+
 Kết quả đo thật của một cặp seed 0, không phải thực nghiệm chính thức hay trung bình nhiều lần. Người dùng cho phép một yêu cầu API mới; P4 dùng lại phản hồi khởi đầu của P3. Lựa chọn BytePlus đã được sửa thành Seed 2.1 Turbo (`dola-seed-2-1-turbo-260628`); chưa gọi BytePlus.
 
 ## Đầu ra và chất lượng
@@ -52,4 +54,4 @@ Bảng cùng revision có P1 n=1 (38 test, BC 100%, score bảo thủ 87,10%); P
 4. **Kiểm soát ngân sách:** nếu P4 được nhiều lượt/case hơn, mức tăng phản ánh cả quy trình lặp. Muốn kết luận riêng về feedback cần đối chứng không-feedback cùng ngân sách.
 5. Chưa có dữ liệu nhiều seed/model để kết luận LLM luôn tốt hơn Random/Manual. P1 vẫn là bản trợ lý hỗ trợ, cần review của nhóm; formal và các RQ chưa hoàn tất.
 
-Chưa thực hiện thêm yêu cầu LLM ngoài một lượt được người dùng cho phép.
+Ở giai đoạn pilot đầu chỉ thực hiện một yêu cầu LLM được cho phép. Các yêu cầu thuộc ngân sách mới được ghi riêng trong tài liệu pilot v2.

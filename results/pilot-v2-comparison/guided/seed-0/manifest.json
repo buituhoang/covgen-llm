@@ -1,0 +1,62 @@
+{
+  "config": {
+    "method": "guided",
+    "seed": 0,
+    "phase": "pilot",
+    "random_count": 100,
+    "case_limit": 6,
+    "max_rounds": 2,
+    "target": 95,
+    "patience": 2,
+    "timeout": 30,
+    "mutation": true,
+    "fixed_rounds": true,
+    "spec_mode": "contract",
+    "responses": "/home/hoangbui/Odoo/covgen-llm/responses/pilot-v2/seed-0",
+    "mutation_review_sha256": null,
+    "backend": "file",
+    "api": null,
+    "api_ledger": null
+  },
+  "revision": {
+    "files": {
+      "src/covgen/__init__.py": "244c6ce48144d26781c9aae51f52a520405b29693c18bba91ce7e94f707e9aa0",
+      "src/covgen/analysis.py": "cfa2bb9ba14c4a8ef8eca1c7a661f7b082d17fe52f287fd8992eea567309813b",
+      "src/covgen/api.py": "41c0106e2854d5b722ea5b512b029da526e89ee2e3d4367de04253585891a993",
+      "src/covgen/cases.py": "47f8d0238a7098f921ba549b91e722094c3091319d132d455bbb058a592917e8",
+      "src/covgen/cli.py": "7ed9456d597ee6e57edb61a8e4caca76f9d542534a0d868959184d81f58bfe52",
+      "src/covgen/experiment.py": "2fcc1eda2b9beec2ca1f6f11278d3751d25a482da01132245819722beb4f3d53",
+      "src/covgen/generators.py": "b1a7ef5d8995c2b3385b7805e2fb5e0a58a53fdacaa6158ee1b306689704a22d",
+      "src/covgen/io.py": "cee84d8fc04a596b5abb304df324e45bc6a1178a31708534f58fb74c4337cde2",
+      "src/covgen/llm.py": "bb6c67c7e34a11cf0c5d8ba3ed2e30616ecebea17ea0c1aba7409c17435326a1",
+      "src/covgen/mutation.py": "414646d7665e0728b7b626da18253f1f2d6498c2acd06a31c51acecb85fbf5f9",
+      "src/covgen/oracle.py": "ae57c6a6b30809a783e9c53c1f1f890d9d55e803f3af4724e0ab270c34bdb60e",
+      "src/covgen/runner.py": "63cefb8450b9786055abca84c0288c5d4902ede7133c016eb373f41f4cc7a00b",
+      "src/covgen/statistics.py": "822a2c50861748a43b6f788535c9c71c2fa65b0098f1a4ee3a0f592a08b5e3bd",
+      "src/covgen/subject.py": "4287378bcb7816eb6458a05f6b89decd0acd0386511f5db017a95f727e662b7f",
+      "src/covgen/worker.py": "791b541dda7618d29589edea54bd171fb3e917ecc65bb420e1097963162c2190",
+      "prompts/direct.txt": "e1da55588659425b3b555f764df5f0288061cf536426c40253d6906dd56db7e8",
+      "prompts/feedback.txt": "46eb2da7cb46a5dc387aff18a3871a1a1166500728f2bbebf3cf13ade0867ae6",
+      "prompts/unguided.txt": "7d30c5236c8132b267d6da58a51fc8442fdc968db7a278abfff554ad2d0965b0",
+      "scripts/check_witnesses.py": "361fb0eebdd980770567865a38ba0824c0a342f34d7474b1838b32c87a8cc622",
+      "scripts/export_evidence.py": "0f16b51447d8f93ec90dea250e2533041e2cb016c4cfd4d6d9656675107fbce5",
+      "scripts/run_baselines.py": "31ff753f92d2f389c7a572323205e8bafc3888ecfdcfc7d72b43ac7ae59c3154",
+      "scripts/run_llm.py": "d71e3b47654854141ea664ce0c48e9cf353723b4c34bb46d7f102ead4e5b6d3f",
+      "scripts/run_study.py": "2e940014c574edf4aadc6b846ab4f5e62d4f9fa35b5717fa395d7a4221e9f48f",
+      "data/manual.json": "c2123d5bf0475ec4c741df25cb4532e871504a7786fdbfc0d9ffc6d4a85053e4",
+      "data/manual_provenance.json": "95fa4454207c27506b40926b404f3cb1d44b10a4a80063d25496627583d9ef7a",
+      "docs/SUBJECT_SPEC.md": "72ae3963f271c370ce3268cf97a4319ca274c8e9b00a4ca31658c073def20373",
+      "pyproject.toml": "de010baf2a9a930c49fb6cfa6d1445bce9b7a6bebca2d086f71f4726525e6f48",
+      "requirements.lock": "7f61c78e9c03589a6678524b2e1a8187552043d3962159d9052554eaa8eb9258",
+      "experiments/mutation_review.json": "8ea6d68b6925c98cc98d818c6305b04033011b3d6ed12575c9a522606ffb1182",
+      "experiments/pilot-v2.json": "9b6a3674085e6a3d4c7ac06e3e994bc78652d6e748ba15372bc6e1c183f55d5b",
+      "experiments/formal-v2.draft.json": "8a8db778e24a3255fb94906b717ad3825706a9bbd5bae591ad6cc65494734319"
+    },
+    "environment": {
+      "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+      "pytest": "9.2.0",
+      "coverage": "7.16.2"
+    }
+  }
+}

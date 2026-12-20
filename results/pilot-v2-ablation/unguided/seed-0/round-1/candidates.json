@@ -1,0 +1,92 @@
+[
+  {
+    "function": "calculate_subtotal",
+    "inputs": {
+      "items": [
+        {
+          "price": 10,
+          "quantity": 1
+        },
+        {
+          "price": 0,
+          "quantity": 101
+        }
+      ]
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject excessive quantity even for a zero-priced item.",
+    "branch": "Quantity exceeds the upper bound after a valid item."
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 200009,
+      "coupon": "SAVE10",
+      "customer_tier": "gold"
+    },
+    "expected": {
+      "value": 171009
+    },
+    "objective": "Verify uncapped coupon and sequential gold discount rounding.",
+    "branch": "SAVE10 qualifies below cap; gold applies to the remainder."
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": 500000,
+      "region": "remote",
+      "weight": 30
+    },
+    "expected": {
+      "value": 180000
+    },
+    "objective": "Verify remote shipping remains charged at the free-shipping threshold.",
+    "branch": "Remote region with maximum valid weight."
+  },
+  {
+    "function": "calculate_tax",
+    "inputs": {
+      "amount": 1000000000000,
+      "category": "exempt"
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify exempt tax remains zero for a large valid amount.",
+    "branch": "Exempt category."
+  },
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [],
+        "coupon": "NONE",
+        "customer_tier": "regular",
+        "region": "local",
+        "weight": 1,
+        "category": "unknown"
+      }
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Ensure an empty order still validates its tax category.",
+    "branch": "Empty items with an invalid remaining field."
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 1000,
+      "returned_amount": 1000,
+      "days_since_delivery": 31,
+      "damaged": true
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify damage does not override the return deadline.",
+    "branch": "Damaged return one day beyond the deadline."
+  }
+]

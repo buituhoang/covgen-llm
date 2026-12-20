@@ -1,0 +1,13 @@
+{
+  "phase": "formal",
+  "runs": 10,
+  "case_limit": 6,
+  "spec_mode": "contract",
+  "max_rounds": 2,
+  "fixed_rounds": true,
+  "include_control": true,
+  "random_count": 100,
+  "mutation": true,
+  "max_calls": 50,
+  "notes": "DRAFT, not a frozen protocol: finalize after pilot-v2 and independent review. Per seed: one shared initial call, two guided calls, two unguided calls; at most 50 calls in total. Equal call/candidate ceilings, actual prompt tokens and cost can differ."
+}

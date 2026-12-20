@@ -16,8 +16,11 @@ from covgen.runner import run_suite
 def snapshot():
     inputs = sorted((ROOT / "src/covgen").glob("*.py"))
     inputs += sorted((ROOT / "prompts").glob("*.txt"))
+    inputs += sorted((ROOT / "scripts").glob("*.py"))
     inputs += [ROOT / "data/manual.json", ROOT / "data/manual_provenance.json",
-               ROOT / "docs/SUBJECT_SPEC.md", ROOT / "pyproject.toml"]
+               ROOT / "docs/SUBJECT_SPEC.md", ROOT / "pyproject.toml", ROOT / "requirements.lock",
+               ROOT / "experiments/mutation_review.json", ROOT / "experiments/pilot-v2.json",
+               ROOT / "experiments/formal-v2.draft.json"]
     return {"files": {str(p.relative_to(ROOT)): digest(p) for p in inputs},
             "environment": {"python": sys.version, "platform": platform.platform(),
                             "pytest": importlib.metadata.version("pytest"),
@@ -32,7 +35,7 @@ def _sum_known(metadata, field):
 def run(args):
     config = {key: getattr(args, key) for key in (
         "method", "seed", "phase", "random_count", "case_limit", "max_rounds",
-        "target", "patience", "timeout", "mutation")}
+        "target", "patience", "timeout", "mutation", "fixed_rounds", "spec_mode")}
     config["responses"] = str(Path(args.responses).resolve()) if args.responses else None
     config["mutation_review_sha256"] = digest(args.review) if args.review else None
     config["backend"] = args.backend
@@ -59,22 +62,28 @@ def run(args):
     metrics = None
     stagnant = 0
     start = time.perf_counter()
-    total_rounds = 1 + args.max_rounds if args.method == "guided" else 1
-    stop_reason = "direct_generation" if args.method != "guided" else "round_budget"
+    iterative = args.method in ("guided", "unguided")
+    total_rounds = 1 + args.max_rounds if iterative else 1
+    stop_reason = "round_budget" if iterative else "direct_generation"
     for round_index in range(total_rounds):
         round_dir = destination / f"round-{round_index}"
         round_dir.mkdir(parents=True, exist_ok=True)
-        if args.method in ("direct", "guided"):
+        if args.method in ("direct", "guided", "unguided"):
             if not args.responses:
-                raise ValueError("direct/guided require --responses directory")
-            prompt = build_prompt(args.seed, args.case_limit, round_index, metrics, cases,
-                                  history[-1]["validation"] if history else [])
+                raise ValueError("LLM methods require --responses directory")
+            prompt = build_prompt(args.seed, args.case_limit, round_index,
+                                  metrics if args.method == "guided" else None, cases,
+                                  history[-1]["validation"] if history else [], args.spec_mode)
+            # Share only the initial response; continuation prompts differ by strategy.
+            response_dir = Path(args.responses)
+            if args.method == "unguided" and round_index > 0:
+                response_dir /= "unguided"
             try:
                 if api_config:
                     # Export prompt before any paid request, including budget stops.
                     (round_dir / "prompt.txt").write_text(prompt, encoding="utf-8")
-                    fetch_response(prompt, args.responses, round_index, api_config, api_ledger)
-                candidates, generation = obtain_response(prompt, args.responses, round_index, round_dir)
+                    fetch_response(prompt, response_dir, round_index, api_config, api_ledger)
+                candidates, generation = obtain_response(prompt, response_dir, round_index, round_dir)
             except (AwaitingResponse, BudgetExhausted) as exc:
                 state = {"status": "budget_exhausted" if isinstance(exc, BudgetExhausted) else "awaiting_response",
                          "message": str(exc),
@@ -120,7 +129,7 @@ def run(args):
         history.append({"round": round_index, "new_cases": len(accepted), "total_cases": len(cases),
                         "metrics": metrics, "generation": generation, "validation": decisions})
         write_json(destination / "history.json", history)
-        if args.method == "guided":
+        if args.method == "guided" and not args.fixed_rounds:
             if metrics["branch_coverage"] >= args.target:
                 stop_reason = "coverage_target"
                 break

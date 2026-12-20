@@ -225,6 +225,34 @@ def test_guided_budget_stop_keeps_completed_round_without_claiming_complete_resu
     assert not (tmp_path / "runs/guided/seed-0/result.json").exists()
 
 
+def test_fixed_budget_ablation_shares_initial_response_without_leaking_coverage(tmp_path, monkeypatch):
+    path = config_file(tmp_path, max_calls=3)
+    monkeypatch.setenv("COVGEN_TEST_KEY", "test-key")
+    prompts = []
+    case = make_case("calculate_tax", {"amount": 100, "category": "standard"}, "fixture")
+
+    def transport(url, payload, key, timeout):
+        prompts.append(payload['input'])
+        return json.dumps(response([case])).encode()
+
+    monkeypatch.setattr('covgen.api.post_json', transport)
+    common = ['--out', str(tmp_path / 'runs'), '--responses', str(tmp_path / 'responses'),
+              '--backend', 'api', '--api-config', str(path), '--fixed-rounds',
+              '--max-rounds', '1', '--target', '0', '--spec-mode', 'contract', '--case-limit', '6']
+    direct = run(parser().parse_args(['run', '--method', 'direct', *common]))
+    guided = run(parser().parse_args(['run', '--method', 'guided', *common]))
+    control = run(parser().parse_args(['run', '--method', 'unguided', *common]))
+    assert len(prompts) == 3
+    assert direct['rounds'] == 1 and guided['rounds'] == control['rounds'] == 2
+    assert guided['stop_reason'] == control['stop_reason'] == 'round_budget'
+    assert 'COVERAGE FEEDBACK' in prompts[1]
+    assert 'COVERAGE FEEDBACK' not in prompts[2]
+    assert 'ADDITIONAL GENERATION ROUND' in prompts[2]
+    assert 'Bảng ví dụ chuẩn' not in prompts[0]
+    assert not (tmp_path / 'responses/unguided/round-0.json').exists()
+    assert (tmp_path / 'responses/unguided/round-1.json').exists()
+
+
 @pytest.mark.parametrize("protocol", ["responses", "chat_completions"])
 def test_decode_does_not_accept_extra_metadata_in_generated_cases(protocol):
     raw = response(protocol=protocol)

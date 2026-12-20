@@ -2,7 +2,9 @@
 
 ## Quyết định hiện tại
 
-Người dùng lựa chọn GPT-6.1 Sol hoặc Seed 2.1 Turbo, đồng ý chạy **một lượt GPT-6.1 Sol trước** để xem usage/chi phí. Lượt này đã hoàn tất: 2323 input token, 2903 output token, ước tính 0,034836 USD; xem [kết quả pilot](LLM_PILOT_RESULTS.md). Khóa được cấu hình riêng trong `.env`; không dùng kết quả test HTTP mô phỏng làm dữ liệu nghiên cứu.
+Pilot đầu tiên đã hoàn tất một lượt GPT-6.1 Sol: 2323 input token, 2903 output token, ước tính 0,034836 USD; xem [kết quả pilot](LLM_PILOT_RESULTS.md). Sau review mới, người dùng đã cấp **tối đa 5 USD tổng cho pilot và formal**, rồi xác nhận **chưa review độc lập, tiếp tục pilot**. Formal chưa được thực hiện. Thiết kế và giới hạn pilot mới ở [STUDY_V2.md](STUDY_V2.md). Khóa được cấu hình riêng trong `.env`; không dùng kết quả test HTTP mô phỏng làm dữ liệu nghiên cứu.
+
+Kiểm tra API trong phiên hiện tại: model access HTTP 200; generation HTTP 200, `completed`, 11 input + 5 output token, estimate 0,000072 USD. API sử dụng được tại thời điểm kiểm tra; không suy ra ngày hết hạn tương lai hoặc số dư tài khoản. Health check tách riêng khỏi kết quả nghiên cứu tại `responses/budget-20261220/healthcheck.json` và tính trong ngân sách mới.
 
 Hỗ trợ hai giao thức text generation không streaming:
 

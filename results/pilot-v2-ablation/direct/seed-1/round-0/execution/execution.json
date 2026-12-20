@@ -1,0 +1,229 @@
+{
+  "exit_code": 0,
+  "execution_time_s": 0.23628487099995255,
+  "tests": [
+    {
+      "test": "artifacts/pilot-v2-ablation/direct/seed-1/round-0/execution/test_generated.py::test_case_0000",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0004224239996801771
+    },
+    {
+      "test": "artifacts/pilot-v2-ablation/direct/seed-1/round-0/execution/test_generated.py::test_case_0001",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002633819999573461
+    },
+    {
+      "test": "artifacts/pilot-v2-ablation/direct/seed-1/round-0/execution/test_generated.py::test_case_0002",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00028980100023545674
+    },
+    {
+      "test": "artifacts/pilot-v2-ablation/direct/seed-1/round-0/execution/test_generated.py::test_case_0003",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00024627799984955345
+    },
+    {
+      "test": "artifacts/pilot-v2-ablation/direct/seed-1/round-0/execution/test_generated.py::test_case_0004",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.0002631209999890416
+    },
+    {
+      "test": "artifacts/pilot-v2-ablation/direct/seed-1/round-0/execution/test_generated.py::test_case_0005",
+      "phase": "call",
+      "outcome": "passed",
+      "duration": 0.00024283199991259607
+    }
+  ],
+  "called_functions": [
+    "apply_discount",
+    "calculate_refund",
+    "calculate_shipping",
+    "calculate_subtotal",
+    "calculate_tax",
+    "calculate_total"
+  ],
+  "function_coverage": 100.0,
+  "statement_coverage": 72.36842105263158,
+  "branch_coverage": 58.92857142857143,
+  "num_statements": 76,
+  "num_branches": 56,
+  "executed_lines": [
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    15,
+    16,
+    18,
+    20,
+    22,
+    23,
+    24,
+    27,
+    28,
+    29,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    42,
+    43,
+    45,
+    47,
+    48,
+    49,
+    51,
+    52,
+    55,
+    56,
+    57,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    79,
+    82,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93
+  ],
+  "missing_lines": [
+    8,
+    17,
+    19,
+    21,
+    26,
+    31,
+    33,
+    44,
+    46,
+    50,
+    54,
+    62,
+    67,
+    68,
+    69,
+    78,
+    84,
+    86,
+    88,
+    90,
+    92
+  ],
+  "missing_branches": [
+    [
+      7,
+      8
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      20,
+      21
+    ],
+    [
+      23,
+      26
+    ],
+    [
+      27,
+      33
+    ],
+    [
+      28,
+      31
+    ],
+    [
+      37,
+      39
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      45,
+      46
+    ],
+    [
+      49,
+      50
+    ],
+    [
+      51,
+      54
+    ],
+    [
+      55,
+      57
+    ],
+    [
+      61,
+      62
+    ],
+    [
+      65,
+      67
+    ],
+    [
+      67,
+      68
+    ],
+    [
+      67,
+      69
+    ],
+    [
+      77,
+      78
+    ],
+    [
+      83,
+      84
+    ],
+    [
+      85,
+      86
+    ],
+    [
+      87,
+      88
+    ],
+    [
+      89,
+      90
+    ],
+    [
+      91,
+      92
+    ]
+  ]
+}

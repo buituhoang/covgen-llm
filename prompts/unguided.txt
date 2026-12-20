@@ -1,0 +1,7 @@
+
+ADDITIONAL GENERATION ROUND {round_index}
+Generate another batch under the same per-round case limit and JSON schema.
+Seek diverse inputs and assertions; avoid duplicating the existing accepted cases below.
+No execution results or coverage feedback are provided.
+Existing accepted cases:
+{existing_cases}

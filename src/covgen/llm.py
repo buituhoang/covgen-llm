@@ -16,7 +16,8 @@ class AwaitingResponse(Exception):
     pass
 
 
-def build_prompt(seed, case_limit, round_index=0, metrics=None, existing=(), decisions=()):
+def build_prompt(seed, case_limit, round_index=0, metrics=None, existing=(), decisions=(),
+                 spec_mode="full"):
     signatures = (
         "calculate_subtotal(items: list[{price:int, quantity:int}])\n"
         "apply_discount(subtotal:int, coupon:str, customer_tier:str)\n"
@@ -28,8 +29,15 @@ def build_prompt(seed, case_limit, round_index=0, metrics=None, existing=(), dec
     )
     source = SUBJECT.read_text(encoding="utf-8")
     spec = (ROOT / "docs/SUBJECT_SPEC.md").read_text(encoding="utf-8")
+    if spec_mode == "contract":
+        spec = spec.split("## Bảng ví dụ chuẩn", 1)[0]
+    elif spec_mode != "full":
+        raise ValueError("spec_mode must be full or contract")
     prompt = (ROOT / "prompts/direct.txt").read_text(encoding="utf-8").format(
         case_limit=case_limit, seed=seed, signatures=signatures, specification=spec, source=source)
+    if round_index > 0 and metrics is None:
+        prompt += (ROOT / "prompts/unguided.txt").read_text(encoding="utf-8").format(
+            round_index=round_index, existing_cases=json.dumps(list(existing), ensure_ascii=False))
     if metrics is not None:
         lines = source.splitlines()
         contexts = []

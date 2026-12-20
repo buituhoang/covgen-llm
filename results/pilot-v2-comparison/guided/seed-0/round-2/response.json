@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "origin": "llm",
+    "model": "gpt-6.1-sol",
+    "resolved_model": "gpt-6.1-sol",
+    "provider_response_id": "resp_07eaa8003cc713f2016b273fdc266487d0980e17a092127b15",
+    "prompt_sha256": "2298b0dd38c9967385f068594dfad716032494d6ab6e7457baa97ad772a101ac",
+    "api_generation_sha256": "55bd62eb5d93109e73f285087151141b78b9ebbee888092345e37fc071fed67f",
+    "model_config": {
+      "provider": "openai",
+      "protocol": "responses",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-6.1-sol",
+      "max_output_tokens": 8192,
+      "json_mode": true,
+      "request_options": {
+        "reasoning": {
+          "effort": "medium"
+        }
+      }
+    },
+    "generation_time_s": 11.077785457999653,
+    "input_tokens": 4314,
+    "output_tokens": 638,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 4311,
+    "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 4311
+    },
+    "cost_usd": null,
+    "estimated_cost_usd": 0.0171635,
+    "pricing": {
+      "input_per_million_usd": 2,
+      "output_per_million_usd": 10,
+      "cached_input_per_million_usd": 0.1,
+      "cache_write_30m_per_million_usd": 2.5,
+      "cache_write_12h_per_million_usd": 5
+    },
+    "raw_response_path": "/home/hoangbui/Odoo/covgen-llm/responses/pilot-v2/seed-0/round-2.api-raw.json"
+  },
+  "cases": [
+    {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": -1,
+            "quantity": 1
+          }
+        ]
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Reject a price immediately below zero.",
+      "branch": "Negative item price."
+    },
+    {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 500000,
+        "coupon": "UNKNOWN",
+        "customer_tier": "regular"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Reject an unsupported coupon.",
+      "branch": "Coupon is not NONE, SAVE10, or FLAT50."
+    },
+    {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 500000,
+        "region": "international",
+        "weight": 1
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Reject an unsupported shipping region.",
+      "branch": "Region is neither local nor remote."
+    },
+    {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": -1,
+        "category": "exempt"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Ensure tax exemption does not permit negative amounts.",
+      "branch": "Negative amount with an otherwise valid category."
+    },
+    {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [],
+          "coupon": "NONE",
+          "customer_tier": "platinum",
+          "region": "local",
+          "weight": 1,
+          "category": "standard"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Ensure empty orders still validate customer tier.",
+      "branch": "Unknown tier propagates ValueError before empty-order return."
+    },
+    {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 100,
+        "returned_amount": 100,
+        "days_since_delivery": -1,
+        "damaged": true
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Reject negative delivery age even for damaged goods.",
+      "branch": "Days since delivery immediately below zero."
+    }
+  ]
+}

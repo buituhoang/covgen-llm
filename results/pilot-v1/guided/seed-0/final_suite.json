@@ -1,0 +1,438 @@
+[
+  {
+    "function": "calculate_subtotal",
+    "inputs": {
+      "items": [
+        {
+          "price": 12000,
+          "quantity": 2
+        },
+        {
+          "price": 5000,
+          "quantity": 1
+        },
+        {
+          "price": 0,
+          "quantity": 100
+        }
+      ]
+    },
+    "expected": {
+      "value": 29000
+    },
+    "objective": "Sum multiple items including zero price and maximum quantity",
+    "branch": "Valid items and quantity boundaries"
+  },
+  {
+    "function": "calculate_subtotal",
+    "inputs": {
+      "items": [
+        {
+          "price": -1,
+          "quantity": 1
+        }
+      ]
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject negative prices",
+    "branch": "price < 0"
+  },
+  {
+    "function": "calculate_subtotal",
+    "inputs": {
+      "items": [
+        {
+          "price": 100,
+          "quantity": 0
+        }
+      ]
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject quantities below minimum",
+    "branch": "quantity < 1"
+  },
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [
+          {
+            "price": 100,
+            "quantity": 101
+          }
+        ],
+        "coupon": "NONE",
+        "customer_tier": "regular",
+        "region": "local",
+        "weight": 1,
+        "category": "standard"
+      }
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Propagate invalid item quantity through total calculation",
+    "branch": "quantity > 100"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": -1,
+      "coupon": "NONE",
+      "customer_tier": "regular"
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject negative discount bases",
+    "branch": "subtotal < 0"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 0,
+      "coupon": "NONE",
+      "customer_tier": "platinum"
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject unsupported customer tiers",
+    "branch": "Unknown customer_tier"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 0,
+      "coupon": "SAVE20",
+      "customer_tier": "regular"
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject unsupported coupons",
+    "branch": "Unknown coupon"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 199999,
+      "coupon": "SAVE10",
+      "customer_tier": "regular"
+    },
+    "expected": {
+      "value": 199999
+    },
+    "objective": "Check immediately below SAVE10 eligibility",
+    "branch": "SAVE10 subtotal < 200000"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 200000,
+      "coupon": "SAVE10",
+      "customer_tier": "regular"
+    },
+    "expected": {
+      "value": 180000
+    },
+    "objective": "Check exact SAVE10 eligibility threshold",
+    "branch": "SAVE10 eligible and uncapped"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 2000000,
+      "coupon": "SAVE10",
+      "customer_tier": "gold"
+    },
+    "expected": {
+      "value": 1805000
+    },
+    "objective": "Cap coupon savings before applying gold discount",
+    "branch": "SAVE10 capped; gold tier"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 499999,
+      "coupon": "FLAT50",
+      "customer_tier": "silver"
+    },
+    "expected": {
+      "value": 485000
+    },
+    "objective": "Check ineligible flat coupon and floor silver savings",
+    "branch": "FLAT50 below threshold; silver tier"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 500000,
+      "coupon": "FLAT50",
+      "customer_tier": "silver"
+    },
+    "expected": {
+      "value": 436500
+    },
+    "objective": "Apply flat coupon before silver discount",
+    "branch": "FLAT50 exactly eligible"
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": -1,
+      "region": "local",
+      "weight": 1
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject negative shipping subtotals",
+    "branch": "subtotal < 0"
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": 0,
+      "region": "international",
+      "weight": 1
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject unsupported regions",
+    "branch": "Unknown region"
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": 500000,
+      "region": "local",
+      "weight": 0
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Validate minimum weight before granting free shipping",
+    "branch": "weight < 1 despite free-shipping subtotal"
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": 500000,
+      "region": "local",
+      "weight": 31
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Validate maximum weight before granting free shipping",
+    "branch": "weight > 30 despite free-shipping subtotal"
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": 500000,
+      "region": "local",
+      "weight": 30
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Grant free local shipping at threshold and maximum valid weight",
+    "branch": "Local subtotal >= 500000"
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": 500000,
+      "region": "remote",
+      "weight": 3
+    },
+    "expected": {
+      "value": 45000
+    },
+    "objective": "Charge remote shipping and first excess kilogram",
+    "branch": "Remote is not free; weight > 2"
+  },
+  {
+    "function": "calculate_tax",
+    "inputs": {
+      "amount": -1,
+      "category": "exempt"
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Validate amount even for exempt goods",
+    "branch": "amount < 0"
+  },
+  {
+    "function": "calculate_tax",
+    "inputs": {
+      "amount": 0,
+      "category": "luxury"
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject unsupported tax categories",
+    "branch": "Unknown category"
+  },
+  {
+    "function": "calculate_tax",
+    "inputs": {
+      "amount": 19,
+      "category": "reduced"
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Floor fractional reduced tax",
+    "branch": "Reduced tax below one VND"
+  },
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [],
+        "coupon": "NONE",
+        "customer_tier": "gold",
+        "region": "remote",
+        "weight": 1,
+        "category": "exempt"
+      }
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Return zero for a valid empty cart without charging shipping",
+    "branch": "Empty items with valid remaining fields"
+  },
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [
+          {
+            "price": 250000,
+            "quantity": 2
+          }
+        ],
+        "coupon": "SAVE10",
+        "customer_tier": "regular",
+        "region": "local",
+        "weight": 2,
+        "category": "standard"
+      }
+    },
+    "expected": {
+      "value": 515000
+    },
+    "objective": "Use discounted subtotal for both tax and shipping eligibility",
+    "branch": "Nonempty cart; discount removes free-shipping eligibility"
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": -1,
+      "returned_amount": 0,
+      "days_since_delivery": 0,
+      "damaged": false
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject negative payments",
+    "branch": "paid_amount < 0"
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 1000,
+      "returned_amount": -1,
+      "days_since_delivery": 0,
+      "damaged": false
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject negative allocated return amounts",
+    "branch": "returned_amount < 0"
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 1000,
+      "returned_amount": 1001,
+      "days_since_delivery": 31,
+      "damaged": true
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Validate return amount even after the refund window",
+    "branch": "returned_amount > paid_amount"
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 1000,
+      "returned_amount": 1000,
+      "days_since_delivery": -1,
+      "damaged": true
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject negative delivery ages",
+    "branch": "days_since_delivery < 0"
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 1000,
+      "returned_amount": 999,
+      "days_since_delivery": 30,
+      "damaged": false
+    },
+    "expected": {
+      "value": 900
+    },
+    "objective": "Allow day 30 and floor the handling deduction",
+    "branch": "Within window; undamaged"
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 1000,
+      "returned_amount": 999,
+      "days_since_delivery": 31,
+      "damaged": true
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Deny late refunds even for damaged goods",
+    "branch": "days_since_delivery > 30"
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 1000,
+      "returned_amount": 1000,
+      "days_since_delivery": 0,
+      "damaged": true
+    },
+    "expected": {
+      "value": 1000
+    },
+    "objective": "Refund the full allocated amount for damaged goods",
+    "branch": "Within window; damaged"
+  }
+]

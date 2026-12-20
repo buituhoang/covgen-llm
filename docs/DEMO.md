@@ -18,3 +18,11 @@ Kiểm tra môi trường bằng pytest. Chọn một seed LLM thực tế đã 
 12. Trình bày hạn chế: một subject, oracle, nguồn gốc Manual, ngân sách P4 và tính ngẫu nhiên.
 
 Không có LLM thật thì chỉ demo được công cụ/baseline; không mô tả đó là nghiệm thu đầy đủ bài tập lớn. Kết quả kiểm thử nội bộ `pipeline_test` không thay cho kết quả nghiên cứu.
+
+## Demo bằng pilot v2 đã lưu
+
+Mở `results/pilot-v2-comparison/guided/seed-0/history.json`: BC qua ba vòng là 57,14 → 82,14 → 92,86%. Xem prompt vòng 1 và `rounds.csv` để đối chiếu missing arcs với nhánh phủ thêm. So với Unguided cùng seed: BC cuối 83,93%, cùng 18 case và ba lượt.
+
+Mở mutant `ae84a2bd75ff` trong JSON mutation: Direct seed 0 not_covered, Guided killed bởi `test_case_0007`, Unguided survived. Đối chiếu case thứ 8 trong final_suite và điều kiện miễn phí shipping. Sau đó chỉ bảng số kill: Guided/Unguided seed 0 cùng 105, seed 1 là 102/105. Giải thích vì sao tăng coverage chưa đảm bảo score cao hơn; không chỉ trình diễn con số có lợi.
+
+Tổng hợp lại offline bằng `covgen summarize --input results/pilot-v2-comparison --out artifacts/demo-review`. Nói rõ đây là replay artifact đo thật, không phải gọi model live hoặc thêm lượt sinh độc lập.

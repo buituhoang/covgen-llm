@@ -1,0 +1,13 @@
+{
+  "phase": "pilot",
+  "runs": 2,
+  "case_limit": 6,
+  "spec_mode": "contract",
+  "max_rounds": 2,
+  "fixed_rounds": true,
+  "include_control": true,
+  "random_count": 100,
+  "mutation": false,
+  "max_calls": 10,
+  "notes": "Coverage-stage ablation declared after pilot-v2 confirms no initial coverage ceiling. Reuse all six initial/guided requests and both seeds, add exactly four no-feedback requests to the same ledger. No model/prompt/source change or selection among seeds. Same call and candidate ceilings, actual token use may differ. Mutation is a subsequent cache-only evaluation stage."
+}

@@ -22,7 +22,8 @@ def generate_mutants(source):
     def position(node, end=False):
         line = node.end_lineno if end else node.lineno
         column = node.end_col_offset if end else node.col_offset
-        return offsets[line - 1] + column
+        # AST columns are UTF-8 byte offsets; string slices use code points.
+        return offsets[line - 1] + len(lines[line - 1].encode()[:column].decode())
 
     operators = {ast.Gt: (">", ">="), ast.GtE: (">=", ">"),
                  ast.Lt: ("<", "<="), ast.LtE: ("<=", "<"),
@@ -49,8 +50,16 @@ def generate_mutants(source):
         if isinstance(node, ast.Constant) and type(node.value) is int:
             edits.add((position(node), position(node, True), str(node.value + 1),
                        node.lineno, "IntegerBoundary"))
-        if isinstance(node, ast.AugAssign):
-            edits.add((position(node), position(node, True), "pass",
+        if isinstance(node, ast.Constant) and type(node.value) is bool:
+            edits.add((position(node), position(node, True), str(not node.value),
+                       node.lineno, "BooleanLiteral"))
+        if isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Return,
+                             ast.Raise, ast.Assert, ast.Delete, ast.Break, ast.Continue)) or (
+                isinstance(node, ast.Expr) and not isinstance(node.value, ast.Constant)):
+            start, end = position(node), position(node, True)
+            # Keep original line numbers even for a multiline statement.
+            replacement = "pass" + "\n" * source[start:end].count("\n")
+            edits.add((start, end, replacement,
                        node.lineno, "StatementDeletion"))
 
     mutants = []

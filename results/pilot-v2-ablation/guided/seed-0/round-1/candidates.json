@@ -1,0 +1,110 @@
+[
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [],
+        "coupon": "SAVE10",
+        "customer_tier": "regular",
+        "region": "remote",
+        "weight": 2,
+        "category": "exempt"
+      }
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify an empty valid order returns zero without charging shipping.",
+    "branch": "SAVE10 below threshold; remote base shipping; exempt tax; empty order."
+  },
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [
+          {
+            "price": 500000,
+            "quantity": 1
+          }
+        ],
+        "coupon": "NONE",
+        "customer_tier": "regular",
+        "region": "local",
+        "weight": 30,
+        "category": "exempt"
+      }
+    },
+    "expected": {
+      "value": 500000
+    },
+    "objective": "Verify free shipping at the exact threshold and maximum valid weight.",
+    "branch": "No coupon or tier discount; local subtotal equals free-shipping threshold."
+  },
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [
+          {
+            "price": 499999,
+            "quantity": 1
+          }
+        ],
+        "coupon": "FLAT50",
+        "customer_tier": "regular",
+        "region": "local",
+        "weight": 1,
+        "category": "unknown"
+      }
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Verify invalid tax categories propagate after a below-threshold coupon.",
+    "branch": "FLAT50 below threshold; local shipping without surcharge; unknown category."
+  },
+  {
+    "function": "calculate_subtotal",
+    "inputs": {
+      "items": [
+        {
+          "price": 1,
+          "quantity": 101
+        }
+      ]
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject quantity immediately above its upper bound.",
+    "branch": "Quantity exceeds 100."
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 109,
+      "returned_amount": 109,
+      "days_since_delivery": 30,
+      "damaged": true
+    },
+    "expected": {
+      "value": 109
+    },
+    "objective": "Verify damaged goods receive the full allocated amount on day 30.",
+    "branch": "Eligible damaged return bypasses the deduction."
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 109,
+      "returned_amount": 109,
+      "days_since_delivery": 31,
+      "damaged": true
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify damage does not override the return deadline.",
+    "branch": "Day 31 exceeds the refund window."
+  }
+]

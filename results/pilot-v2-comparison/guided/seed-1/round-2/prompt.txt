@@ -1,0 +1,167 @@
+You are generating unit tests for the six Python functions in the attached source and specification.
+Return JSON only, no Markdown fences. Do not execute code or assume observed behavior is correct.
+Generate at most 6 distinct cases covering statements, branches, boundaries and exceptional cases.
+Do not import or call any reference implementation. Derive expected outputs from the specification.
+Use valid JSON types and the exact keyword arguments from the signatures.
+The experiment validates input types before invoking the subject. Business-domain-invalid values with correct types are useful exception cases.
+Each case has function, inputs, expected, objective (short testing goal), branch (short targeted condition).
+expected must be exactly one of {"value": integer} or {"exception": "ValueError"}.
+The cases array must be returned inside {"cases": [...]}.
+Replication identifier: 1. This identifier does not configure your model's random seed.
+
+SIGNATURES AND TYPE CONTRACT
+calculate_subtotal(items: list[{price:int, quantity:int}])
+apply_discount(subtotal:int, coupon:str, customer_tier:str)
+calculate_shipping(subtotal:int, region:str, weight:int)
+calculate_tax(amount:int, category:str)
+calculate_total(order:{items,coupon,customer_tier,region,weight,category})
+calculate_refund(paid_amount:int, returned_amount:int, days_since_delivery:int, damaged:bool)
+Input integers have absolute value <= 10^12; item arrays have at most 100 items.
+
+SPECIFICATION
+# Đặc tả chương trình đối tượng v1
+
+Đây là chương trình nghiệp vụ giả định phục vụ thực nghiệm, không phải quy định thương mại thực tế. Mọi phép tính tiền dùng số nguyên VND. Input đi qua schema của công cụ; các trường sai kiểu JSON, boolean thay integer và trường thừa bị loại ở lớp schema, không thuộc miền hợp đồng của subject. Giá trị ngoài miền nghiệp vụ đúng kiểu thuộc phạm vi kiểm thử và gây `ValueError`.
+
+## Hợp đồng API
+
+1. `calculate_subtotal(items) -> int`
+   - `items`: list các object đúng hai trường `price`, `quantity`, đều integer.
+   - Giá >= 0, số lượng từ 1 đến 100. Sai miền gây ValueError.
+   - Tổng là Σ price × quantity; giỏ rỗng có tổng 0.
+2. `apply_discount(subtotal, coupon, customer_tier) -> int`
+   - Kết quả là **tiền hàng sau giảm**, không phải số tiền được giảm.
+   - subtotal >= 0; tier là `regular`, `silver`, `gold`; coupon là `NONE`, `SAVE10`, `FLAT50`. Giá trị khác gây ValueError.
+   - NONE: không giảm coupon. SAVE10: subtotal >= 200000, giảm floor(subtotal/10), tối đa 100000. FLAT50: subtotal >= 500000, giảm 50000. Không đạt ngưỡng: giảm coupon 0.
+   - Tiếp tục giảm theo tier trên số tiền còn lại: regular 0%, silver 3%, gold 5%; làm tròn xuống số tiền giảm. Kết quả không âm.
+3. `calculate_shipping(subtotal, region, weight) -> int`
+   - subtotal >= 0; region là `local`, `remote`; weight là số nguyên kg từ 1 đến 30. Ngoài miền gây ValueError.
+   - Dùng subtotal **sau giảm giá**. Miễn phí nếu region local và subtotal >= 500000.
+   - Trường hợp khác: phí cơ bản local 20000, remote 40000; cộng 5000 × max(weight−2, 0).
+   - Remote không được miễn phí. Đầu vào vẫn phải hợp lệ kể cả khi đủ ngưỡng miễn phí.
+4. `calculate_tax(amount, category) -> int`
+   - amount >= 0; category là `standard`, `reduced`, `exempt`; ngoài miền gây ValueError.
+   - Thuế suất lần lượt 10%, 5%, 0%. Thuế bằng floor(amount × rate / 100).
+5. `calculate_total(order) -> int`
+   - order đúng các trường `items`, `coupon`, `customer_tier`, `region`, `weight`, `category` theo hợp đồng trên.
+   - total = discounted_subtotal + tax(discounted_subtotal) + shipping(discounted_subtotal).
+   - Nếu items rỗng, vẫn kiểm tra các trường còn lại, sau đó trả 0 (không tính vận chuyển).
+   - Truyền tiếp ValueError từ các quy tắc thành phần.
+6. `calculate_refund(paid_amount, returned_amount, days_since_delivery, damaged) -> int`
+   - Đơn giản hóa hợp đồng hoàn tiền so với ý tưởng ban đầu: paid_amount >= 0, returned_amount từ 0 đến paid_amount, days_since_delivery >= 0; damaged là boolean. Sai miền gây ValueError.
+   - Quá 30 ngày: hoàn 0; ngày 30 vẫn được hoàn.
+   - Hàng hỏng: hoàn toàn bộ returned_amount; còn lại khấu trừ phí 10% làm tròn xuống, tức returned_amount − floor(returned_amount/10).
+   - Không hoàn phí vận chuyển/thuế riêng; returned_amount là số tiền được phân bổ cho phần trả hàng theo đặc tả này.
+
+
+
+SOURCE CODE
+"""Order-pricing subject, governed by docs/SUBJECT_SPEC.md. Money is integer VND."""
+
+
+def calculate_subtotal(items):
+    total = 0
+    for item in items:
+        if item["price"] < 0:
+            raise ValueError("negative price")
+        if item["quantity"] < 1 or item["quantity"] > 100:
+            raise ValueError("quantity outside 1..100")
+        total += item["price"] * item["quantity"]
+    return total
+
+
+def apply_discount(subtotal, coupon, customer_tier):
+    if subtotal < 0:
+        raise ValueError("negative subtotal")
+    if customer_tier not in ("regular", "silver", "gold"):
+        raise ValueError("unknown tier")
+    if coupon == "NONE":
+        discount = 0
+    elif coupon == "SAVE10":
+        if subtotal >= 200000:
+            discount = min(subtotal // 10, 100000)
+        else:
+            discount = 0
+    elif coupon == "FLAT50":
+        if subtotal >= 500000:
+            discount = 50000
+        else:
+            discount = 0
+    else:
+        raise ValueError("unknown coupon")
+    remaining = subtotal - discount
+    if customer_tier == "gold":
+        remaining -= remaining * 5 // 100
+    elif customer_tier == "silver":
+        remaining -= remaining * 3 // 100
+    return max(remaining, 0)
+
+
+def calculate_shipping(subtotal, region, weight):
+    if subtotal < 0:
+        raise ValueError("negative subtotal")
+    if region not in ("local", "remote"):
+        raise ValueError("unknown region")
+    if weight < 1 or weight > 30:
+        raise ValueError("weight outside 1..30")
+    if region == "local" and subtotal >= 500000:
+        return 0
+    if region == "local":
+        base = 20000
+    else:
+        base = 40000
+    if weight > 2:
+        base += (weight - 2) * 5000
+    return base
+
+
+def calculate_tax(amount, category):
+    if amount < 0:
+        raise ValueError("negative amount")
+    if category == "standard":
+        return amount * 10 // 100
+    if category == "reduced":
+        return amount * 5 // 100
+    if category == "exempt":
+        return 0
+    raise ValueError("unknown category")
+
+
+def calculate_total(order):
+    subtotal = calculate_subtotal(order["items"])
+    discounted = apply_discount(subtotal, order["coupon"], order["customer_tier"])
+    shipping = calculate_shipping(discounted, order["region"], order["weight"])
+    tax = calculate_tax(discounted, order["category"])
+    if not order["items"]:
+        return 0
+    return discounted + shipping + tax
+
+
+def calculate_refund(paid_amount, returned_amount, days_since_delivery, damaged):
+    if paid_amount < 0:
+        raise ValueError("negative payment")
+    if returned_amount < 0 or returned_amount > paid_amount:
+        raise ValueError("invalid return amount")
+    if days_since_delivery < 0:
+        raise ValueError("negative days")
+    if days_since_delivery > 30:
+        return 0
+    if damaged:
+        return returned_amount
+    return returned_amount - returned_amount // 10
+
+
+COVERAGE FEEDBACK FOR ROUND 2
+The previous accepted test suite has statement coverage 85.53% and branch coverage 80.36%.
+Missing executable lines: [17, 19, 31, 33, 44, 46, 62, 84, 86, 88, 90]
+Missing branch arcs and their source context:
+[{"from": 16, "to": 17, "context": "14: \n15: def apply_discount(subtotal, coupon, customer_tier):\n16:     if subtotal < 0:\n17:         raise ValueError(\"negative subtotal\")\n18:     if customer_tier not in (\"regular\", \"silver\", \"gold\"):"}, {"from": 18, "to": 19, "context": "16:     if subtotal < 0:\n17:         raise ValueError(\"negative subtotal\")\n18:     if customer_tier not in (\"regular\", \"silver\", \"gold\"):\n19:         raise ValueError(\"unknown tier\")\n20:     if coupon == \"NONE\":"}, {"from": 27, "to": 33, "context": "25:         else:\n26:             discount = 0\n27:     elif coupon == \"FLAT50\":\n28:         if subtotal >= 500000:\n29:             discount = 50000"}, {"from": 28, "to": 31, "context": "26:             discount = 0\n27:     elif coupon == \"FLAT50\":\n28:         if subtotal >= 500000:\n29:             discount = 50000\n30:         else:"}, {"from": 43, "to": 44, "context": "41: \n42: def calculate_shipping(subtotal, region, weight):\n43:     if subtotal < 0:\n44:         raise ValueError(\"negative subtotal\")\n45:     if region not in (\"local\", \"remote\"):"}, {"from": 45, "to": 46, "context": "43:     if subtotal < 0:\n44:         raise ValueError(\"negative subtotal\")\n45:     if region not in (\"local\", \"remote\"):\n46:         raise ValueError(\"unknown region\")\n47:     if weight < 1 or weight > 30:"}, {"from": 61, "to": 62, "context": "59: \n60: def calculate_tax(amount, category):\n61:     if amount < 0:\n62:         raise ValueError(\"negative amount\")\n63:     if category == \"standard\":"}, {"from": 83, "to": 84, "context": "81: \n82: def calculate_refund(paid_amount, returned_amount, days_since_delivery, damaged):\n83:     if paid_amount < 0:\n84:         raise ValueError(\"negative payment\")\n85:     if returned_amount < 0 or returned_amount > paid_amount:"}, {"from": 85, "to": 86, "context": "83:     if paid_amount < 0:\n84:         raise ValueError(\"negative payment\")\n85:     if returned_amount < 0 or returned_amount > paid_amount:\n86:         raise ValueError(\"invalid return amount\")\n87:     if days_since_delivery < 0:"}, {"from": 87, "to": 88, "context": "85:     if returned_amount < 0 or returned_amount > paid_amount:\n86:         raise ValueError(\"invalid return amount\")\n87:     if days_since_delivery < 0:\n88:         raise ValueError(\"negative days\")\n89:     if days_since_delivery > 30:"}, {"from": 89, "to": 90, "context": "87:     if days_since_delivery < 0:\n88:         raise ValueError(\"negative days\")\n89:     if days_since_delivery > 30:\n90:         return 0\n91:     if damaged:"}]
+
+Existing accepted cases (avoid exact duplicates):
+[{"function": "calculate_subtotal", "inputs": {"items": [{"price": 0, "quantity": 100}, {"price": 1, "quantity": 101}]}, "expected": {"exception": "ValueError"}, "objective": "Accept zero price and maximum valid quantity, then reject an excessive quantity.", "branch": "quantity > 100"}, {"function": "apply_discount", "inputs": {"subtotal": 1234567, "coupon": "SAVE10", "customer_tier": "gold"}, "expected": {"value": 1077839}, "objective": "Verify the coupon cap followed by a separately rounded tier discount.", "branch": "SAVE10 capped at 100000; gold discount"}, {"function": "calculate_shipping", "inputs": {"subtotal": 500000, "region": "local", "weight": 31}, "expected": {"exception": "ValueError"}, "objective": "Ensure free-shipping eligibility does not bypass weight validation.", "branch": "weight > 30 despite local free-shipping threshold"}, {"function": "calculate_tax", "inputs": {"amount": 119, "category": "reduced"}, "expected": {"value": 5}, "objective": "Verify reduced-rate tax rounds down rather than to the nearest integer.", "branch": "reduced category with fractional tax"}, {"function": "calculate_total", "inputs": {"order": {"items": [{"price": 250000, "quantity": 2}], "coupon": "FLAT50", "customer_tier": "silver", "region": "local", "weight": 3, "category": "standard"}}, "expected": {"value": 505150}, "objective": "Verify discount ordering and use of discounted merchandise value for shipping and tax.", "branch": "FLAT50 at threshold; silver tier; discounted subtotal below free shipping"}, {"function": "calculate_refund", "inputs": {"paid_amount": 109, "returned_amount": 109, "days_since_delivery": 30, "damaged": false}, "expected": {"value": 99}, "objective": "Verify day 30 remains eligible and the deducted fee is rounded down.", "branch": "day 30; undamaged return; returned amount equals payment"}, {"function": "calculate_subtotal", "inputs": {"items": [{"price": -1, "quantity": 1}]}, "expected": {"exception": "ValueError"}, "objective": "Reject a negative price with an otherwise valid item.", "branch": "price < 0"}, {"function": "apply_discount", "inputs": {"subtotal": 199999, "coupon": "SAVE10", "customer_tier": "regular"}, "expected": {"value": 199999}, "objective": "Check the value immediately below the SAVE10 eligibility threshold.", "branch": "SAVE10 below 200000; regular tier"}, {"function": "calculate_shipping", "inputs": {"subtotal": 500000, "region": "local", "weight": 30}, "expected": {"value": 0}, "objective": "Verify free shipping at the exact threshold with maximum valid weight.", "branch": "local subtotal >= 500000"}, {"function": "calculate_tax", "inputs": {"amount": 0, "category": "unknown"}, "expected": {"exception": "ValueError"}, "objective": "Ensure zero amount does not bypass category validation.", "branch": "unknown tax category"}, {"function": "calculate_total", "inputs": {"order": {"items": [], "coupon": "NONE", "customer_tier": "regular", "region": "remote", "weight": 2, "category": "exempt"}}, "expected": {"value": 0}, "objective": "Verify a valid empty order returns zero without charging shipping.", "branch": "empty items; NONE; regular; remote; weight <= 2; exempt"}, {"function": "calculate_refund", "inputs": {"paid_amount": 109, "returned_amount": 109, "days_since_delivery": 30, "damaged": true}, "expected": {"value": 109}, "objective": "Verify damaged goods receive the full allocated amount on day 30.", "branch": "eligible damaged return"}]
+
+Previous validation decisions (do not repeat incorrect expected outputs):
+[{"index": 0, "case": {"function": "calculate_subtotal", "inputs": {"items": [{"price": -1, "quantity": 1}]}, "expected": {"exception": "ValueError"}, "objective": "Reject a negative price with an otherwise valid item.", "branch": "price < 0"}, "status": "accepted"}, {"index": 1, "case": {"function": "apply_discount", "inputs": {"subtotal": 199999, "coupon": "SAVE10", "customer_tier": "regular"}, "expected": {"value": 199999}, "objective": "Check the value immediately below the SAVE10 eligibility threshold.", "branch": "SAVE10 below 200000; regular tier"}, "status": "accepted"}, {"index": 2, "case": {"function": "calculate_shipping", "inputs": {"subtotal": 500000, "region": "local", "weight": 30}, "expected": {"value": 0}, "objective": "Verify free shipping at the exact threshold with maximum valid weight.", "branch": "local subtotal >= 500000"}, "status": "accepted"}, {"index": 3, "case": {"function": "calculate_tax", "inputs": {"amount": 0, "category": "unknown"}, "expected": {"exception": "ValueError"}, "objective": "Ensure zero amount does not bypass category validation.", "branch": "unknown tax category"}, "status": "accepted"}, {"index": 4, "case": {"function": "calculate_total", "inputs": {"order": {"items": [], "coupon": "NONE", "customer_tier": "regular", "region": "remote", "weight": 2, "category": "exempt"}}, "expected": {"value": 0}, "objective": "Verify a valid empty order returns zero without charging shipping.", "branch": "empty items; NONE; regular; remote; weight <= 2; exempt"}, "status": "accepted"}, {"index": 5, "case": {"function": "calculate_refund", "inputs": {"paid_amount": 109, "returned_amount": 109, "days_since_delivery": 30, "damaged": true}, "expected": {"value": 109}, "objective": "Verify damaged goods receive the full allocated amount on day 30.", "branch": "eligible damaged return"}, "status": "accepted"}]
+
+Generate additional cases targeting the missing branches. Branch arcs are control-flow observations,
+not a guarantee that each missing path is feasible. Keep expectations consistent with the specification.

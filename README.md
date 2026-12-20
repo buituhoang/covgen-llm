@@ -4,13 +4,16 @@ Công cụ thực nghiệm sinh test có phản hồi coverage cho bài tập l�
 
 ## Trạng thái
 
-- Chạy được Manual draft, Random, Direct LLM và Coverage-guided LLM.
+- Chạy được Manual draft, Random, Direct LLM, Coverage-guided LLM và đối chứng lặp `unguided` không feedback.
 - Direct/Guided hỗ trợ file exchange và API tự động: OpenAI Responses hoặc Chat Completions tương thích BytePlus. API chỉ được gọi khi chọn backend và đã cấu hình khóa; xem [hướng dẫn API](docs/API_GUIDE.md).
 - Đo statement, branch, function coverage; tạo mutant xác định và lưu test phát hiện từng mutant.
 - Lưu prompt/response, quyết định xác thực, test pytest, báo cáo JSON/HTML, thời gian và bảng tổng hợp.
 - Pilot Manual/Random là kết quả đo thật. Dữ liệu kiểm tra quy trình P3/P4 chỉ tồn tại trong kiểm thử, được gắn `pipeline_test` và bị chặn khỏi bảng nghiên cứu.
 - Bộ Manual ban đầu do trợ lý hỗ trợ viết. Cần con người rà soát và ghi nhận nguồn gốc trước khi dùng làm baseline chính thức.
 - Đã có [pilot API GPT-6.1 Sol thật](docs/LLM_PILOT_RESULTS.md): một yêu cầu, 30 test hợp lệ, 100% SC/BC/FC, mutation score bảo thủ 88,17%. P4 dùng lại bộ khởi đầu và dừng ngay ở ngưỡng coverage; chưa chứng minh lợi ích feedback.
+- [Thiết kế pilot v2](docs/STUDY_V2.md) giới hạn 6 case/lượt, bỏ worked examples trong prompt và thêm đối chứng ngân sách cố định. Người dùng đã cấp tối đa 5 USD; formal chưa chạy vì chưa review độc lập.
+- [Dữ liệu pilot v1 được đưa vào Git](results/pilot-v1/) gồm response chuẩn hóa, test, coverage và bảng mutant; có thể tổng hợp lại mà không gọi API. Đây là gói bằng chứng có chọn lọc, không gồm raw provider/ledger/HTML/toàn bộ log mutant.
+- [Pilot v2 đã có kết quả thật](docs/PILOT_V2_RESULTS.md): hai seed LLM, đối chứng không feedback, 10 Random seed và mutation cùng 131 mutant. Guided tăng BC nhưng không có mutation score cao hơn Unguided trong mẫu này. [Bảng và dữ liệu cuối](results/pilot-v2-comparison/) được lưu để reviewer tính lại offline.
 
 ## Cài đặt và kiểm tra
 
@@ -118,6 +121,8 @@ Run chưa có kết quả không xuất hiện trong bảng. Nếu mới có P1/
 
 `summarize` xuất thêm `validation.csv` (số lượng/tỷ lệ quyết định), `rounds.csv` (coverage và nhánh phủ thêm theo vòng), `mutants.csv` (trạng thái và test phát hiện mutant). `summary.json` ghi chênh lệch P3/P4 cùng seed và ID mutant phát hiện thêm/bị mất; không đo mutation thì giữ null. Các phương pháp khác tập mutant hoặc quy tắc equivalent/score bị từ chối. `runs.csv` có số ứng viên, số vòng, thời gian xác thực, token và chi phí; không cộng chi phí hai chiến lược thành hóa đơn khi dùng chung phản hồi.
 
+`statistics.json` có bootstrap CI 95%, Wilcoxon theo cặp LLM với xử lý ties/zeros và p-value Holm; Direct–Random dùng bootstrap/permutation độc lập. Dưới hai mẫu thì không tính CI/p-value; pilot ít mẫu chỉ có ý nghĩa thăm dò. Xem giả định và cách ghép cặp trong [STUDY_V2.md](docs/STUDY_V2.md).
+
 Phân tích pilot theo RQ1–RQ6 nằm ở [PILOT_RQ_ANALYSIS.md](docs/PILOT_RQ_ANALYSIS.md). Có thể phân tích lại artifact cũ vào một thư mục mới mà không gọi API; source hash của lần đo gốc được giữ nguyên, hash mã tổng hợp được ghi riêng. Sau khi mã nguồn thay đổi, chạy thí nghiệm mới cần `--out` mới; không sửa manifest cũ để bỏ qua kiểm tra revision.
 
 Tùy chỉnh một run:
@@ -130,7 +135,7 @@ Giới hạn là số case/lượt, số lượt và timeout; file mode không k
 
 ## Mutation và rà soát tương đương
 
-Engine nhỏ của dự án tạo một sửa đổi mỗi mutant: quan hệ, số học, logic, hằng integer tăng 1, xóa augmented assignment. Tập mutant xác định theo source, không lựa chọn riêng theo từng phương pháp. Không khẳng định hỗ trợ mọi operator của công cụ công nghiệp.
+Engine nhỏ tạo một sửa đổi mỗi mutant: quan hệ, số học, logic, hằng integer tăng 1, boolean literal và statement deletion trên các câu lệnh đơn thực thi. Subject hiện tạo 131 mutant, gồm 42 deletion. Boolean literal operator có kiểm thử nhưng không có vị trí áp dụng trên subject này (N/A); không tự tạo nhánh giả. Pilot lịch sử dùng engine cũ với 93 mutant, không so score hai catalog như cùng một phép đo. Chi tiết phạm vi và giới hạn ở [STUDY_V2.md](docs/STUDY_V2.md).
 
 ```bash
 .venv/bin/python -m covgen.cli review-template --out artifacts/mutation-review.json
@@ -151,7 +156,7 @@ Sau khi nhóm đã duyệt đặc tả, oracle, nguồn gốc P1, model/config, 
 .venv/bin/python -m covgen.cli freeze --out experiments/lock.json
 ```
 
-3. Mỗi lệnh chính thức dùng `--phase formal --lock experiments/lock.json --out artifacts/formal`. Script batch hiện dành cho pilot; chạy lệnh `run` cho từng seed khi làm chính thức. Khóa **trước khi gọi LLM mới**; không chọn lại pilot tốt nhất làm lần chạy chính thức.
+3. Mỗi lệnh chính thức dùng `--phase formal --lock experiments/lock.json --out artifacts/formal`. Script `scripts/run_study.py` hỗ trợ cả hai phase và chỉ in lệnh nếu không có `--execute`; dùng kế hoạch formal đã chốt cùng `--lock`. Khóa **trước khi gọi LLM mới**; không chọn lại pilot tốt nhất làm lần chạy chính thức. `experiments/formal-v2.draft.json` mới là bản nháp, chưa được khóa.
 4. Formal Manual đòi hỏi người review được ghi nhận; formal P3/P4 từ chối metadata `pipeline_test`. Mô hình và model_config phải giữ cố định giữa các vòng.
 5. Tổng hợp bằng `summarize --phase formal --input artifacts/formal --out artifacts/formal/analysis`.
 
@@ -162,5 +167,15 @@ Sau khi nhóm đã duyệt đặc tả, oracle, nguồn gốc P1, model/config, 
 - [Giao thức thí nghiệm và checklist](docs/EXPERIMENT_PROTOCOL.md).
 - [Kịch bản demo](docs/DEMO.md).
 - [Tiến độ triển khai](docs/PROGRESS.md).
+- [Thiết kế pilot v2, đối chứng và thống kê](docs/STUDY_V2.md).
+- [Biểu mẫu review độc lập](docs/INDEPENDENT_REVIEW.md).
+
+Tổng hợp lại bằng chứng được lưu trong Git (không cần khóa/API):
+
+```bash
+.venv/bin/python -m covgen.cli summarize --input results/pilot-v1 --out artifacts/reviewer-pilot-v1
+```
+
+Xuất một tập kết quả mới để review bằng `scripts/export_evidence.py --input artifacts/TEN_RUN --out results/TEN_GOI_MOI`. Script dùng allowlist tệp, giữ hash đo gốc và xuất manifest checksum; thư mục đích phải mới. Chỉ công bố dữ liệu thật, không xuất fixture kiểm thử vào bảng nghiên cứu.
 
 Một subject tự xây dựng có giới hạn khái quát; oracle và subject cùng được trợ lý hỗ trợ có thể cùng hiểu sai đặc tả. P4 có thêm lượt gọi nên P4–P3 cơ bản đánh giá cả quy trình lặp, chưa tách tác dụng riêng của feedback. Random là uniform theo miền công bố, không phải search-based generator. SC dùng executable lines của Coverage.py, BC không phải MC/DC. FC có thể sớm đạt 100% vì total gọi nhiều hàm, nên cần xét BC và mutation.

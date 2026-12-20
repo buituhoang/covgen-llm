@@ -1,0 +1,112 @@
+[
+  {
+    "index": 0,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": -1,
+            "quantity": 1
+          }
+        ]
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Reject a price immediately below zero.",
+      "branch": "Negative item price."
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 1,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 500000,
+        "coupon": "UNKNOWN",
+        "customer_tier": "regular"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Reject an unsupported coupon.",
+      "branch": "Coupon is not NONE, SAVE10, or FLAT50."
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 2,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 500000,
+        "region": "international",
+        "weight": 1
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Reject an unsupported shipping region.",
+      "branch": "Region is neither local nor remote."
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 3,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": -1,
+        "category": "exempt"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Ensure tax exemption does not permit negative amounts.",
+      "branch": "Negative amount with an otherwise valid category."
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 4,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [],
+          "coupon": "NONE",
+          "customer_tier": "platinum",
+          "region": "local",
+          "weight": 1,
+          "category": "standard"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Ensure empty orders still validate customer tier.",
+      "branch": "Unknown tier propagates ValueError before empty-order return."
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 5,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 100,
+        "returned_amount": 100,
+        "days_since_delivery": -1,
+        "damaged": true
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Reject negative delivery age even for damaged goods.",
+      "branch": "Days since delivery immediately below zero."
+    },
+    "status": "accepted"
+  }
+]

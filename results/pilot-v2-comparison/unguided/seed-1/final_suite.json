@@ -1,0 +1,281 @@
+[
+  {
+    "function": "calculate_subtotal",
+    "inputs": {
+      "items": [
+        {
+          "price": 0,
+          "quantity": 100
+        },
+        {
+          "price": 1,
+          "quantity": 101
+        }
+      ]
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Accept zero price and maximum valid quantity, then reject an excessive quantity.",
+    "branch": "quantity > 100"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 1234567,
+      "coupon": "SAVE10",
+      "customer_tier": "gold"
+    },
+    "expected": {
+      "value": 1077839
+    },
+    "objective": "Verify the coupon cap followed by a separately rounded tier discount.",
+    "branch": "SAVE10 capped at 100000; gold discount"
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": 500000,
+      "region": "local",
+      "weight": 31
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Ensure free-shipping eligibility does not bypass weight validation.",
+    "branch": "weight > 30 despite local free-shipping threshold"
+  },
+  {
+    "function": "calculate_tax",
+    "inputs": {
+      "amount": 119,
+      "category": "reduced"
+    },
+    "expected": {
+      "value": 5
+    },
+    "objective": "Verify reduced-rate tax rounds down rather than to the nearest integer.",
+    "branch": "reduced category with fractional tax"
+  },
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [
+          {
+            "price": 250000,
+            "quantity": 2
+          }
+        ],
+        "coupon": "FLAT50",
+        "customer_tier": "silver",
+        "region": "local",
+        "weight": 3,
+        "category": "standard"
+      }
+    },
+    "expected": {
+      "value": 505150
+    },
+    "objective": "Verify discount ordering and use of discounted merchandise value for shipping and tax.",
+    "branch": "FLAT50 at threshold; silver tier; discounted subtotal below free shipping"
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 109,
+      "returned_amount": 109,
+      "days_since_delivery": 30,
+      "damaged": false
+    },
+    "expected": {
+      "value": 99
+    },
+    "objective": "Verify day 30 remains eligible and the deducted fee is rounded down.",
+    "branch": "day 30; undamaged return; returned amount equals payment"
+  },
+  {
+    "function": "calculate_subtotal",
+    "inputs": {
+      "items": [
+        {
+          "price": 1000000000000,
+          "quantity": 100
+        },
+        {
+          "price": 0,
+          "quantity": 1
+        },
+        {
+          "price": 7,
+          "quantity": 3
+        }
+      ]
+    },
+    "expected": {
+      "value": 100000000000021
+    },
+    "objective": "Verify accumulation with large prices, quantity boundaries, and zero-priced items.",
+    "branch": "All items valid; quantities at 1 and 100"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 199999,
+      "coupon": "SAVE10",
+      "customer_tier": "silver"
+    },
+    "expected": {
+      "value": 194000
+    },
+    "objective": "Verify an ineligible coupon still permits a rounded-down tier discount.",
+    "branch": "SAVE10 just below threshold; silver tier"
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": 500000,
+      "region": "remote",
+      "weight": 30
+    },
+    "expected": {
+      "value": 180000
+    },
+    "objective": "Verify remote shipping remains chargeable and includes the maximum valid weight surcharge.",
+    "branch": "Remote at free-shipping subtotal threshold; weight 30"
+  },
+  {
+    "function": "calculate_tax",
+    "inputs": {
+      "amount": 999999999999,
+      "category": "standard"
+    },
+    "expected": {
+      "value": 99999999999
+    },
+    "objective": "Verify exact integer rounding for a large taxable amount.",
+    "branch": "Standard category with fractional tax"
+  },
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [],
+        "coupon": "NONE",
+        "customer_tier": "regular",
+        "region": "local",
+        "weight": 1,
+        "category": "unknown"
+      }
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Ensure an empty order still validates its category before returning zero.",
+    "branch": "Empty items with invalid category"
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 1000,
+      "returned_amount": 1000,
+      "days_since_delivery": 31,
+      "damaged": true
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify damage does not override the refund deadline.",
+    "branch": "Day 31; damaged return"
+  },
+  {
+    "function": "calculate_subtotal",
+    "inputs": {
+      "items": [
+        {
+          "price": 10,
+          "quantity": 1
+        },
+        {
+          "price": -1,
+          "quantity": 2
+        }
+      ]
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject a negative price even after accumulating a valid item.",
+    "branch": "price < 0"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 499999,
+      "coupon": "FLAT50",
+      "customer_tier": "gold"
+    },
+    "expected": {
+      "value": 475000
+    },
+    "objective": "Verify an ineligible flat coupon still allows the rounded-down gold discount.",
+    "branch": "FLAT50 just below threshold; gold tier"
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": 500000,
+      "region": "local",
+      "weight": 30
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify free local shipping at the exact threshold overrides weight surcharges.",
+    "branch": "Local free shipping; maximum valid weight"
+  },
+  {
+    "function": "calculate_tax",
+    "inputs": {
+      "amount": -1,
+      "category": "exempt"
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Ensure tax exemption does not permit a negative taxable amount.",
+    "branch": "amount < 0 with exempt category"
+  },
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [],
+        "coupon": "NONE",
+        "customer_tier": "regular",
+        "region": "remote",
+        "weight": 30,
+        "category": "standard"
+      }
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify a valid empty order incurs neither base shipping nor weight surcharges.",
+    "branch": "Empty items with all remaining fields valid"
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 200,
+      "returned_amount": 123,
+      "days_since_delivery": 0,
+      "damaged": true
+    },
+    "expected": {
+      "value": 123
+    },
+    "objective": "Verify a damaged partial return receives its full allocated amount without a fee.",
+    "branch": "Eligible damaged return on day zero"
+  }
+]

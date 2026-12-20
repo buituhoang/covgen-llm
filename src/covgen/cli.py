@@ -26,7 +26,7 @@ def parser():
     root = argparse.ArgumentParser(prog="covgen")
     commands = root.add_subparsers(dest="command", required=True)
     experiment = commands.add_parser("run", help="Run a baseline or resume LLM file exchange")
-    experiment.add_argument("--method", choices=["manual", "random", "direct", "guided"], required=True)
+    experiment.add_argument("--method", choices=["manual", "random", "direct", "guided", "unguided"], required=True)
     experiment.add_argument("--out", default="artifacts/pilot")
     experiment.add_argument("--seed", type=nonnegative, default=0)
     experiment.add_argument("--phase", choices=["pilot", "formal"], default="pilot")
@@ -38,6 +38,9 @@ def parser():
     experiment.add_argument("--random-count", type=positive, default=100)
     experiment.add_argument("--case-limit", type=positive, default=30)
     experiment.add_argument("--max-rounds", type=nonnegative, default=5)
+    experiment.add_argument("--fixed-rounds", action="store_true",
+                            help="Disable guided early stops for a fixed-budget feedback ablation")
+    experiment.add_argument("--spec-mode", choices=["full", "contract"], default="full")
     experiment.add_argument("--target", type=float, default=95)
     experiment.add_argument("--patience", type=positive, default=2)
     experiment.add_argument("--timeout", type=positive, default=30)
@@ -61,8 +64,8 @@ def main(argv=None):
         if args.command == "run":
             if not 0 <= args.target <= 100:
                 raise ValueError("coverage target must be within 0..100")
-            if args.backend == "api" and (args.method not in ("direct", "guided") or not args.api_config):
-                raise ValueError("API backend requires direct/guided and --api-config")
+            if args.backend == "api" and (args.method not in ("direct", "guided", "unguided") or not args.api_config):
+                raise ValueError("API backend requires an LLM method and --api-config")
             if args.backend == "file" and (args.api_config or args.api_ledger):
                 raise ValueError("--api-config/--api-ledger require --backend api")
             result = run(args)

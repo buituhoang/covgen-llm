@@ -1,0 +1,17 @@
+{
+  "prompt_sha256": "2298b0dd38c9967385f068594dfad716032494d6ab6e7457baa97ad772a101ac",
+  "response_file": "/home/hoangbui/Odoo/covgen-llm/responses/pilot-v2/seed-0/round-2.json",
+  "round": 2,
+  "metadata_required": [
+    "origin",
+    "model",
+    "prompt_sha256"
+  ],
+  "metadata_optional": [
+    "generation_time_s",
+    "input_tokens",
+    "output_tokens",
+    "cost_usd",
+    "model_config"
+  ]
+}

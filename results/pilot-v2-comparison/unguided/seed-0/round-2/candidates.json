@@ -1,0 +1,88 @@
+[
+  {
+    "function": "calculate_subtotal",
+    "inputs": {
+      "items": [
+        {
+          "price": -1,
+          "quantity": 1
+        }
+      ]
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject negative item prices.",
+    "branch": "Price below zero with valid quantity."
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 499999,
+      "coupon": "FLAT50",
+      "customer_tier": "regular"
+    },
+    "expected": {
+      "value": 499999
+    },
+    "objective": "Verify no discount immediately below the FLAT50 threshold.",
+    "branch": "FLAT50 ineligible; regular tier."
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": 500000,
+      "region": "local",
+      "weight": 30
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify free shipping at the inclusive threshold despite maximum valid weight.",
+    "branch": "Local free shipping overrides weight surcharge."
+  },
+  {
+    "function": "calculate_tax",
+    "inputs": {
+      "amount": -1,
+      "category": "exempt"
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Ensure exempt status does not bypass amount validation.",
+    "branch": "Negative amount with exempt category."
+  },
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [],
+        "coupon": "NONE",
+        "customer_tier": "regular",
+        "region": "remote",
+        "weight": 30,
+        "category": "standard"
+      }
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify a valid empty order incurs no shipping or tax.",
+    "branch": "Empty items with all remaining fields valid."
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 101,
+      "returned_amount": 101,
+      "days_since_delivery": 0,
+      "damaged": true
+    },
+    "expected": {
+      "value": 101
+    },
+    "objective": "Verify damaged goods receive the full allocated return amount without a fee.",
+    "branch": "Damaged return at the minimum valid delivery age."
+  }
+]

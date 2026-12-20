@@ -106,3 +106,31 @@ def test_unmeasured_mutation_is_unknown_not_zero_gain(tmp_path):
     assert pair["additional_killed_mutants"] is None
     assert pair["mutation_score_conservative_delta"] is None
     assert _csv(output / "mutants.csv") == []
+
+
+def test_statistics_do_not_claim_significance_from_one_llm_pair(tmp_path):
+    root, output = tmp_path / 'runs', tmp_path / 'analysis'
+    _fixture(root, 'direct')
+    _fixture(root, 'guided')
+    summarize(root, output, 'pilot')
+    stats = read_json(output / 'statistics.json')['comparisons']
+    assert stats['guided_minus_direct']['branch_coverage']['wilcoxon'] is None
+    assert stats['direct_minus_random']['branch_coverage']['p_value'] is None
+
+
+def test_control_comparison_requires_equal_fixed_budgets(tmp_path):
+    root, output = tmp_path / 'runs', tmp_path / 'analysis'
+    guided_dir = _fixture(root, 'guided')
+    control_dir = _fixture(root, 'unguided')
+    config = {'fixed_rounds': True, 'case_limit': 6, 'max_rounds': 1}
+    for directory in (guided_dir, control_dir):
+        write_json(directory / 'manifest.json', {'config': config})
+        result = read_json(directory / 'result.json')
+        result['rounds'] = 2
+        write_json(directory / 'result.json', result)
+    summarize(root, output, 'pilot')
+    pair = read_json(output / 'summary.json')['control_paired_deltas'][0]
+    assert pair['branch_coverage_delta'] == 50
+    write_json(control_dir / 'manifest.json', {'config': {**config, 'max_rounds': 2}})
+    with pytest.raises(ValueError, match='matching fixed round'):
+        summarize(root, tmp_path / 'rejected', 'pilot')

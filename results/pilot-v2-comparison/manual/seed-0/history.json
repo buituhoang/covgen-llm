@@ -1,0 +1,963 @@
+[
+  {
+    "round": 0,
+    "new_cases": 38,
+    "total_cases": 38,
+    "metrics": {
+      "exit_code": 0,
+      "execution_time_s": 0.2391246819997832,
+      "tests": [
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0000",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00021876700020584394
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0001",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00020665300007749465
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0002",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00019682399988596444
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0003",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00032206900004894123
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0004",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00023469799998565577
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0005",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00022713299995302805
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0006",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00024349500017706305
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0007",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00022874599972055876
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0008",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002261309996356431
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0009",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002011619999393588
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0010",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00019912900006602285
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0011",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002887929999815242
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0012",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00020281600018279278
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0013",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002597469997454027
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0014",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.000207445000341977
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0015",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002785729998322495
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0016",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00023011900020719622
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0017",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00023867600020821556
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0018",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002283859998897242
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0019",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00020576099996105768
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0020",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00020807600003536209
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0021",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00021027999991929391
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0022",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00019822700005533989
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0023",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00023500799989051302
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0024",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00023113099996407982
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0025",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00020135199974902207
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0026",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00020267500030968222
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0027",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0001993690002564108
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0028",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002107610002894944
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0029",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00021535999985644594
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0030",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002398479996372771
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0031",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00022964800018598908
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0032",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00023002800026006298
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0033",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00022895599977346137
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0034",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002347879999433644
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0035",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00021163300016269204
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0036",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002127949996975076
+        },
+        {
+          "test": "artifacts/baseline-v2/manual/seed-0/round-0/execution/test_generated.py::test_case_0037",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00020988000005672802
+        }
+      ],
+      "called_functions": [
+        "apply_discount",
+        "calculate_refund",
+        "calculate_shipping",
+        "calculate_subtotal",
+        "calculate_tax",
+        "calculate_total"
+      ],
+      "function_coverage": 100.0,
+      "statement_coverage": 100.0,
+      "branch_coverage": 100.0,
+      "num_statements": 76,
+      "num_branches": 56,
+      "executed_lines": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        57,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "missing_lines": [],
+      "missing_branches": [],
+      "status": "passed"
+    },
+    "generation": {
+      "origin": "assistant_authored_manual_draft",
+      "provenance": {
+        "origin": "assistant_authored_manual_draft",
+        "reviewed_by": null,
+        "review_note": "Draft generated with assistant support; requires independent human review before formal use. Do not describe as independently human-authored.",
+        "design_time_s": null
+      },
+      "generation_time_s": null,
+      "cost_usd": 0
+    },
+    "validation": [
+      {
+        "index": 0,
+        "case": {
+          "function": "calculate_subtotal",
+          "inputs": {
+            "items": []
+          },
+          "expected": {
+            "value": 0
+          },
+          "objective": "Empty basket"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 1,
+        "case": {
+          "function": "calculate_subtotal",
+          "inputs": {
+            "items": [
+              {
+                "price": 12000,
+                "quantity": 2
+              },
+              {
+                "price": 5000,
+                "quantity": 1
+              }
+            ]
+          },
+          "expected": {
+            "value": 29000
+          },
+          "objective": "Accumulate multiple products"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 2,
+        "case": {
+          "function": "calculate_subtotal",
+          "inputs": {
+            "items": [
+              {
+                "price": 0,
+                "quantity": 100
+              }
+            ]
+          },
+          "expected": {
+            "value": 0
+          },
+          "objective": "Zero price and upper quantity boundary"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 3,
+        "case": {
+          "function": "calculate_subtotal",
+          "inputs": {
+            "items": [
+              {
+                "price": -1,
+                "quantity": 1
+              }
+            ]
+          },
+          "expected": {
+            "exception": "ValueError"
+          },
+          "objective": "Negative price"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 4,
+        "case": {
+          "function": "calculate_subtotal",
+          "inputs": {
+            "items": [
+              {
+                "price": 1,
+                "quantity": 0
+              }
+            ]
+          },
+          "expected": {
+            "exception": "ValueError"
+          },
+          "objective": "Quantity below minimum"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 5,
+        "case": {
+          "function": "calculate_subtotal",
+          "inputs": {
+            "items": [
+              {
+                "price": 1,
+                "quantity": 101
+              }
+            ]
+          },
+          "expected": {
+            "exception": "ValueError"
+          },
+          "objective": "Quantity above maximum"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 6,
+        "case": {
+          "function": "apply_discount",
+          "inputs": {
+            "subtotal": -1,
+            "coupon": "NONE",
+            "customer_tier": "regular"
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 7,
+        "case": {
+          "function": "apply_discount",
+          "inputs": {
+            "subtotal": 100,
+            "coupon": "NONE",
+            "customer_tier": "INVALID"
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 8,
+        "case": {
+          "function": "apply_discount",
+          "inputs": {
+            "subtotal": 100,
+            "coupon": "INVALID",
+            "customer_tier": "regular"
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 9,
+        "case": {
+          "function": "apply_discount",
+          "inputs": {
+            "subtotal": 0,
+            "coupon": "NONE",
+            "customer_tier": "regular"
+          },
+          "expected": {
+            "value": 0
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 10,
+        "case": {
+          "function": "apply_discount",
+          "inputs": {
+            "subtotal": 199999,
+            "coupon": "SAVE10",
+            "customer_tier": "regular"
+          },
+          "expected": {
+            "value": 199999
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 11,
+        "case": {
+          "function": "apply_discount",
+          "inputs": {
+            "subtotal": 200000,
+            "coupon": "SAVE10",
+            "customer_tier": "regular"
+          },
+          "expected": {
+            "value": 180000
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 12,
+        "case": {
+          "function": "apply_discount",
+          "inputs": {
+            "subtotal": 2000000,
+            "coupon": "SAVE10",
+            "customer_tier": "gold"
+          },
+          "expected": {
+            "value": 1805000
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 13,
+        "case": {
+          "function": "apply_discount",
+          "inputs": {
+            "subtotal": 499999,
+            "coupon": "FLAT50",
+            "customer_tier": "regular"
+          },
+          "expected": {
+            "value": 499999
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 14,
+        "case": {
+          "function": "apply_discount",
+          "inputs": {
+            "subtotal": 500000,
+            "coupon": "FLAT50",
+            "customer_tier": "silver"
+          },
+          "expected": {
+            "value": 436500
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 15,
+        "case": {
+          "function": "calculate_shipping",
+          "inputs": {
+            "subtotal": -1,
+            "region": "local",
+            "weight": 1
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 16,
+        "case": {
+          "function": "calculate_shipping",
+          "inputs": {
+            "subtotal": 0,
+            "region": "INVALID",
+            "weight": 1
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 17,
+        "case": {
+          "function": "calculate_shipping",
+          "inputs": {
+            "subtotal": 500000,
+            "region": "local",
+            "weight": 0
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 18,
+        "case": {
+          "function": "calculate_shipping",
+          "inputs": {
+            "subtotal": 500000,
+            "region": "local",
+            "weight": 31
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 19,
+        "case": {
+          "function": "calculate_shipping",
+          "inputs": {
+            "subtotal": 500000,
+            "region": "local",
+            "weight": 3
+          },
+          "expected": {
+            "value": 0
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 20,
+        "case": {
+          "function": "calculate_shipping",
+          "inputs": {
+            "subtotal": 499999,
+            "region": "local",
+            "weight": 1
+          },
+          "expected": {
+            "value": 20000
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 21,
+        "case": {
+          "function": "calculate_shipping",
+          "inputs": {
+            "subtotal": 500000,
+            "region": "remote",
+            "weight": 3
+          },
+          "expected": {
+            "value": 45000
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 22,
+        "case": {
+          "function": "calculate_shipping",
+          "inputs": {
+            "subtotal": 0,
+            "region": "remote",
+            "weight": 30
+          },
+          "expected": {
+            "value": 180000
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 23,
+        "case": {
+          "function": "calculate_tax",
+          "inputs": {
+            "amount": -1,
+            "category": "standard"
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 24,
+        "case": {
+          "function": "calculate_tax",
+          "inputs": {
+            "amount": 0,
+            "category": "INVALID"
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 25,
+        "case": {
+          "function": "calculate_tax",
+          "inputs": {
+            "amount": 101,
+            "category": "standard"
+          },
+          "expected": {
+            "value": 10
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 26,
+        "case": {
+          "function": "calculate_tax",
+          "inputs": {
+            "amount": 19,
+            "category": "reduced"
+          },
+          "expected": {
+            "value": 0
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 27,
+        "case": {
+          "function": "calculate_tax",
+          "inputs": {
+            "amount": 1000,
+            "category": "exempt"
+          },
+          "expected": {
+            "value": 0
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 28,
+        "case": {
+          "function": "calculate_total",
+          "inputs": {
+            "order": {
+              "items": [],
+              "coupon": "NONE",
+              "customer_tier": "regular",
+              "region": "local",
+              "weight": 1,
+              "category": "standard"
+            }
+          },
+          "expected": {
+            "value": 0
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 29,
+        "case": {
+          "function": "calculate_total",
+          "inputs": {
+            "order": {
+              "items": [
+                {
+                  "price": 250000,
+                  "quantity": 2
+                }
+              ],
+              "coupon": "FLAT50",
+              "customer_tier": "silver",
+              "region": "local",
+              "weight": 3,
+              "category": "standard"
+            }
+          },
+          "expected": {
+            "value": 505150
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 30,
+        "case": {
+          "function": "calculate_total",
+          "inputs": {
+            "order": {
+              "items": [],
+              "coupon": "NONE",
+              "customer_tier": "regular",
+              "region": "INVALID",
+              "weight": 1,
+              "category": "standard"
+            }
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 31,
+        "case": {
+          "function": "calculate_refund",
+          "inputs": {
+            "paid_amount": -1,
+            "returned_amount": 0,
+            "days_since_delivery": 0,
+            "damaged": false
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 32,
+        "case": {
+          "function": "calculate_refund",
+          "inputs": {
+            "paid_amount": 1000,
+            "returned_amount": -1,
+            "days_since_delivery": 0,
+            "damaged": false
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 33,
+        "case": {
+          "function": "calculate_refund",
+          "inputs": {
+            "paid_amount": 1000,
+            "returned_amount": 1001,
+            "days_since_delivery": 0,
+            "damaged": false
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 34,
+        "case": {
+          "function": "calculate_refund",
+          "inputs": {
+            "paid_amount": 1000,
+            "returned_amount": 999,
+            "days_since_delivery": -1,
+            "damaged": false
+          },
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 35,
+        "case": {
+          "function": "calculate_refund",
+          "inputs": {
+            "paid_amount": 1000,
+            "returned_amount": 999,
+            "days_since_delivery": 30,
+            "damaged": false
+          },
+          "expected": {
+            "value": 900
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 36,
+        "case": {
+          "function": "calculate_refund",
+          "inputs": {
+            "paid_amount": 1000,
+            "returned_amount": 999,
+            "days_since_delivery": 30,
+            "damaged": true
+          },
+          "expected": {
+            "value": 999
+          }
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 37,
+        "case": {
+          "function": "calculate_refund",
+          "inputs": {
+            "paid_amount": 1000,
+            "returned_amount": 999,
+            "days_since_delivery": 31,
+            "damaged": true
+          },
+          "expected": {
+            "value": 0
+          }
+        },
+        "status": "accepted"
+      }
+    ]
+  }
+]

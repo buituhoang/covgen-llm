@@ -1,0 +1,150 @@
+{
+  "phase": "pilot",
+  "comparisons": {
+    "guided_minus_direct": {
+      "statement_coverage": {
+        "n": 2,
+        "mean_delta": 22.3684210526315,
+        "median_delta": 22.3684210526315,
+        "bootstrap_mean_ci95": [
+          21.052631578947,
+          23.684210526316
+        ],
+        "wilcoxon": {
+          "statistic": 0.0,
+          "p_value": 0.5,
+          "nonzero_n": 2,
+          "zero_method": "wilcox",
+          "method": "exact sign permutations with average ranks for ties",
+          "alternative": "two-sided",
+          "p_value_holm": 1
+        },
+        "resamples": 10000,
+        "seed": 2026,
+        "status": "small_sample"
+      },
+      "branch_coverage": {
+        "n": 2,
+        "mean_delta": 33.9285714285715,
+        "median_delta": 33.9285714285715,
+        "bootstrap_mean_ci95": [
+          32.142857142857,
+          35.714285714286
+        ],
+        "wilcoxon": {
+          "statistic": 0.0,
+          "p_value": 0.5,
+          "nonzero_n": 2,
+          "zero_method": "wilcox",
+          "method": "exact sign permutations with average ranks for ties",
+          "alternative": "two-sided",
+          "p_value_holm": 1
+        },
+        "resamples": 10000,
+        "seed": 2026,
+        "status": "small_sample"
+      },
+      "mutation_score_conservative": {
+        "n": 0,
+        "mean_delta": null,
+        "median_delta": null,
+        "bootstrap_mean_ci95": null,
+        "wilcoxon": null,
+        "resamples": 10000,
+        "seed": 2026,
+        "status": "insufficient_samples"
+      }
+    },
+    "guided_minus_unguided": {
+      "statement_coverage": {
+        "n": 2,
+        "mean_delta": 5.921052631579,
+        "median_delta": 5.921052631579,
+        "bootstrap_mean_ci95": [
+          5.263157894737,
+          6.578947368421
+        ],
+        "wilcoxon": {
+          "statistic": 0.0,
+          "p_value": 0.5,
+          "nonzero_n": 2,
+          "zero_method": "wilcox",
+          "method": "exact sign permutations with average ranks for ties",
+          "alternative": "two-sided",
+          "p_value_holm": 1
+        },
+        "resamples": 10000,
+        "seed": 2026,
+        "status": "small_sample"
+      },
+      "branch_coverage": {
+        "n": 2,
+        "mean_delta": 8.035714285714,
+        "median_delta": 8.035714285714,
+        "bootstrap_mean_ci95": [
+          7.142857142857,
+          8.928571428571
+        ],
+        "wilcoxon": {
+          "statistic": 0.0,
+          "p_value": 0.5,
+          "nonzero_n": 2,
+          "zero_method": "wilcox",
+          "method": "exact sign permutations with average ranks for ties",
+          "alternative": "two-sided",
+          "p_value_holm": 1
+        },
+        "resamples": 10000,
+        "seed": 2026,
+        "status": "small_sample"
+      },
+      "mutation_score_conservative": {
+        "n": 0,
+        "mean_delta": null,
+        "median_delta": null,
+        "bootstrap_mean_ci95": null,
+        "wilcoxon": null,
+        "resamples": 10000,
+        "seed": 2026,
+        "status": "insufficient_samples"
+      }
+    },
+    "direct_minus_random": {
+      "statement_coverage": {
+        "n_left": 2,
+        "n_right": 0,
+        "mean_delta": null,
+        "bootstrap_mean_ci95": null,
+        "p_value": null,
+        "method": "independent percentile bootstrap; Monte Carlo label permutation",
+        "resamples": 10000,
+        "seed": 2026,
+        "status": "insufficient_samples"
+      },
+      "branch_coverage": {
+        "n_left": 2,
+        "n_right": 0,
+        "mean_delta": null,
+        "bootstrap_mean_ci95": null,
+        "p_value": null,
+        "method": "independent percentile bootstrap; Monte Carlo label permutation",
+        "resamples": 10000,
+        "seed": 2026,
+        "status": "insufficient_samples"
+      },
+      "mutation_score_conservative": {
+        "n_left": 0,
+        "n_right": 0,
+        "mean_delta": null,
+        "bootstrap_mean_ci95": null,
+        "p_value": null,
+        "method": "independent percentile bootstrap; Monte Carlo label permutation",
+        "resamples": 10000,
+        "seed": 2026,
+        "status": "insufficient_samples"
+      }
+    }
+  },
+  "confidence_level": 0.95,
+  "warning": "Exploratory for pilot; small or degenerate samples do not establish general efficacy. Paired bootstrap resamples seed blocks; independent samples resample each method. Percentile intervals are not adjusted for multiple comparisons. Signed-rank inference assumes symmetric independent paired differences."
+}

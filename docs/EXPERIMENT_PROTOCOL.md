@@ -15,6 +15,8 @@ P2 chọn đều một trong sáu hàm mỗi ứng viên. Items có 0–4 phần
 
 P3 sinh tối đa 30 case từ source/spec bằng một lượt LLM. P4 dùng cùng phản hồi ban đầu P3 theo seed, sau đó tối đa 5 lượt bổ sung, mỗi lượt tối đa 30 case. Dừng ở 95% BC, hết lượt hoặc 2 lượt liên tiếp không cải thiện BC. Các con số này là cấu hình pilot mặc định; thay đổi phải dùng thư mục kết quả mới và khóa trước chính thức.
 
+Sau pilot đầu chạm trần, [pilot v2](STUDY_V2.md) khai báo trước 6 case/lượt, hợp đồng không kèm worked examples, hai vòng bổ sung cố định. Đây là cấu hình mới ở thư mục riêng. `unguided` là đối chứng lặp không feedback: cùng bộ đầu, số lượt và giới hạn case với Guided `--fixed-rounds`; số token thực tế vẫn có thể khác. Formal v2 mới là bản nháp; người dùng đã xác nhận chưa review độc lập nên chỉ chạy pilot.
+
 Giữ cùng model, phiên bản quan sát được và config giữa các vòng/lần chạy. Replication seed trong prompt chỉ là định danh; nó không đảm bảo kiểm soát ngẫu nhiên phía nhà cung cấp. API/web settings, temperature, token cap nếu không quan sát được phải ghi rõ không biết.
 
 ## Chất lượng đầu ra
@@ -51,3 +53,7 @@ Lưu toàn bộ thư mục artifact, phản hồi nguyên bản từ model, nh�
 API mode có raw response, request payload không chứa khóa và ledger các attempt. Cap số lượt dùng chung giữa P3/P4/seed; tính cả thất bại và không retry tự động. Estimated cost tách riêng cost_usd thực tế; không cộng các hàng phương pháp để tính hóa đơn vì P3/P4 chia sẻ lượt đầu. Xem `API_GUIDE.md` để cấu hình ngân sách và cache đúng.
 
 Đối chứng chính P4–P3 có chênh lệch số lượt gọi. Nếu chưa làm đối chứng không-feedback cùng ngân sách, kết luận là lợi ích của quy trình lặp, chưa quy nguyên nhân riêng cho phản hồi nhánh.
+
+## Phân tích thống kê
+
+Paired LLM comparisons dùng bootstrap theo seed block và Wilcoxon hai phía theo sign permutations chính xác với average ties, bỏ zero (Wilcox). Direct–Random không ghép cặp theo số seed; dùng bootstrap độc lập và permutation nhãn. 10000 resample, RNG 2026, CI percentile 95%; p-value thô và Holm được lưu riêng trong `statistics.json`. Dưới hai mẫu/cặp không ước lượng CI/p-value. Pilot, mẫu nhỏ hoặc CI suy biến phải được diễn giải thận trọng. Chi tiết giả định tại [STUDY_V2.md](STUDY_V2.md).

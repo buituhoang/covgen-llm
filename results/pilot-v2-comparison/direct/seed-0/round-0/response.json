@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "origin": "llm",
+    "model": "gpt-6.1-sol",
+    "resolved_model": "gpt-6.1-sol",
+    "provider_response_id": "resp_0bd35fcbd293b874016b273fc2163487d0adef2ac95d474847",
+    "prompt_sha256": "e8e8cd8ccc20fd6c61230913e3ba140c1ac284caeafb5b823ecd96e4be1c0d81",
+    "api_generation_sha256": "55bd62eb5d93109e73f285087151141b78b9ebbee888092345e37fc071fed67f",
+    "model_config": {
+      "provider": "openai",
+      "protocol": "responses",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-6.1-sol",
+      "max_output_tokens": 8192,
+      "json_mode": true,
+      "request_options": {
+        "reasoning": {
+          "effort": "medium"
+        }
+      }
+    },
+    "generation_time_s": 11.692189797000083,
+    "input_tokens": 1827,
+    "output_tokens": 565,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 1824,
+    "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 1824
+    },
+    "cost_usd": null,
+    "estimated_cost_usd": 0.010216,
+    "pricing": {
+      "input_per_million_usd": 2,
+      "output_per_million_usd": 10,
+      "cached_input_per_million_usd": 0.1,
+      "cache_write_30m_per_million_usd": 2.5,
+      "cache_write_12h_per_million_usd": 5
+    },
+    "raw_response_path": "/home/hoangbui/Odoo/covgen-llm/responses/pilot-v2/seed-0/round-0.api-raw.json"
+  },
+  "cases": [
+    {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 0,
+            "quantity": 1
+          },
+          {
+            "price": 123,
+            "quantity": 100
+          }
+        ]
+      },
+      "expected": {
+        "value": 12300
+      },
+      "objective": "Verify accumulation with zero price and quantity boundaries.",
+      "branch": "Valid quantities at 1 and 100."
+    },
+    {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 1100011,
+        "coupon": "SAVE10",
+        "customer_tier": "silver"
+      },
+      "expected": {
+        "value": 970011
+      },
+      "objective": "Verify coupon cap followed by rounded tier discount.",
+      "branch": "SAVE10 exceeds cap; silver discount applies afterward."
+    },
+    {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 500000,
+        "region": "local",
+        "weight": 31
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Ensure invalid weight is rejected despite free-shipping eligibility.",
+      "branch": "Weight exceeds 30 at local free-shipping threshold."
+    },
+    {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 199,
+        "category": "reduced"
+      },
+      "expected": {
+        "value": 9
+      },
+      "objective": "Verify reduced tax rounds down.",
+      "branch": "Reduced category with fractional tax."
+    },
+    {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 550000,
+              "quantity": 1
+            }
+          ],
+          "coupon": "FLAT50",
+          "customer_tier": "gold",
+          "region": "local",
+          "weight": 3,
+          "category": "standard"
+        }
+      },
+      "expected": {
+        "value": 547500
+      },
+      "objective": "Verify sequential discounts and tax and shipping on discounted subtotal.",
+      "branch": "Discounts cross below free-shipping threshold; weight surcharge applies."
+    },
+    {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 109,
+        "returned_amount": 109,
+        "days_since_delivery": 30,
+        "damaged": false
+      },
+      "expected": {
+        "value": 99
+      },
+      "objective": "Verify day-30 eligibility and rounded restocking deduction.",
+      "branch": "Undamaged return at inclusive deadline."
+    }
+  ]
+}

@@ -1,0 +1,1906 @@
+[
+  {
+    "index": 0,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 91809,
+        "coupon": "NONE",
+        "customer_tier": "silver"
+      },
+      "expected": {
+        "value": 89055
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 1,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 491116,
+        "category": "INVALID"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 2,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 491612,
+        "returned_amount": 362439,
+        "days_since_delivery": 4,
+        "damaged": false
+      },
+      "expected": {
+        "value": 326196
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 3,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 599058,
+        "returned_amount": 584391,
+        "days_since_delivery": 21,
+        "damaged": false
+      },
+      "expected": {
+        "value": 525952
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 4,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 1447414,
+        "coupon": "FLAT50",
+        "customer_tier": "gold"
+      },
+      "expected": {
+        "value": 1327544
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 5,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [],
+          "coupon": "SAVE10",
+          "customer_tier": "gold",
+          "region": "local",
+          "weight": 0,
+          "category": "exempt"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 6,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 1378752,
+        "category": "reduced"
+      },
+      "expected": {
+        "value": 68937
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 7,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 358418,
+            "quantity": 21
+          },
+          {
+            "price": 596770,
+            "quantity": 55
+          },
+          {
+            "price": 242974,
+            "quantity": 17
+          }
+        ]
+      },
+      "expected": {
+        "value": 44479686
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 8,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1267609,
+        "returned_amount": 132064,
+        "days_since_delivery": 11,
+        "damaged": true
+      },
+      "expected": {
+        "value": 132064
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 9,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 627909,
+        "coupon": "FLAT50",
+        "customer_tier": "gold"
+      },
+      "expected": {
+        "value": 549014
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 10,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 186433,
+              "quantity": 43
+            }
+          ],
+          "coupon": "INVALID",
+          "customer_tier": "regular",
+          "region": "local",
+          "weight": 12,
+          "category": "reduced"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 11,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 227455,
+        "category": "standard"
+      },
+      "expected": {
+        "value": 22745
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 12,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 226875,
+        "region": "INVALID",
+        "weight": 1
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 13,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1558792,
+        "returned_amount": 673247,
+        "days_since_delivery": 24,
+        "damaged": true
+      },
+      "expected": {
+        "value": 673247
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 14,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1366049,
+        "returned_amount": 229214,
+        "days_since_delivery": 11,
+        "damaged": false
+      },
+      "expected": {
+        "value": 206293
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 15,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 1098187,
+        "region": "INVALID",
+        "weight": 27
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 16,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 1537481,
+        "region": "local",
+        "weight": 17
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 17,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1041547,
+        "returned_amount": 818691,
+        "days_since_delivery": 5,
+        "damaged": true
+      },
+      "expected": {
+        "value": 818691
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 18,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 1372986,
+        "category": "standard"
+      },
+      "expected": {
+        "value": 137298
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 19,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": []
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 20,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 1752387,
+        "region": "INVALID",
+        "weight": 23
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 21,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 233128,
+              "quantity": 37
+            },
+            {
+              "price": 374855,
+              "quantity": 41
+            }
+          ],
+          "coupon": "NONE",
+          "customer_tier": "gold",
+          "region": "remote",
+          "weight": 10,
+          "category": "reduced"
+        }
+      },
+      "expected": {
+        "value": 24014804
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 22,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1571617,
+        "returned_amount": 417180,
+        "days_since_delivery": 5,
+        "damaged": true
+      },
+      "expected": {
+        "value": 417180
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 23,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 186314,
+            "quantity": 21
+          },
+          {
+            "price": 586654,
+            "quantity": 81
+          },
+          {
+            "price": 342633,
+            "quantity": 37
+          },
+          {
+            "price": 254018,
+            "quantity": 94
+          }
+        ]
+      },
+      "expected": {
+        "value": 87986681
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 24,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 354336,
+        "region": "local",
+        "weight": 28
+      },
+      "expected": {
+        "value": 150000
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 25,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1192271,
+        "returned_amount": 1104162,
+        "days_since_delivery": 24,
+        "damaged": true
+      },
+      "expected": {
+        "value": 1104162
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 26,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 1062425,
+        "category": "reduced"
+      },
+      "expected": {
+        "value": 53121
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 27,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 1053541,
+        "coupon": "NONE",
+        "customer_tier": "gold"
+      },
+      "expected": {
+        "value": 1000864
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 28,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1540369,
+        "returned_amount": 295061,
+        "days_since_delivery": 44,
+        "damaged": false
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 29,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": []
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "duplicate"
+  },
+  {
+    "index": 30,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 301794,
+            "quantity": 74
+          },
+          {
+            "price": 273466,
+            "quantity": 58
+          },
+          {
+            "price": 310858,
+            "quantity": 37
+          }
+        ]
+      },
+      "expected": {
+        "value": 49695530
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 31,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 1146362,
+        "coupon": "SAVE10",
+        "customer_tier": "silver"
+      },
+      "expected": {
+        "value": 1014972
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 32,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1543668,
+        "returned_amount": 34843,
+        "days_since_delivery": 7,
+        "damaged": false
+      },
+      "expected": {
+        "value": 31359
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 33,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1082709,
+        "returned_amount": 1071596,
+        "days_since_delivery": 11,
+        "damaged": false
+      },
+      "expected": {
+        "value": 964437
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 34,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 859420,
+        "returned_amount": 727701,
+        "days_since_delivery": 41,
+        "damaged": true
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 35,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 67378,
+            "quantity": 98
+          },
+          {
+            "price": 511971,
+            "quantity": 40
+          }
+        ]
+      },
+      "expected": {
+        "value": 27081884
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 36,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [],
+          "coupon": "SAVE10",
+          "customer_tier": "silver",
+          "region": "local",
+          "weight": 7,
+          "category": "INVALID"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 37,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 1823030,
+        "category": "INVALID"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 38,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 582239,
+              "quantity": 30
+            }
+          ],
+          "coupon": "SAVE10",
+          "customer_tier": "INVALID",
+          "region": "INVALID",
+          "weight": 12,
+          "category": "exempt"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 39,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 339006,
+            "quantity": 73
+          },
+          {
+            "price": 147833,
+            "quantity": 84
+          },
+          {
+            "price": 248118,
+            "quantity": 92
+          }
+        ]
+      },
+      "expected": {
+        "value": 59992266
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 40,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 1501982,
+        "category": "exempt"
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 41,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 119529,
+              "quantity": 6
+            }
+          ],
+          "coupon": "FLAT50",
+          "customer_tier": "regular",
+          "region": "INVALID",
+          "weight": 1,
+          "category": "reduced"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 42,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 1269379,
+        "region": "INVALID",
+        "weight": 17
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 43,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [],
+          "coupon": "INVALID",
+          "customer_tier": "INVALID",
+          "region": "INVALID",
+          "weight": 30,
+          "category": "reduced"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 44,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 242307,
+        "region": "remote",
+        "weight": 10
+      },
+      "expected": {
+        "value": 80000
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 45,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 73988,
+              "quantity": 31
+            },
+            {
+              "price": 578726,
+              "quantity": 91
+            }
+          ],
+          "coupon": "INVALID",
+          "customer_tier": "INVALID",
+          "region": "remote",
+          "weight": 12,
+          "category": "INVALID"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 46,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1192273,
+        "returned_amount": 498201,
+        "days_since_delivery": 44,
+        "damaged": true
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 47,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 1090286,
+        "category": "standard"
+      },
+      "expected": {
+        "value": 109028
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 48,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 890090,
+        "region": "INVALID",
+        "weight": 8
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 49,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 1629976,
+        "region": "local",
+        "weight": 28
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 50,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 1178635,
+        "region": "local",
+        "weight": 14
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 51,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 334442,
+        "coupon": "SAVE10",
+        "customer_tier": "INVALID"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 52,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 1892044,
+        "category": "INVALID"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 53,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 68161,
+            "quantity": 69
+          }
+        ]
+      },
+      "expected": {
+        "value": 4703109
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 54,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 376278,
+              "quantity": 10
+            },
+            {
+              "price": 252936,
+              "quantity": 82
+            },
+            {
+              "price": 198072,
+              "quantity": 65
+            },
+            {
+              "price": 250473,
+              "quantity": 35
+            }
+          ],
+          "coupon": "INVALID",
+          "customer_tier": "regular",
+          "region": "local",
+          "weight": 1,
+          "category": "standard"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 55,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 237228,
+              "quantity": 7
+            },
+            {
+              "price": 343704,
+              "quantity": 45
+            }
+          ],
+          "coupon": "INVALID",
+          "customer_tier": "silver",
+          "region": "INVALID",
+          "weight": 20,
+          "category": "exempt"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 56,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1860652,
+        "returned_amount": 1139108,
+        "days_since_delivery": 37,
+        "damaged": true
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 57,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 44711,
+            "quantity": 92
+          }
+        ]
+      },
+      "expected": {
+        "value": 4113412
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 58,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 1315393,
+        "region": "INVALID",
+        "weight": 16
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 59,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 510,
+        "region": "INVALID",
+        "weight": 12
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 60,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 789210,
+        "region": "remote",
+        "weight": 18
+      },
+      "expected": {
+        "value": 120000
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 61,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 1763682,
+        "category": "INVALID"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 62,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 1679068,
+        "coupon": "NONE",
+        "customer_tier": "gold"
+      },
+      "expected": {
+        "value": 1595115
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 63,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 240299,
+            "quantity": 73
+          },
+          {
+            "price": 181577,
+            "quantity": 45
+          },
+          {
+            "price": 177161,
+            "quantity": 93
+          }
+        ]
+      },
+      "expected": {
+        "value": 42188765
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 64,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 317212,
+        "region": "remote",
+        "weight": 6
+      },
+      "expected": {
+        "value": 60000
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 65,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 287335,
+        "returned_amount": 31796,
+        "days_since_delivery": 40,
+        "damaged": true
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 66,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 50445,
+        "category": "reduced"
+      },
+      "expected": {
+        "value": 2522
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 67,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 900703,
+        "region": "local",
+        "weight": 21
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 68,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 857634,
+        "category": "standard"
+      },
+      "expected": {
+        "value": 85763
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 69,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 140599,
+            "quantity": 23
+          },
+          {
+            "price": 463103,
+            "quantity": 63
+          },
+          {
+            "price": 78477,
+            "quantity": 3
+          }
+        ]
+      },
+      "expected": {
+        "value": 32644697
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 70,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 1776711,
+        "category": "INVALID"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 71,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1739750,
+        "returned_amount": 823230,
+        "days_since_delivery": 20,
+        "damaged": false
+      },
+      "expected": {
+        "value": 740907
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 72,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 518750,
+        "region": "local",
+        "weight": 3
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 73,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 468509,
+              "quantity": 37
+            },
+            {
+              "price": 215522,
+              "quantity": 11
+            },
+            {
+              "price": 302732,
+              "quantity": 71
+            }
+          ],
+          "coupon": "FLAT50",
+          "customer_tier": "gold",
+          "region": "remote",
+          "weight": 9,
+          "category": "INVALID"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 74,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 1516971,
+        "category": "reduced"
+      },
+      "expected": {
+        "value": 75848
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 75,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 518969,
+        "coupon": "INVALID",
+        "customer_tier": "gold"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 76,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 372646,
+            "quantity": 95
+          }
+        ]
+      },
+      "expected": {
+        "value": 35401370
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 77,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 1049026,
+        "category": "INVALID"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 78,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 32945,
+        "region": "remote",
+        "weight": 19
+      },
+      "expected": {
+        "value": 125000
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 79,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 315270,
+        "coupon": "SAVE10",
+        "customer_tier": "INVALID"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 80,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 536799,
+              "quantity": 97
+            },
+            {
+              "price": 169618,
+              "quantity": 100
+            },
+            {
+              "price": 487593,
+              "quantity": 10
+            }
+          ],
+          "coupon": "SAVE10",
+          "customer_tier": "regular",
+          "region": "local",
+          "weight": 7,
+          "category": "reduced"
+        }
+      },
+      "expected": {
+        "value": 77497594
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 81,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 1603685,
+        "category": "standard"
+      },
+      "expected": {
+        "value": 160368
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 82,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 240799,
+            "quantity": 47
+          },
+          {
+            "price": 480377,
+            "quantity": 33
+          },
+          {
+            "price": 82652,
+            "quantity": 56
+          }
+        ]
+      },
+      "expected": {
+        "value": 31798506
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 83,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 37127,
+        "coupon": "FLAT50",
+        "customer_tier": "INVALID"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 84,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 337620,
+        "coupon": "FLAT50",
+        "customer_tier": "silver"
+      },
+      "expected": {
+        "value": 327492
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 85,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 1464170,
+        "coupon": "INVALID",
+        "customer_tier": "INVALID"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 86,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 588492,
+            "quantity": 15
+          },
+          {
+            "price": 449758,
+            "quantity": 90
+          },
+          {
+            "price": 108832,
+            "quantity": 27
+          },
+          {
+            "price": 41441,
+            "quantity": 87
+          }
+        ]
+      },
+      "expected": {
+        "value": 55849431
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 87,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 1662601,
+        "category": "INVALID"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 88,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 360804,
+              "quantity": 8
+            },
+            {
+              "price": 579550,
+              "quantity": 60
+            }
+          ],
+          "coupon": "FLAT50",
+          "customer_tier": "INVALID",
+          "region": "remote",
+          "weight": 8,
+          "category": "standard"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 89,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 606901,
+        "returned_amount": 34673,
+        "days_since_delivery": 37,
+        "damaged": false
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 90,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 183474,
+            "quantity": 68
+          },
+          {
+            "price": 485190,
+            "quantity": 25
+          },
+          {
+            "price": 384028,
+            "quantity": 6
+          },
+          {
+            "price": 559067,
+            "quantity": 99
+          }
+        ]
+      },
+      "expected": {
+        "value": 82257783
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 91,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 183642,
+            "quantity": 67
+          },
+          {
+            "price": 366743,
+            "quantity": 12
+          }
+        ]
+      },
+      "expected": {
+        "value": 16704930
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 92,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1333601,
+        "returned_amount": 533656,
+        "days_since_delivery": 33,
+        "damaged": false
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 93,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 560598,
+        "category": "standard"
+      },
+      "expected": {
+        "value": 56059
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 94,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 316261,
+        "coupon": "FLAT50",
+        "customer_tier": "regular"
+      },
+      "expected": {
+        "value": 316261
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 95,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 765549,
+        "coupon": "INVALID",
+        "customer_tier": "regular"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 96,
+    "case": {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [
+            {
+              "price": 306416,
+              "quantity": 37
+            }
+          ],
+          "coupon": "NONE",
+          "customer_tier": "silver",
+          "region": "INVALID",
+          "weight": 12,
+          "category": "reduced"
+        }
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 97,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 822299,
+        "returned_amount": 103978,
+        "days_since_delivery": 36,
+        "damaged": true
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 98,
+    "case": {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": 554743,
+            "quantity": 53
+          }
+        ]
+      },
+      "expected": {
+        "value": 29401379
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 99,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 1834945,
+        "returned_amount": 678390,
+        "days_since_delivery": 43,
+        "damaged": true
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Seeded uniform random input; independent oracle assertion"
+    },
+    "status": "accepted"
+  }
+]

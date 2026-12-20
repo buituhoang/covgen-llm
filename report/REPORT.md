@@ -1,6 +1,6 @@
 # Sinh kiểm thử đơn vị bằng LLM có phản hồi nhánh chưa bao phủ
 
-**Bản thảo đang thực hiện. Có một pilot LLM thật, chưa đủ thực nghiệm chính thức để kết luận RQ1–RQ6.** Các chỗ chưa có dữ liệu được ghi rõ, không dùng số liệu giả định thay thế thực nghiệm.
+**Bản thảo đang thực hiện. Có pilot LLM thật ban đầu và pilot v2 hai seed kèm đối chứng không feedback; chưa có thực nghiệm chính thức hoặc review độc lập.** Các chỗ chưa có dữ liệu được ghi rõ, không dùng số liệu giả định thay thế thực nghiệm.
 
 ## Chapter 1. Introduction
 
@@ -51,7 +51,7 @@ Mỗi mutant chứa một thay đổi nhỏ. Bộ test kill mutant khi có test 
 
 ### 2.6. Related Work
 
-Xem [phân tích năm công trình và cơ sở nền tảng](../docs/RELATED_WORK.md): TestPilot, CodaMOSA, CoverUp, TestGen-LLM, ChatTESTER. Danh mục ban đầu ở [references.bib](references.bib); nhóm cần đối chiếu và bổ sung tài liệu chuyên sâu về mutation/oracle trước khi nộp.
+Xem [phân tích năm công trình và cơ sở nền tảng](../docs/RELATED_WORK.md): TestPilot, CodaMOSA, CoverUp, TestGen-LLM, ChatTESTER. Danh mục ở [references.bib](references.bib) có thêm Jia–Harman 2011 về mutation, Barr và cộng sự 2015 về oracle, Kushigian và cộng sự 2024 về equivalent mutants. Nhóm vẫn cần đọc toàn văn, không dùng survey cũ thay năm công trình LLM gần đây.
 
 ## Chapter 3. Proposed Approach
 
@@ -66,6 +66,8 @@ Mô hình nhận source/spec và sinh case JSON có input, expected, objective, 
 ### 3.3. Coverage-guided Test Generation
 
 Bắt đầu từ đúng phản hồi ban đầu của P3 trong cặp seed. Đo coverage, đưa missing arcs cùng source context vào prompt, xác thực ứng viên và gộp bộ test. Luôn đo lại sau lượt bổ sung cuối. Điều kiện dừng mặc định: 95% BC, 5 lượt bổ sung hoặc 2 lượt không cải thiện; sẽ khóa sau pilot.
+
+Pilot v2 dùng hai lượt bổ sung cố định thay vì dừng sớm; mỗi lượt tối đa 6 case. Đối chứng Unguided cũng chạy hai lượt bổ sung, chỉ nhận source/spec và các case đã được giữ, không nhận coverage/validation feedback. Cùng số lượt/case không đồng nghĩa cùng số token: feedback làm prompt Guided dài hơn. Thiết kế này nhằm đánh giá vai trò feedback, không được trình bày là thuật toán coverage-guided mới.
 
 ### 3.4. Prompt Design
 
@@ -87,11 +89,13 @@ Một chương trình tính giá đơn hàng với sáu hàm, integer money và 
 
 ### 4.2. Experimental Environment
 
-Môi trường lúc triển khai: Python 3.10.12; runtime packages trong `requirements.lock`. Mỗi manifest lưu phiên bản thực tế, platform và mã băm source. Đã chạy một lượt pilot `gpt-6.1-sol` qua OpenAI Responses, reasoning medium, cap output 16384 token. Cấu hình BytePlus dùng `dola-seed-2-1-turbo-260628`, chưa gọi BytePlus. Chi tiết kết quả tại [LLM_PILOT_RESULTS.md](../docs/LLM_PILOT_RESULTS.md).
+Môi trường lúc triển khai: Python 3.10.12; runtime packages trong `requirements.lock`. Mỗi manifest lưu phiên bản thực tế, platform và mã băm source. Pilot đầu dùng `gpt-6.1-sol` qua Responses, reasoning medium, cap 16384 output token. Pilot v2 giữ model/reasoning, cap 8192 output token và 6 case/lượt, prompt chỉ có hợp đồng trước bảng worked examples. Cấu hình BytePlus có sẵn nhưng chưa gọi. Chi tiết tại [pilot đầu](../docs/LLM_PILOT_RESULTS.md) và [pilot v2](../docs/PILOT_V2_RESULTS.md).
 
 ### 4.3. Baseline Methods
 
 P1 hiện là Manual draft do trợ lý hỗ trợ, cần review và mô tả đúng nguồn gốc. P2 uniform Random có reference oracle. P3 Direct, P4 Coverage-guided chia sẻ test khởi đầu. Cần phân tích lợi thế oracle của P2 và lợi thế số lượt gọi của P4.
+
+Pilot v2 thêm Unguided để so với P4 cùng số lượt/candidate cap; bộ đầu dùng chung với P3/P4. Đây là đối chứng ablation bổ sung, không thay P1–P4 bắt buộc. Formal dự kiến 10 seed nhưng chưa chạy; người dùng xác nhận chưa có review độc lập.
 
 ### 4.4. Evaluation Metrics
 
@@ -111,26 +115,36 @@ Một lượt GPT-6.1 Sol sinh 30 ứng viên: 30 được chấp nhận, không
 
 Pilot P3 đạt SC/BC/FC=100%. P4 đạt cùng kết quả và dừng `coverage_target` sau khởi tạo, không có vòng feedback bổ sung. Chênh lệch coverage bằng 0 trong mẫu này; cần xử lý trần coverage ở thiết kế pilot tiếp theo trước khi kết luận RQ2. Chưa đủ nhiều lần chạy để trả lời RQ1/RQ2 tổng quát.
 
+Pilot v2 đã xử lý trần khởi tạo bằng cấu hình khai báo trước khi sinh: hai seed 0/1, Direct BC 57,14%/58,93%; Guided sau hai vòng BC 92,86%/91,07%; Unguided với cùng số lượt/case BC 83,93%/83,93%. FC đều 100%. Các số này đến từ `results/pilot-v2-ablation/analysis/runs.csv`; không phải test bị cắt chọn từ pilot đầu.
+
 ### 5.3. Mutation Testing Results
 
 P3/P4 trong pilot cùng phát hiện 82/93 mutant, score bảo thủ 88,17%; 11 mutant sống, không có invalid/not_covered/timeout/execution_error. Chưa áp dụng loại equivalent bằng file review. Đây là bằng chứng thực tế rằng 100% coverage chưa đồng nghĩa phát hiện mọi mutant.
+
+Pilot v2 được đo lại từ cache trên catalog mới 131 mutant, cùng revision với Manual và 10 Random seed. Số kill D/G/U ở seed 0 là 69/105/105; seed 1 là 69/102/105. Mean mutation tương ứng 52,67%/79,01%/80,15%; Manual draft 118/131=90,08%, Random mean 69,01% (median 68,70%, sample stdev 4,64 điểm phần trăm). Not-covered vẫn ở mẫu số, không loại equivalent dựa trên review assistant. Bảng/dữ liệu cuối: `results/pilot-v2-comparison/analysis/`. Không so score 93 và 131 như cùng một phép đo.
 
 ### 5.4. Comparison with Baseline Methods
 
 Kết quả chính thức chưa có. Bảng pilot cùng revision và dữ liệu dẫn chứng nằm ở [phân tích RQ](../docs/PILOT_RQ_ANALYSIS.md). P1 có 38 test, mutation 87,10%; P2 có trung bình 97,67 test, SC 89,91%, BC 85,71%, mutation 66,67%; P3/P4 mỗi bộ 30 test, SC/BC/FC 100%, mutation 88,17%. P1 và P2 đều đạt FC 100%. P2 có ba seed, các phương pháp còn lại mỗi phương pháp một bộ; P3/P4 chia sẻ đầu ra nên không độc lập. Không gọi bảng ít mẫu này là kết quả chính thức hoặc bằng chứng LLM luôn tốt hơn baseline.
 
+Bảng trên thuộc pilot lịch sử. Ở v2 với 6 case Direct và 18 case Guided/Unguided, Random có 100 ứng viên/seed (97,60 test cuối trung bình), BC trung bình 83,39%; Direct 58,04%, Guided 91,96%, Unguided 83,93%. Direct v2 có mutation thấp hơn trung bình Random 16,34 điểm phần trăm, trái chiều quan sát pilot lịch sử có ngân sách 30 case. Đây là khác cấu hình, không phải lý do chọn bỏ seed hoặc bảng bất lợi. [PILOT_V2_RESULTS.md](../docs/PILOT_V2_RESULTS.md) ghi đủ bảng và giới hạn ngân sách/oracle.
+
 ### 5.5. Discussion of Research Questions
 
-RQ1–RQ6 **chưa được trả lời bằng dữ liệu chính thức**. Các quan sát pilot cho thấy:
+RQ1–RQ6 **chưa được trả lời bằng dữ liệu chính thức**. Phân biệt hai cấu hình pilot:
 
-- RQ1: Direct đạt 100% SC/BC/FC ở một seed, chưa đo được biến thiên giữa các lượt LLM.
-- RQ2: Delta P4–P3 bằng 0; P4 dừng sau khởi tạo vì đã chạm trần coverage.
-- RQ3: Direct có score cao hơn trung bình Random 21,51 điểm phần trăm trong mẫu này; không đủ kết luận tổng quát.
-- RQ4: Không có lượt feedback hay mutant phát hiện thêm; chưa có bằng chứng về tác dụng riêng của feedback.
-- RQ5: Random có nhiều test hơn nhưng score thấp hơn; không suy ra quan hệ nhân quả từ số test.
-- RQ6: Một yêu cầu HTTP mất 47,3617 giây, ước tính 0,034836 USD. P4 dùng chung đầu ra; chi phí hóa đơn chưa biết và timing pilot chưa đủ kiểm soát để so sánh hiệu năng.
+- RQ1: Pilot đầu Direct đạt 100% coverage với 30 case; v2 với 6 case chỉ đạt BC 57,14%/58,93%. Chất lượng phụ thuộc cấu hình/ngân sách, không dùng một mẫu đại diện mọi lượt sinh.
+- RQ2: Pilot đầu delta bằng 0; v2 delta BC Guided–Direct là 35,71/32,14 điểm phần trăm. Kết quả v2 đã có feedback thực thi, nhưng chỉ hai cặp.
+- RQ3: Bảng 93 mutant lịch sử có Direct cao hơn trung bình ba Random 21,51 điểm phần trăm. V2 đã đo cùng 131 mutant, Direct thấp hơn trung bình 10 Random seed 16,34 điểm; Guided cao hơn Random trung bình 10 điểm. Ngân sách input/case khác nhau và LLM chỉ hai seed, không trộn mẫu số hoặc kết luận tổng quát.
+- RQ4: V2 Guided hơn Unguided 8,93/7,14 điểm phần trăm với cùng số lượt/case. Wilcoxon hai phía p=0,5 cho hai cặp BC, chưa có ý nghĩa thống kê. Mean delta 8,04 có CI bootstrap [7,14; 8,93], nhưng với hai cặp CI không đủ bằng chứng chắc chắn về hiệu ứng.
+- RQ5: V2 Guided/Unguided đều 18 test cuối mỗi seed nhưng BC khác nhau; Direct có 6 test. Không suy ra số lượng test đơn thuần quyết định chất lượng.
+- RQ6: Mười request v2 ước tính 0,1494925 USD; health check thêm 0,000072 USD. Chỉ cộng request duy nhất, không cộng các hàng chiến lược vì dùng chung bộ đầu. Guided dùng nhiều input token hơn Unguided; timing CPU pilot chưa kiểm soát để so sánh hiệu năng.
 
 Script tổng hợp xuất `validation.csv`, `rounds.csv`, `mutants.csv` và chênh lệch mutant theo cặp để truy vết các quan sát. Dữ liệu pilot tái phân tích nằm tại `artifacts/api-gpt61-check/analysis-rq/`; phép đo gốc và hash mã tổng hợp được lưu riêng, không thay đổi revision thực nghiệm.
+
+Về mutation của RQ4, Guided bằng Unguided ở seed 0 và thấp hơn ba mutant ở seed 1; mean delta −1,15 điểm phần trăm, CI [−2,29; 0], signed-rank p=1. Coverage tăng không đồng nghĩa mutation tăng. Ví dụ mutant `ae84a2bd75ff` và test phát hiện cụ thể được truy vết trong tài liệu pilot v2; cùng số kill cũng có thể là các tập mutant khác nhau.
+
+Gói bằng chứng `results/pilot-v1/`, `results/pilot-v2-ablation/` và bảng cuối `results/pilot-v2-comparison/` có thể tổng hợp offline từ Git; không gồm raw provider/toàn bộ log mutant. `statistics.json` có bootstrap, signed-rank sign permutations chính xác theo cặp LLM, so sánh độc lập Direct–Random và Holm. Các giả định, ties/zeros và giới hạn CI với mẫu nhỏ nằm trong [STUDY_V2.md](../docs/STUDY_V2.md).
 
 ### 5.6. Threats to Validity
 
@@ -143,11 +157,13 @@ Script tổng hợp xuất `validation.csv`, `rounds.csv`, `mutants.csv` và ch�
 
 ### 6.1. Research Conclusions
 
-Đã có nguyên mẫu và một pilot LLM thật; chưa có đủ thực nghiệm để kết luận LLM hay Coverage-guided tốt hơn các baseline. Một lượt Direct đã chạm trần coverage nên chưa quan sát được lợi ích feedback. API dùng 2323 input, 2903 output token và estimate 0,034836 USD; chi phí thực tế chưa đối chiếu hóa đơn.
+Đã có nguyên mẫu, pilot lịch sử và pilot v2 hai seed kèm đối chứng không feedback. Pilot v2 tránh ceiling khởi tạo và quan sát Guided có BC cao hơn Direct và Unguided, song cỡ mẫu chưa đủ kết luận tổng quát hay ý nghĩa thống kê. Mười request v2 có estimate 0,1494925 USD; chi phí thực tế chưa đối chiếu hóa đơn. Giá trị hiện tại là quy trình có thể audit, dữ liệu vòng feedback thật và đối chứng rõ ngân sách, không phải một thuật toán coverage-guided mới.
+
+Đo mutation trên cùng 131 mutant cho thấy Guided không có score cao hơn Unguided trong hai seed, dù BC cao hơn. Nghiên cứu cần giữ kết quả bất lợi này cùng dữ liệu Random 10 seed, thay vì chỉ báo mức tăng coverage hoặc chọn cấu hình cũ có lợi cho LLM.
 
 ### 6.2. Limitations
 
-Chỉ có một lượt LLM thật, chưa hoàn thành human review/P1 độc lập, chưa khóa formal và chưa hoàn thiện thư mục tài liệu nền tảng. Mutation engine có tập operator giới hạn; cấu hình hiện tại chạm trần coverage, chưa đủ để đánh giá tác dụng feedback. Timing pilot chưa kiểm soát tải hệ thống và không dùng làm kết luận hiệu năng.
+Chưa hoàn thành review độc lập/P1 thiết kế và đo thời gian thật, chưa khóa formal 10 seed. V2 mới có hai seed; đối chứng cân bằng lượt/candidate cap nhưng chưa cân bằng token. Engine đã mở rộng statement deletion và hỗ trợ BooleanLiteral, nhưng subject không có literal boolean nên nhóm operator này chưa có số liệu. Timing pilot chưa kiểm soát tải hệ thống; tương đương mutant vẫn cần con người review. Không tạo tên người review, thời gian thiết kế hoặc lịch sử commit giả để lấp chỗ thiếu.
 
 ### 6.3. Future Research Directions
 

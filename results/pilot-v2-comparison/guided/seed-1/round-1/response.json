@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "origin": "llm",
+    "model": "gpt-6.1-sol",
+    "resolved_model": "gpt-6.1-sol",
+    "provider_response_id": "resp_03591c17a1452b22016b273ff6a6b087d0adbd7ae33f8b0e3c",
+    "prompt_sha256": "3742272a23d6a7533b528cd476603e2dd251d57d6ad06496c6edbbf559f63064",
+    "api_generation_sha256": "55bd62eb5d93109e73f285087151141b78b9ebbee888092345e37fc071fed67f",
+    "model_config": {
+      "provider": "openai",
+      "protocol": "responses",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-6.1-sol",
+      "max_output_tokens": 8192,
+      "json_mode": true,
+      "request_options": {
+        "reasoning": {
+          "effort": "medium"
+        }
+      }
+    },
+    "generation_time_s": 13.900742646000253,
+    "input_tokens": 4729,
+    "output_tokens": 834,
+    "cached_input_tokens": 0,
+    "cache_write_tokens": 4726,
+    "cache_write_tokens_details": {
+      "ttl_12h_tokens": 0,
+      "ttl_30m_tokens": 4726
+    },
+    "cost_usd": null,
+    "estimated_cost_usd": 0.020161,
+    "pricing": {
+      "input_per_million_usd": 2,
+      "output_per_million_usd": 10,
+      "cached_input_per_million_usd": 0.1,
+      "cache_write_30m_per_million_usd": 2.5,
+      "cache_write_12h_per_million_usd": 5
+    },
+    "raw_response_path": "/home/hoangbui/Odoo/covgen-llm/responses/pilot-v2/seed-1/round-1.api-raw.json"
+  },
+  "cases": [
+    {
+      "function": "calculate_subtotal",
+      "inputs": {
+        "items": [
+          {
+            "price": -1,
+            "quantity": 1
+          }
+        ]
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Reject a negative price with an otherwise valid item.",
+      "branch": "price < 0"
+    },
+    {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 199999,
+        "coupon": "SAVE10",
+        "customer_tier": "regular"
+      },
+      "expected": {
+        "value": 199999
+      },
+      "objective": "Check the value immediately below the SAVE10 eligibility threshold.",
+      "branch": "SAVE10 below 200000; regular tier"
+    },
+    {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 500000,
+        "region": "local",
+        "weight": 30
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Verify free shipping at the exact threshold with maximum valid weight.",
+      "branch": "local subtotal >= 500000"
+    },
+    {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": 0,
+        "category": "unknown"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Ensure zero amount does not bypass category validation.",
+      "branch": "unknown tax category"
+    },
+    {
+      "function": "calculate_total",
+      "inputs": {
+        "order": {
+          "items": [],
+          "coupon": "NONE",
+          "customer_tier": "regular",
+          "region": "remote",
+          "weight": 2,
+          "category": "exempt"
+        }
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Verify a valid empty order returns zero without charging shipping.",
+      "branch": "empty items; NONE; regular; remote; weight <= 2; exempt"
+    },
+    {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 109,
+        "returned_amount": 109,
+        "days_since_delivery": 30,
+        "damaged": true
+      },
+      "expected": {
+        "value": 109
+      },
+      "objective": "Verify damaged goods receive the full allocated amount on day 30.",
+      "branch": "eligible damaged return"
+    }
+  ]
+}

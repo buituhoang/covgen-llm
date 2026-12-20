@@ -1,0 +1,1204 @@
+[
+  {
+    "round": 0,
+    "new_cases": 6,
+    "total_cases": 6,
+    "metrics": {
+      "exit_code": 0,
+      "execution_time_s": 0.18725185899984353,
+      "tests": [
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-0/execution/test_generated.py::test_case_0000",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00038053400021453854
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-0/execution/test_generated.py::test_case_0001",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00024240099992312025
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-0/execution/test_generated.py::test_case_0002",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00026093699989360175
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-0/execution/test_generated.py::test_case_0003",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002233250002063869
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-0/execution/test_generated.py::test_case_0004",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002355080000597809
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-0/execution/test_generated.py::test_case_0005",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002200889998675848
+        }
+      ],
+      "called_functions": [
+        "apply_discount",
+        "calculate_refund",
+        "calculate_shipping",
+        "calculate_subtotal",
+        "calculate_tax",
+        "calculate_total"
+      ],
+      "function_coverage": 100.0,
+      "statement_coverage": 72.36842105263158,
+      "branch_coverage": 58.92857142857143,
+      "num_statements": 76,
+      "num_branches": 56,
+      "executed_lines": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        15,
+        16,
+        18,
+        20,
+        22,
+        23,
+        24,
+        27,
+        28,
+        29,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        42,
+        43,
+        45,
+        47,
+        48,
+        49,
+        51,
+        52,
+        55,
+        56,
+        57,
+        60,
+        61,
+        63,
+        64,
+        65,
+        66,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        79,
+        82,
+        83,
+        85,
+        87,
+        89,
+        91,
+        93
+      ],
+      "missing_lines": [
+        8,
+        17,
+        19,
+        21,
+        26,
+        31,
+        33,
+        44,
+        46,
+        50,
+        54,
+        62,
+        67,
+        68,
+        69,
+        78,
+        84,
+        86,
+        88,
+        90,
+        92
+      ],
+      "missing_branches": [
+        [
+          7,
+          8
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          23,
+          26
+        ],
+        [
+          27,
+          33
+        ],
+        [
+          28,
+          31
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          51,
+          54
+        ],
+        [
+          55,
+          57
+        ],
+        [
+          61,
+          62
+        ],
+        [
+          65,
+          67
+        ],
+        [
+          67,
+          68
+        ],
+        [
+          67,
+          69
+        ],
+        [
+          77,
+          78
+        ],
+        [
+          83,
+          84
+        ],
+        [
+          85,
+          86
+        ],
+        [
+          87,
+          88
+        ],
+        [
+          89,
+          90
+        ],
+        [
+          91,
+          92
+        ]
+      ],
+      "status": "passed"
+    },
+    "generation": {
+      "origin": "llm",
+      "model": "gpt-6.1-sol",
+      "resolved_model": "gpt-6.1-sol",
+      "provider_response_id": "resp_009a43c0465ba480016b273fe7b3e487d08eaa7a305281b093",
+      "prompt_sha256": "9a2ffe4b794fecb33563f09bf1e225e0331c0fe9a56219b145f9d350fb4ff19d",
+      "api_generation_sha256": "55bd62eb5d93109e73f285087151141b78b9ebbee888092345e37fc071fed67f",
+      "model_config": {
+        "provider": "openai",
+        "protocol": "responses",
+        "base_url": "https://api.openai.com/v1",
+        "model": "gpt-6.1-sol",
+        "max_output_tokens": 8192,
+        "json_mode": true,
+        "request_options": {
+          "reasoning": {
+            "effort": "medium"
+          }
+        }
+      },
+      "generation_time_s": 13.950626863000252,
+      "input_tokens": 1827,
+      "output_tokens": 798,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": 1824,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 1824
+      },
+      "cost_usd": null,
+      "estimated_cost_usd": 0.012546,
+      "pricing": {
+        "input_per_million_usd": 2,
+        "output_per_million_usd": 10,
+        "cached_input_per_million_usd": 0.1,
+        "cache_write_30m_per_million_usd": 2.5,
+        "cache_write_12h_per_million_usd": 5
+      },
+      "raw_response_path": "/home/hoangbui/Odoo/covgen-llm/responses/pilot-v2/seed-1/round-0.api-raw.json"
+    },
+    "validation": [
+      {
+        "index": 0,
+        "case": {
+          "function": "calculate_subtotal",
+          "inputs": {
+            "items": [
+              {
+                "price": 0,
+                "quantity": 100
+              },
+              {
+                "price": 1,
+                "quantity": 101
+              }
+            ]
+          },
+          "expected": {
+            "exception": "ValueError"
+          },
+          "objective": "Accept zero price and maximum valid quantity, then reject an excessive quantity.",
+          "branch": "quantity > 100"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 1,
+        "case": {
+          "function": "apply_discount",
+          "inputs": {
+            "subtotal": 1234567,
+            "coupon": "SAVE10",
+            "customer_tier": "gold"
+          },
+          "expected": {
+            "value": 1077839
+          },
+          "objective": "Verify the coupon cap followed by a separately rounded tier discount.",
+          "branch": "SAVE10 capped at 100000; gold discount"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 2,
+        "case": {
+          "function": "calculate_shipping",
+          "inputs": {
+            "subtotal": 500000,
+            "region": "local",
+            "weight": 31
+          },
+          "expected": {
+            "exception": "ValueError"
+          },
+          "objective": "Ensure free-shipping eligibility does not bypass weight validation.",
+          "branch": "weight > 30 despite local free-shipping threshold"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 3,
+        "case": {
+          "function": "calculate_tax",
+          "inputs": {
+            "amount": 119,
+            "category": "reduced"
+          },
+          "expected": {
+            "value": 5
+          },
+          "objective": "Verify reduced-rate tax rounds down rather than to the nearest integer.",
+          "branch": "reduced category with fractional tax"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 4,
+        "case": {
+          "function": "calculate_total",
+          "inputs": {
+            "order": {
+              "items": [
+                {
+                  "price": 250000,
+                  "quantity": 2
+                }
+              ],
+              "coupon": "FLAT50",
+              "customer_tier": "silver",
+              "region": "local",
+              "weight": 3,
+              "category": "standard"
+            }
+          },
+          "expected": {
+            "value": 505150
+          },
+          "objective": "Verify discount ordering and use of discounted merchandise value for shipping and tax.",
+          "branch": "FLAT50 at threshold; silver tier; discounted subtotal below free shipping"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 5,
+        "case": {
+          "function": "calculate_refund",
+          "inputs": {
+            "paid_amount": 109,
+            "returned_amount": 109,
+            "days_since_delivery": 30,
+            "damaged": false
+          },
+          "expected": {
+            "value": 99
+          },
+          "objective": "Verify day 30 remains eligible and the deducted fee is rounded down.",
+          "branch": "day 30; undamaged return; returned amount equals payment"
+        },
+        "status": "accepted"
+      }
+    ]
+  },
+  {
+    "round": 1,
+    "new_cases": 6,
+    "total_cases": 12,
+    "metrics": {
+      "exit_code": 0,
+      "execution_time_s": 0.1947875920000115,
+      "tests": [
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-1/execution/test_generated.py::test_case_0000",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00039371899993057013
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-1/execution/test_generated.py::test_case_0001",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002380030000495026
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-1/execution/test_generated.py::test_case_0002",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00027812999996967847
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-1/execution/test_generated.py::test_case_0003",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0003392159997019917
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-1/execution/test_generated.py::test_case_0004",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002427209997222235
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-1/execution/test_generated.py::test_case_0005",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002451860000292072
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-1/execution/test_generated.py::test_case_0006",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00023579800017614616
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-1/execution/test_generated.py::test_case_0007",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002404770002613077
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-1/execution/test_generated.py::test_case_0008",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00024196999993364443
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-1/execution/test_generated.py::test_case_0009",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002495749999980035
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-1/execution/test_generated.py::test_case_0010",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0003325529996800469
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-1/execution/test_generated.py::test_case_0011",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00024459500036755344
+        }
+      ],
+      "called_functions": [
+        "apply_discount",
+        "calculate_refund",
+        "calculate_shipping",
+        "calculate_subtotal",
+        "calculate_tax",
+        "calculate_total"
+      ],
+      "function_coverage": 100.0,
+      "statement_coverage": 80.26315789473684,
+      "branch_coverage": 73.21428571428571,
+      "num_statements": 76,
+      "num_branches": 56,
+      "executed_lines": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        15,
+        16,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        42,
+        43,
+        45,
+        47,
+        48,
+        49,
+        51,
+        52,
+        54,
+        55,
+        56,
+        57,
+        60,
+        61,
+        63,
+        64,
+        65,
+        66,
+        67,
+        69,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        79,
+        82,
+        83,
+        85,
+        87,
+        89,
+        90,
+        91,
+        93
+      ],
+      "missing_lines": [
+        8,
+        17,
+        19,
+        31,
+        33,
+        44,
+        46,
+        50,
+        62,
+        68,
+        78,
+        84,
+        86,
+        88,
+        92
+      ],
+      "missing_branches": [
+        [
+          7,
+          8
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          27,
+          33
+        ],
+        [
+          28,
+          31
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          61,
+          62
+        ],
+        [
+          67,
+          68
+        ],
+        [
+          77,
+          78
+        ],
+        [
+          83,
+          84
+        ],
+        [
+          85,
+          86
+        ],
+        [
+          87,
+          88
+        ],
+        [
+          91,
+          92
+        ]
+      ],
+      "status": "passed"
+    },
+    "generation": {
+      "origin": "llm",
+      "model": "gpt-6.1-sol",
+      "resolved_model": "gpt-6.1-sol",
+      "provider_response_id": "resp_043e9b8949de7425016b27408b939887d0bc33130e906fbc73",
+      "prompt_sha256": "3971e09b72fcf3a9a52843f008b9b41e41c1d9dd6d821b99007ca97c6f59f08f",
+      "api_generation_sha256": "55bd62eb5d93109e73f285087151141b78b9ebbee888092345e37fc071fed67f",
+      "model_config": {
+        "provider": "openai",
+        "protocol": "responses",
+        "base_url": "https://api.openai.com/v1",
+        "model": "gpt-6.1-sol",
+        "max_output_tokens": 8192,
+        "json_mode": true,
+        "request_options": {
+          "reasoning": {
+            "effort": "medium"
+          }
+        }
+      },
+      "generation_time_s": 13.323919422000017,
+      "input_tokens": 2354,
+      "output_tokens": 782,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": 2351,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2351
+      },
+      "cost_usd": null,
+      "estimated_cost_usd": 0.0137035,
+      "pricing": {
+        "input_per_million_usd": 2,
+        "output_per_million_usd": 10,
+        "cached_input_per_million_usd": 0.1,
+        "cache_write_30m_per_million_usd": 2.5,
+        "cache_write_12h_per_million_usd": 5
+      },
+      "raw_response_path": "/home/hoangbui/Odoo/covgen-llm/responses/pilot-v2/seed-1/unguided/round-1.api-raw.json"
+    },
+    "validation": [
+      {
+        "index": 0,
+        "case": {
+          "function": "calculate_subtotal",
+          "inputs": {
+            "items": [
+              {
+                "price": 1000000000000,
+                "quantity": 100
+              },
+              {
+                "price": 0,
+                "quantity": 1
+              },
+              {
+                "price": 7,
+                "quantity": 3
+              }
+            ]
+          },
+          "expected": {
+            "value": 100000000000021
+          },
+          "objective": "Verify accumulation with large prices, quantity boundaries, and zero-priced items.",
+          "branch": "All items valid; quantities at 1 and 100"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 1,
+        "case": {
+          "function": "apply_discount",
+          "inputs": {
+            "subtotal": 199999,
+            "coupon": "SAVE10",
+            "customer_tier": "silver"
+          },
+          "expected": {
+            "value": 194000
+          },
+          "objective": "Verify an ineligible coupon still permits a rounded-down tier discount.",
+          "branch": "SAVE10 just below threshold; silver tier"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 2,
+        "case": {
+          "function": "calculate_shipping",
+          "inputs": {
+            "subtotal": 500000,
+            "region": "remote",
+            "weight": 30
+          },
+          "expected": {
+            "value": 180000
+          },
+          "objective": "Verify remote shipping remains chargeable and includes the maximum valid weight surcharge.",
+          "branch": "Remote at free-shipping subtotal threshold; weight 30"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 3,
+        "case": {
+          "function": "calculate_tax",
+          "inputs": {
+            "amount": 999999999999,
+            "category": "standard"
+          },
+          "expected": {
+            "value": 99999999999
+          },
+          "objective": "Verify exact integer rounding for a large taxable amount.",
+          "branch": "Standard category with fractional tax"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 4,
+        "case": {
+          "function": "calculate_total",
+          "inputs": {
+            "order": {
+              "items": [],
+              "coupon": "NONE",
+              "customer_tier": "regular",
+              "region": "local",
+              "weight": 1,
+              "category": "unknown"
+            }
+          },
+          "expected": {
+            "exception": "ValueError"
+          },
+          "objective": "Ensure an empty order still validates its category before returning zero.",
+          "branch": "Empty items with invalid category"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 5,
+        "case": {
+          "function": "calculate_refund",
+          "inputs": {
+            "paid_amount": 1000,
+            "returned_amount": 1000,
+            "days_since_delivery": 31,
+            "damaged": true
+          },
+          "expected": {
+            "value": 0
+          },
+          "objective": "Verify damage does not override the refund deadline.",
+          "branch": "Day 31; damaged return"
+        },
+        "status": "accepted"
+      }
+    ]
+  },
+  {
+    "round": 2,
+    "new_cases": 6,
+    "total_cases": 18,
+    "metrics": {
+      "exit_code": 0,
+      "execution_time_s": 0.22916014599968548,
+      "tests": [
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0000",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0004196080003566749
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0001",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00026165700001001824
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0002",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00029294700016180286
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0003",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002473599997756537
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0004",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002767670002867817
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0005",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.000243101999785722
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0006",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00025395300008312915
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0007",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002520490002098086
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0008",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002633110002534522
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0009",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00025510500017844606
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0010",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0003364200001669815
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0011",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002555460000621679
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0012",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0003246880000915553
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0013",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002633210001476982
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0014",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00024964500016722013
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0015",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00029396899981293245
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0016",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.0002749529999164224
+        },
+        {
+          "test": "artifacts/pilot-v2-ablation/unguided/seed-1/round-2/execution/test_generated.py::test_case_0017",
+          "phase": "call",
+          "outcome": "passed",
+          "duration": 0.00024343300037799054
+        }
+      ],
+      "called_functions": [
+        "apply_discount",
+        "calculate_refund",
+        "calculate_shipping",
+        "calculate_subtotal",
+        "calculate_tax",
+        "calculate_total"
+      ],
+      "function_coverage": 100.0,
+      "statement_coverage": 88.15789473684211,
+      "branch_coverage": 83.92857142857143,
+      "num_statements": 76,
+      "num_branches": 56,
+      "executed_lines": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        15,
+        16,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        42,
+        43,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        54,
+        55,
+        56,
+        57,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        69,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        82,
+        83,
+        85,
+        87,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "missing_lines": [
+        17,
+        19,
+        33,
+        44,
+        46,
+        68,
+        84,
+        86,
+        88
+      ],
+      "missing_branches": [
+        [
+          16,
+          17
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          27,
+          33
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          67,
+          68
+        ],
+        [
+          83,
+          84
+        ],
+        [
+          85,
+          86
+        ],
+        [
+          87,
+          88
+        ]
+      ],
+      "status": "passed"
+    },
+    "generation": {
+      "origin": "llm",
+      "model": "gpt-6.1-sol",
+      "resolved_model": "gpt-6.1-sol",
+      "provider_response_id": "resp_0dc46956ffb52eae016b27409a23a887d098ce63138464fc5a",
+      "prompt_sha256": "8c4ccf2d91fb14b0a08db57c316a0141597ec5cd3410b353b76fc03602c71d66",
+      "api_generation_sha256": "55bd62eb5d93109e73f285087151141b78b9ebbee888092345e37fc071fed67f",
+      "model_config": {
+        "provider": "openai",
+        "protocol": "responses",
+        "base_url": "https://api.openai.com/v1",
+        "model": "gpt-6.1-sol",
+        "max_output_tokens": 8192,
+        "json_mode": true,
+        "request_options": {
+          "reasoning": {
+            "effort": "medium"
+          }
+        }
+      },
+      "generation_time_s": 12.620676901000024,
+      "input_tokens": 2822,
+      "output_tokens": 694,
+      "cached_input_tokens": 0,
+      "cache_write_tokens": 2819,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2819
+      },
+      "cost_usd": null,
+      "estimated_cost_usd": 0.0139935,
+      "pricing": {
+        "input_per_million_usd": 2,
+        "output_per_million_usd": 10,
+        "cached_input_per_million_usd": 0.1,
+        "cache_write_30m_per_million_usd": 2.5,
+        "cache_write_12h_per_million_usd": 5
+      },
+      "raw_response_path": "/home/hoangbui/Odoo/covgen-llm/responses/pilot-v2/seed-1/unguided/round-2.api-raw.json"
+    },
+    "validation": [
+      {
+        "index": 0,
+        "case": {
+          "function": "calculate_subtotal",
+          "inputs": {
+            "items": [
+              {
+                "price": 10,
+                "quantity": 1
+              },
+              {
+                "price": -1,
+                "quantity": 2
+              }
+            ]
+          },
+          "expected": {
+            "exception": "ValueError"
+          },
+          "objective": "Reject a negative price even after accumulating a valid item.",
+          "branch": "price < 0"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 1,
+        "case": {
+          "function": "apply_discount",
+          "inputs": {
+            "subtotal": 499999,
+            "coupon": "FLAT50",
+            "customer_tier": "gold"
+          },
+          "expected": {
+            "value": 475000
+          },
+          "objective": "Verify an ineligible flat coupon still allows the rounded-down gold discount.",
+          "branch": "FLAT50 just below threshold; gold tier"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 2,
+        "case": {
+          "function": "calculate_shipping",
+          "inputs": {
+            "subtotal": 500000,
+            "region": "local",
+            "weight": 30
+          },
+          "expected": {
+            "value": 0
+          },
+          "objective": "Verify free local shipping at the exact threshold overrides weight surcharges.",
+          "branch": "Local free shipping; maximum valid weight"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 3,
+        "case": {
+          "function": "calculate_tax",
+          "inputs": {
+            "amount": -1,
+            "category": "exempt"
+          },
+          "expected": {
+            "exception": "ValueError"
+          },
+          "objective": "Ensure tax exemption does not permit a negative taxable amount.",
+          "branch": "amount < 0 with exempt category"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 4,
+        "case": {
+          "function": "calculate_total",
+          "inputs": {
+            "order": {
+              "items": [],
+              "coupon": "NONE",
+              "customer_tier": "regular",
+              "region": "remote",
+              "weight": 30,
+              "category": "standard"
+            }
+          },
+          "expected": {
+            "value": 0
+          },
+          "objective": "Verify a valid empty order incurs neither base shipping nor weight surcharges.",
+          "branch": "Empty items with all remaining fields valid"
+        },
+        "status": "accepted"
+      },
+      {
+        "index": 5,
+        "case": {
+          "function": "calculate_refund",
+          "inputs": {
+            "paid_amount": 200,
+            "returned_amount": 123,
+            "days_since_delivery": 0,
+            "damaged": true
+          },
+          "expected": {
+            "value": 123
+          },
+          "objective": "Verify a damaged partial return receives its full allocated amount without a fee.",
+          "branch": "Eligible damaged return on day zero"
+        },
+        "status": "accepted"
+      }
+    ]
+  }
+]

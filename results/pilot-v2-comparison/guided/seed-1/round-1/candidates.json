@@ -1,0 +1,88 @@
+[
+  {
+    "function": "calculate_subtotal",
+    "inputs": {
+      "items": [
+        {
+          "price": -1,
+          "quantity": 1
+        }
+      ]
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Reject a negative price with an otherwise valid item.",
+    "branch": "price < 0"
+  },
+  {
+    "function": "apply_discount",
+    "inputs": {
+      "subtotal": 199999,
+      "coupon": "SAVE10",
+      "customer_tier": "regular"
+    },
+    "expected": {
+      "value": 199999
+    },
+    "objective": "Check the value immediately below the SAVE10 eligibility threshold.",
+    "branch": "SAVE10 below 200000; regular tier"
+  },
+  {
+    "function": "calculate_shipping",
+    "inputs": {
+      "subtotal": 500000,
+      "region": "local",
+      "weight": 30
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify free shipping at the exact threshold with maximum valid weight.",
+    "branch": "local subtotal >= 500000"
+  },
+  {
+    "function": "calculate_tax",
+    "inputs": {
+      "amount": 0,
+      "category": "unknown"
+    },
+    "expected": {
+      "exception": "ValueError"
+    },
+    "objective": "Ensure zero amount does not bypass category validation.",
+    "branch": "unknown tax category"
+  },
+  {
+    "function": "calculate_total",
+    "inputs": {
+      "order": {
+        "items": [],
+        "coupon": "NONE",
+        "customer_tier": "regular",
+        "region": "remote",
+        "weight": 2,
+        "category": "exempt"
+      }
+    },
+    "expected": {
+      "value": 0
+    },
+    "objective": "Verify a valid empty order returns zero without charging shipping.",
+    "branch": "empty items; NONE; regular; remote; weight <= 2; exempt"
+  },
+  {
+    "function": "calculate_refund",
+    "inputs": {
+      "paid_amount": 109,
+      "returned_amount": 109,
+      "days_since_delivery": 30,
+      "damaged": true
+    },
+    "expected": {
+      "value": 109
+    },
+    "objective": "Verify damaged goods receive the full allocated amount on day 30.",
+    "branch": "eligible damaged return"
+  }
+]

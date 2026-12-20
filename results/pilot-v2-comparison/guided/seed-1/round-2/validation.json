@@ -1,0 +1,105 @@
+[
+  {
+    "index": 0,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 499999,
+        "coupon": "FLAT50",
+        "customer_tier": "regular"
+      },
+      "expected": {
+        "value": 499999
+      },
+      "objective": "Check FLAT50 immediately below its eligibility threshold.",
+      "branch": "FLAT50 with subtotal < 500000"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 1,
+    "case": {
+      "function": "apply_discount",
+      "inputs": {
+        "subtotal": 0,
+        "coupon": "UNKNOWN",
+        "customer_tier": "regular"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Reject an unknown coupon even when the subtotal is zero.",
+      "branch": "coupon outside allowed values"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 2,
+    "case": {
+      "function": "calculate_shipping",
+      "inputs": {
+        "subtotal": 500000,
+        "region": "international",
+        "weight": 1
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Reject an unsupported shipping region.",
+      "branch": "region outside local and remote"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 3,
+    "case": {
+      "function": "calculate_tax",
+      "inputs": {
+        "amount": -1,
+        "category": "exempt"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Ensure tax exemption does not permit negative amounts.",
+      "branch": "amount < 0"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 4,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 100,
+        "returned_amount": 101,
+        "days_since_delivery": 31,
+        "damaged": true
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "objective": "Validate the returned amount even after the refund window closes.",
+      "branch": "returned_amount > paid_amount"
+    },
+    "status": "accepted"
+  },
+  {
+    "index": 5,
+    "case": {
+      "function": "calculate_refund",
+      "inputs": {
+        "paid_amount": 100,
+        "returned_amount": 100,
+        "days_since_delivery": 31,
+        "damaged": true
+      },
+      "expected": {
+        "value": 0
+      },
+      "objective": "Verify damaged goods receive no refund immediately after day 30.",
+      "branch": "days_since_delivery > 30"
+    },
+    "status": "accepted"
+  }
+]

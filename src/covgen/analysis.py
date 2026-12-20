@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from covgen.io import digest, read_json, write_json
+from covgen.statistics import compare_runs
 
 
 METRICS = ["test_count", "statement_coverage", "branch_coverage", "function_coverage",
@@ -120,6 +121,29 @@ def summarize(root, destination, phase):
                 metric + "_delta": guided[metric] - base[metric]
                 if guided.get(metric) is not None and base.get(metric) is not None else None
                 for metric in ("branch_coverage", "statement_coverage", "mutation_score_conservative")}})
+    controls = {r["seed"]: r for r in grouped.get("unguided", [])}
+    control_pairs = []
+    for guided in grouped.get("guided", []):
+        control = controls.get(guided["seed"])
+        if control is None:
+            continue
+        guided_dir = root / "guided" / f"seed-{guided['seed']}"
+        control_dir = root / "unguided" / f"seed-{guided['seed']}"
+        guided_config = read_json(guided_dir / "manifest.json")["config"]
+        control_config = read_json(control_dir / "manifest.json")["config"]
+        keys = ("case_limit", "max_rounds", "spec_mode", "fixed_rounds", "backend", "api", "timeout")
+        if (not guided_config.get("fixed_rounds") or not control_config.get("fixed_rounds") or
+                any(guided_config.get(k) != control_config.get(k) for k in keys) or
+                guided.get("rounds") != control.get("rounds")):
+            raise ValueError("guided/unguided ablation requires matching fixed round budgets and configuration")
+        if read_json(guided_dir / "round-0/response.json") != read_json(control_dir / "round-0/response.json"):
+            raise ValueError("guided/unguided ablation requires the same initial response")
+        control_pairs.append({"seed": guided["seed"], **{
+            metric + "_delta": guided[metric] - control[metric]
+            if guided.get(metric) is not None and control.get(metric) is not None else None
+            for metric in ("branch_coverage", "statement_coverage", "mutation_score_conservative")}})
+    statistics_result = compare_runs(grouped, {"guided_minus_direct": pairs,
+                                              "guided_minus_unguided": control_pairs})
     # Validate all inputs before creating any comparison output.
     destination.mkdir(parents=True, exist_ok=True)
     fields = ["method", "seed", "phase"] + METRICS
@@ -149,7 +173,10 @@ def summarize(root, destination, phase):
                ["method", "seed", "id", "line", "operator", "status", "killing_tests"], mutation_rows)
     write_json(destination / "summary.json", {"phase": phase, "methods": summary,
                                               "paired_deltas": pairs, "revision": results[0]["revision"],
-                                              "analysis_sha256": digest(__file__)})
+                                              "control_paired_deltas": control_pairs,
+                                              "analysis_sha256": digest(__file__),
+                                              "statistics_sha256": digest(Path(__file__).with_name("statistics.py"))})
+    write_json(destination / "statistics.json", {"phase": phase, **statistics_result})
     lines = [f"# Comparison ({phase})", "", "Actual measured runs only; missing values mean unknown/not measured.",
              "Manual is currently an assistant-authored draft, not an independently authored human baseline.", "",
              "| Method | n | Tests (mean) | SC % | BC % | FC % | Mutation conservative % |",
@@ -168,6 +195,10 @@ def summarize(root, destination, phase):
               "Mutation is measured only on final suites, not on every feedback round.",
               "P3/P4 reuse their initial response: per-strategy token/cost totals must not be summed as actual billing. "
               "Estimated cost is separate from unknown actual cost.", ""]
+    lines += ["statistics.json contains paired bootstrap intervals and exact signed-rank sign permutations "
+              "for matched LLM strategies; Direct/Random uses independent resampling and label permutation. "
+              "Fewer than two samples leaves inference null. Raw and Holm-adjusted p-values are separate. "
+              "Pilot inference remains exploratory; intervals may degenerate at a coverage ceiling.", ""]
     (destination / "comparison.md").write_text("\n".join(lines), encoding="utf-8")
     _write_svg(results, destination / "coverage.svg")
     return summary
